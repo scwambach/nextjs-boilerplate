@@ -8,6 +8,11 @@ import Button, { type ButtonProps } from "@/components/modules/Button";
 import type { TagData } from "@/components/modules/Card";
 import ImageObject from "@/components/modules/ImageObject";
 import VideoBackground from "@/components/modules/VideoBackground";
+import {
+  EditableMark,
+  EditableScope,
+  EditableText,
+} from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
 import type { HeadingLevel, ImageData, ThemeColor } from "@/utils/types";
 import { classNames, formatDate } from "@/utils/common";
@@ -61,7 +66,11 @@ export default function Banner({
       {backgroundVideo ? (
         <VideoBackground url={backgroundVideo} poster={backgroundImage} />
       ) : (
-        backgroundImage && <ImageObject {...backgroundImage} cover />
+        backgroundImage && (
+          <EditableMark field="backgroundImage">
+            <ImageObject {...backgroundImage} cover />
+          </EditableMark>
+        )
       )}
     </>
   );
@@ -86,39 +95,63 @@ export default function Banner({
         >
           {contained && background}
           <div className="banner-content">
-            {crumbs && <Breadcrumbs {...crumbs} />}
+            {crumbs && (
+              <EditableScope field="crumbs">
+                <Breadcrumbs {...crumbs} />
+              </EditableScope>
+            )}
             {tags && tags.length > 0 && (
               <div className="banner-tags">
-                {tags.map((tag) => (
-                  <Badge key={tag.label} variant={tag.variant}>
-                    {tag.label}
+                {tags.map((tag, index) => (
+                  <Badge key={index} variant={tag.variant}>
+                    <EditableText field={`tags.${index}.label`}>
+                      {tag.label}
+                    </EditableText>
                   </Badge>
                 ))}
               </div>
             )}
-            {date && <time dateTime={date}>{formatDate(date)}</time>}
+            {date && (
+              <time dateTime={date}>
+                <EditableMark field="date">{formatDate(date)}</EditableMark>
+              </time>
+            )}
             <Heading level={headingLevel} className="banner-heading">
-              {heading}
+              <EditableText field="heading">{heading}</EditableText>
             </Heading>
             {subheading && (
-              <div className="banner-subheading">{subheading}</div>
+              <div className="banner-subheading">
+                <EditableText field="subheading">{subheading}</EditableText>
+              </div>
             )}
-            {message && <div className="banner-message">{message}</div>}
-            {authors && <Authors authors={authors} />}
+            {message && (
+              <div className="banner-message">
+                <EditableText field="message">{message}</EditableText>
+              </div>
+            )}
+            {authors && (
+              <EditableMark field="authors">
+                <Authors authors={authors} />
+              </EditableMark>
+            )}
             {links && links.length > 0 && (
               <div className="button-group">
-                {links.map((link) => (
-                  <Button key={link.label} {...link} />
+                {links.map((link, index) => (
+                  <EditableScope key={index} field={`links.${index}`}>
+                    <Button {...link} />
+                  </EditableScope>
                 ))}
               </div>
             )}
           </div>
           {foregroundImage && (
             <div className="banner-foreground">
-              <ImageObject
-                {...foregroundImage}
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
+              <EditableMark field="foregroundImage">
+                <ImageObject
+                  {...foregroundImage}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+              </EditableMark>
             </div>
           )}
         </div>

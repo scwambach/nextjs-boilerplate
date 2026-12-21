@@ -1,6 +1,7 @@
 import { CheckIcon } from "@phosphor-icons/react/ssr";
 import Badge from "@/components/modules/Badge";
 import Button, { type ButtonProps } from "@/components/modules/Button";
+import { EditableScope, EditableText } from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
 import type { HeadingLevel, ThemeColor } from "@/utils/types";
 import { classNames } from "@/utils/common";
@@ -29,7 +30,6 @@ export default function CompareTable({
   tag,
   variant = "primary",
 }: CompareTableProps) {
-
   return (
     <article
       className={classNames(
@@ -38,21 +38,37 @@ export default function CompareTable({
         highlight && "compare-table-highlight",
       )}
     >
-      {tag && <Badge variant={variant}>{tag}</Badge>}
-      {eyebrow && <p className="compare-table-eyebrow">{eyebrow}</p>}
-      <Heading level={headingLevel} className="compare-table-heading">{heading}</Heading>
-      {subheading && <p>{subheading}</p>}
+      {tag && (
+        <Badge variant={variant}>
+          <EditableText field="tag">{tag}</EditableText>
+        </Badge>
+      )}
+      {eyebrow && (
+        <p className="compare-table-eyebrow">
+          <EditableText field="eyebrow">{eyebrow}</EditableText>
+        </p>
+      )}
+      <Heading level={headingLevel} className="compare-table-heading">
+        <EditableText field="heading">{heading}</EditableText>
+      </Heading>
+      {subheading && (
+        <p>
+          <EditableText field="subheading">{subheading}</EditableText>
+        </p>
+      )}
       <ul className="compare-table-items">
-        {items.map((item) => (
-          <li key={item}>
+        {items.map((item, index) => (
+          <li key={index}>
             <CheckIcon size={16} weight="bold" aria-hidden="true" />
-            {item}
+            <EditableText field={`items.${index}`}>{item}</EditableText>
           </li>
         ))}
       </ul>
       {link && (
         <div className="compare-table-link">
-          <Button {...link} />
+          <EditableScope field="link">
+            <Button {...link} />
+          </EditableScope>
         </div>
       )}
     </article>

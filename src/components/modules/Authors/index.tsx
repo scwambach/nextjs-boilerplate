@@ -18,8 +18,8 @@ export default function Authors({ authors }: AuthorsProps) {
   return (
     <div className="authors">
       <div className="authors-avatars" aria-hidden="true">
-        {authors.map((author) => (
-          <Avatar key={author.name} name={author.name} src={author.src} />
+        {authors.map((author, index) => (
+          <Avatar key={index} name={author.name} src={author.src} />
         ))}
       </div>
       <p className="authors-names">

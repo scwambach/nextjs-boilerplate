@@ -4,6 +4,8 @@ import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import Banner, { type BannerProps } from "@/components/blocks/Banner";
 import Dots from "@/components/modules/Dots";
+import { EditableScope } from "@/components/utility/Editable";
+import { useEditable } from "@/components/utility/Editable/context";
 import { classNames } from "@/utils/common";
 import { startAutoplay } from "./logic";
 import "./styles.scss";
@@ -28,16 +30,18 @@ export default function Carousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHeld, setIsHeld] = useState(false);
+  const { tools } = useEditable("items");
+  const isEditing = tools !== null;
   const count = items.length;
 
   // Restarts on every slide change, so a chosen slide gets its full time
   useEffect(() => {
-    if (isPaused || isHeld || count < 2) return;
+    if (isPaused || isHeld || isEditing || count < 2) return;
     return startAutoplay(
       () => setActiveIndex((activeIndex + 1) % count),
       interval,
     );
-  }, [activeIndex, count, interval, isHeld, isPaused]);
+  }, [activeIndex, count, interval, isEditing, isHeld, isPaused]);
 
   return (
     <section
@@ -63,7 +67,9 @@ export default function Carousel({
             aria-label={`${index + 1} of ${count}`}
             inert={index !== activeIndex}
           >
-            <Banner {...item} />
+            <EditableScope field={`items.${index}`}>
+              <Banner {...item} />
+            </EditableScope>
           </div>
         ))}
       </div>

@@ -3,6 +3,7 @@ import VideoBlock, {
   type VideoBlockProps,
 } from "@/components/modules/VideoBlock";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import { EditableScope } from "@/components/utility/Editable";
 import Grid from "@/components/utility/Grid";
 import type { BlockProps, ColumnCount } from "@/utils/types";
 import { getChildHeadingLevel } from "@/utils/common";
@@ -25,18 +26,23 @@ export default function Videos({
     <BlockWrapper {...block} headingLevel={headingLevel}>
       <Grid columns={columns}>
         {items.map((item, index) => (
-          <VideoBlock
-            key={`${item.url}-${index}`}
-            headingLevel={
-              block.heading ? getChildHeadingLevel(headingLevel) : headingLevel
-            }
-            {...item}
-          />
+          <EditableScope key={index} field={`items.${index}`}>
+            <VideoBlock
+              headingLevel={
+                block.heading
+                  ? getChildHeadingLevel(headingLevel)
+                  : headingLevel
+              }
+              {...item}
+            />
+          </EditableScope>
         ))}
       </Grid>
       {button && (
         <div className="videos-button">
-          <Button {...button} />
+          <EditableScope field="button">
+            <Button {...button} />
+          </EditableScope>
         </div>
       )}
     </BlockWrapper>

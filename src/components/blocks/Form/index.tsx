@@ -3,6 +3,7 @@
 import type { FormEvent, ReactNode } from "react";
 import Button from "@/components/modules/Button";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import { EditableScope } from "@/components/utility/Editable";
 import type { BlockProps } from "@/utils/types";
 import { handleSubmit } from "./logic";
 import "./styles.scss";
@@ -23,7 +24,9 @@ export default function Form({
     <BlockWrapper {...block}>
       <form className="form" onSubmit={handleSubmit(onSubmit)}>
         {children}
-        <Button type="submit" label={submitLabel} />
+        <EditableScope field="" aliases={{ label: "submitLabel" }}>
+          <Button type="submit" label={submitLabel} />
+        </EditableScope>
       </form>
     </BlockWrapper>
   );

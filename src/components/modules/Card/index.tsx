@@ -4,6 +4,11 @@ import Badge, { type BadgeVariant } from "@/components/modules/Badge";
 import Button, { type ButtonProps } from "@/components/modules/Button";
 import ImageObject from "@/components/modules/ImageObject";
 import LinkObject from "@/components/modules/LinkObject";
+import {
+  EditableMark,
+  EditableScope,
+  EditableText,
+} from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
 import type { HeadingLevel, ImageData } from "@/utils/types";
 import { formatDate } from "@/utils/common";
@@ -26,6 +31,8 @@ export interface CardProps {
   /** Links the title to a page */
   href?: string;
   links?: ButtonProps[];
+  /** Where this is saved, when it comes from a list like the blog posts */
+  editPath?: string;
 }
 
 export default function Card({
@@ -40,47 +47,62 @@ export default function Card({
   href,
   links,
 }: CardProps) {
+  const titleText = <EditableText field="title">{title}</EditableText>;
 
   return (
     <article className="card">
       {image && (
         <div className="card-image">
-          <ImageObject
-            {...image}
-            cover
-            sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw"
-          />
+          <EditableMark field="image">
+            <ImageObject
+              {...image}
+              cover
+              sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw"
+            />
+          </EditableMark>
         </div>
       )}
       <div className="card-body">
         {tags && tags.length > 0 && (
           <div className="card-tags">
-            {tags.map((tag) => (
-              <Badge key={tag.label} variant={tag.variant}>
-                {tag.label}
+            {tags.map((tag, index) => (
+              <Badge key={index} variant={tag.variant}>
+                <EditableText field={`tags.${index}.label`}>
+                  {tag.label}
+                </EditableText>
               </Badge>
             ))}
           </div>
         )}
         {icon && (
           <div className="card-icon" aria-hidden="true">
-            {icon}
+            <EditableMark field="icon">{icon}</EditableMark>
           </div>
         )}
         {date && (
           <time dateTime={date} className="card-date">
-            {formatDate(date)}
+            <EditableMark field="date">{formatDate(date)}</EditableMark>
           </time>
         )}
         <Heading level={headingLevel} className="card-title">
-          {href ? <LinkObject href={href}>{title}</LinkObject> : title}
+          {href ? <LinkObject href={href}>{titleText}</LinkObject> : titleText}
         </Heading>
-        {description && <div className="card-description">{description}</div>}
-        {authors && <Authors authors={authors} />}
+        {description && (
+          <div className="card-description">
+            <EditableText field="description">{description}</EditableText>
+          </div>
+        )}
+        {authors && (
+          <EditableMark field="authors">
+            <Authors authors={authors} />
+          </EditableMark>
+        )}
         {links && links.length > 0 && (
           <div className="button-group card-links">
-            {links.map((link) => (
-              <Button key={link.label} {...link} />
+            {links.map((link, index) => (
+              <EditableScope key={index} field={`links.${index}`}>
+                <Button {...link} />
+              </EditableScope>
             ))}
           </div>
         )}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Badge from "@/components/modules/Badge";
+import { EditableMark, EditableText } from "@/components/utility/Editable";
 import type { ThemeColor } from "@/utils/types";
 import { formatStat, type StatFormat } from "./logic";
 import "./styles.scss";
@@ -37,21 +38,29 @@ export default function Stat({
     <div className={`stat stat-${variant}`}>
       {icon && (
         <div className="stat-icon" aria-hidden="true">
-          {icon}
+          <EditableMark field="icon">{icon}</EditableMark>
         </div>
       )}
-      <p className="stat-title">{title}</p>
-      <p className="stat-value">
-        {prefix}
-        {formatStat(value, { format, decimals, maxValue })}
-        {suffix}
+      <p className="stat-title">
+        <EditableText field="title">{title}</EditableText>
       </p>
-      {subtitle && <p>{subtitle}</p>}
+      <p className="stat-value">
+        <EditableMark field="value">
+          {prefix}
+          {formatStat(value, { format, decimals, maxValue })}
+          {suffix}
+        </EditableMark>
+      </p>
+      {subtitle && (
+        <p>
+          <EditableText field="subtitle">{subtitle}</EditableText>
+        </p>
+      )}
       {tags && tags.length > 0 && (
         <div className="stat-tags">
-          {tags.map((tag) => (
-            <Badge key={tag} variant={variant}>
-              {tag}
+          {tags.map((tag, index) => (
+            <Badge key={index} variant={variant}>
+              <EditableText field={`tags.${index}`}>{tag}</EditableText>
             </Badge>
           ))}
         </div>

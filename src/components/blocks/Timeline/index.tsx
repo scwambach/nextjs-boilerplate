@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 import ImageObject from "@/components/modules/ImageObject";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import {
+  EditableMark,
+  EditableScope,
+  EditableText,
+} from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
 import type { BlockProps, ImageData } from "@/utils/types";
 import { formatDate, getChildHeadingLevel } from "@/utils/common";
@@ -26,32 +31,38 @@ export default function Timeline({
   return (
     <BlockWrapper {...block} headingLevel={headingLevel}>
       <ol className="timeline">
-        {items.map((item) => (
-          <li key={`${item.date}-${item.title}`} className="timeline-item">
-            <div className="timeline-card">
-              <time dateTime={item.date} className="timeline-date">
-                {formatDate(item.date)}
-              </time>
-              <Heading
-                level={
-                  block.heading
-                    ? getChildHeadingLevel(headingLevel)
-                    : headingLevel
-                }
-                className="timeline-title"
-              >
-                {item.title}
-              </Heading>
-              {item.description && (
-                <div className="timeline-description">{item.description}</div>
-              )}
-              {item.image && (
-                <ImageObject
-                  {...item.image}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              )}
-            </div>
+        {items.map((item, index) => (
+          <li key={index} className="timeline-item">
+            <EditableScope field={`items.${index}`}>
+              <div className="timeline-card">
+                <time dateTime={item.date} className="timeline-date">
+                  <EditableMark field="date">
+                    {formatDate(item.date)}
+                  </EditableMark>
+                </time>
+                <Heading
+                  level={
+                    block.heading
+                      ? getChildHeadingLevel(headingLevel)
+                      : headingLevel
+                  }
+                  className="timeline-title"
+                >
+                  <EditableText field="title">{item.title}</EditableText>
+                </Heading>
+                {item.description && (
+                  <div className="timeline-description">{item.description}</div>
+                )}
+                {item.image && (
+                  <EditableMark field="image">
+                    <ImageObject
+                      {...item.image}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  </EditableMark>
+                )}
+              </div>
+            </EditableScope>
           </li>
         ))}
       </ol>

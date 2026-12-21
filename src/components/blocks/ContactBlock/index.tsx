@@ -1,6 +1,11 @@
 import Map, { type MapProps } from "@/components/blocks/Map";
 import LinkObject from "@/components/modules/LinkObject";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import {
+  EditableMark,
+  EditableScope,
+  EditableText,
+} from "@/components/utility/Editable";
 import type { BlockProps } from "@/utils/types";
 import { classNames } from "@/utils/common";
 import { getAddressText, getPhoneLink, type AddressData } from "./logic";
@@ -25,14 +30,18 @@ export default function ContactBlock({
 }: ContactBlockProps) {
   return (
     <BlockWrapper {...block}>
-      <div className={classNames("contact-block", map && "contact-block-split")}>
+      <div
+        className={classNames("contact-block", map && "contact-block-split")}
+      >
         <dl className="contact-block-info">
           {address && (
             <>
               <dt>Address</dt>
               <dd>
                 <LinkObject href={getMapLink(getAddressText(address))}>
-                  {getAddressText(address)}
+                  <EditableMark field="address">
+                    {getAddressText(address)}
+                  </EditableMark>
                 </LinkObject>
               </dd>
             </>
@@ -41,7 +50,9 @@ export default function ContactBlock({
             <>
               <dt>Phone</dt>
               <dd>
-                <LinkObject href={getPhoneLink(phone)}>{phone}</LinkObject>
+                <LinkObject href={getPhoneLink(phone)}>
+                  <EditableText field="phone">{phone}</EditableText>
+                </LinkObject>
               </dd>
             </>
           )}
@@ -49,7 +60,9 @@ export default function ContactBlock({
             <>
               <dt>Email</dt>
               <dd>
-                <LinkObject href={`mailto:${email}`}>{email}</LinkObject>
+                <LinkObject href={`mailto:${email}`}>
+                  <EditableText field="email">{email}</EditableText>
+                </LinkObject>
               </dd>
             </>
           )}
@@ -57,16 +70,28 @@ export default function ContactBlock({
             <>
               <dt>Hours</dt>
               <dd>
-                {hours.map((item) => (
-                  <p key={item.days}>
-                    <strong>{item.days}:</strong> {item.hours}
+                {hours.map((item, index) => (
+                  <p key={index}>
+                    <strong>
+                      <EditableText field={`hours.${index}.days`}>
+                        {item.days}
+                      </EditableText>
+                      :
+                    </strong>{" "}
+                    <EditableText field={`hours.${index}.hours`}>
+                      {item.hours}
+                    </EditableText>
                   </p>
                 ))}
               </dd>
             </>
           )}
         </dl>
-        {map && <Map {...map} />}
+        {map && (
+          <EditableScope field="map">
+            <Map {...map} />
+          </EditableScope>
+        )}
       </div>
     </BlockWrapper>
   );

@@ -5,6 +5,7 @@ import Button from "@/components/modules/Button";
 import ImageObject from "@/components/modules/ImageObject";
 import BlockWrapper from "@/components/utility/BlockWrapper";
 import Dialog from "@/components/utility/Dialog";
+import { EditableMark } from "@/components/utility/Editable";
 import Grid from "@/components/utility/Grid";
 import type { BlockProps, ColumnCount, ImageData } from "@/utils/types";
 import { getNextImage } from "./logic";
@@ -56,12 +57,14 @@ export default function Gallery({
               setActiveIndex(index);
             }}
           >
-            <ImageObject
-              {...item}
-              alt=""
-              cover
-              sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw"
-            />
+            <EditableMark field={`items.${index}`}>
+              <ImageObject
+                {...item}
+                alt=""
+                cover
+                sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
+            </EditableMark>
           </button>
         ))}
       </Grid>

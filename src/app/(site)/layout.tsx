@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import EditButton from "@/components/global/EditButton";
+import { isSignInSkipped } from "@/server/auth";
 import "@/styles/reset.css";
 import "@/styles/globals.css";
 
@@ -23,6 +25,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <main>{children}</main>
+        <EditButton alwaysShow={isSignInSkipped()} />
       </body>
     </html>
   );

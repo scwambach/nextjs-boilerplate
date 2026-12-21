@@ -1,0 +1,23 @@
+.inline-text,
+.inline-html {
+  border-radius: 2px;
+  outline: 1px dashed transparent;
+  outline-offset: 3px;
+  cursor: text;
+}
+
+.inline-text:hover,
+.inline-html:hover {
+  outline-color: currentcolor;
+}
+
+.inline-text:focus,
+.inline-html:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+.inline-text:empty::before,
+.inline-html:empty::before {
+  content: "Type here";
+  opacity: 0.5;
+}

@@ -1,0 +1,48 @@
+.field-input {
+  width: 100%;
+  min-width: 0;
+  border-radius: 4px;
+  scroll-margin: 5rem;
+}
+
+.field-input-active {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 6px;
+}
+
+.field-input input,
+.field-input select,
+.field-input textarea {
+  box-sizing: border-box;
+}
+
+.field-input-help {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.field-input-people,
+.field-input-object {
+  box-sizing: border-box;
+  gap: 0.75rem;
+}
+
+.field-input-object {
+  padding: 1rem;
+  border: 1px solid var(--color-gray);
+  border-radius: 8px;
+}
+
+.field-input-people legend,
+.field-input-object legend {
+  font-weight: bold;
+}
+
+.field-input-people legend {
+  margin-bottom: 0.5rem;
+}
+
+.field-input-object legend {
+  padding: 0 0.25rem;
+}

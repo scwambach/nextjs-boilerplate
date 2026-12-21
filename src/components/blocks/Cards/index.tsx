@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import Button, { type ButtonProps } from "@/components/modules/Button";
 import Card, { type CardProps } from "@/components/modules/Card";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import { EditableScope } from "@/components/utility/Editable";
 import Grid from "@/components/utility/Grid";
 import type { BlockProps, ColumnCount } from "@/utils/types";
 import { getChildHeadingLevel } from "@/utils/common";
@@ -31,28 +32,34 @@ export default function Cards({
   headingLevel = 2,
   ...block
 }: CardsProps) {
-  const pageCount = Math.max(1, Math.ceil(items.length / itemsPerPage));
+  const perPage = Math.max(1, Math.floor(itemsPerPage));
+  const pageCount = Math.max(1, Math.ceil(items.length / perPage));
   const page = useSyncExternalStore(
     subscribeToPage,
     () => getPage(window.location.search, pageParam, pageCount),
     () => 1,
   );
-  const shownItems = paginated ? getPageItems(items, page, itemsPerPage) : items;
+  const firstIndex = paginated ? (page - 1) * perPage : 0;
+  const shownItems = paginated ? getPageItems(items, page, perPage) : items;
 
   return (
     <BlockWrapper {...block} headingLevel={headingLevel}>
       {shownItems.length > 0 ? (
         <Grid columns={columns}>
           {shownItems.map((item, index) => (
-            <Card
-              key={`${item.title}-${index}`}
-              headingLevel={
-                block.heading
-                  ? getChildHeadingLevel(headingLevel)
-                  : headingLevel
-              }
-              {...item}
-            />
+            <EditableScope
+              key={firstIndex + index}
+              field={item.editPath ?? `items.${firstIndex + index}`}
+            >
+              <Card
+                headingLevel={
+                  block.heading
+                    ? getChildHeadingLevel(headingLevel)
+                    : headingLevel
+                }
+                {...item}
+              />
+            </EditableScope>
           ))}
         </Grid>
       ) : (
@@ -94,7 +101,9 @@ export default function Cards({
       )}
       {button && (
         <div className="cards-button">
-          <Button {...button} />
+          <EditableScope field="button">
+            <Button {...button} />
+          </EditableScope>
         </div>
       )}
     </BlockWrapper>

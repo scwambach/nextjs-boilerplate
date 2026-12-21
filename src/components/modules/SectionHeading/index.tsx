@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EditableText } from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
 import type { HeadingLevel } from "@/utils/types";
 import "./styles.scss";
@@ -16,11 +17,18 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   if (!heading && !subheading) return null;
 
-
   return (
     <div className="section-heading">
-      {heading && <Heading level={headingLevel}>{heading}</Heading>}
-      {subheading && <div className="section-subheading">{subheading}</div>}
+      {heading && (
+        <Heading level={headingLevel}>
+          <EditableText field="heading">{heading}</EditableText>
+        </Heading>
+      )}
+      {subheading && (
+        <div className="section-subheading">
+          <EditableText field="subheading">{subheading}</EditableText>
+        </div>
+      )}
     </div>
   );
 }

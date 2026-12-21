@@ -1,5 +1,6 @@
 import Event, { type EventProps } from "@/components/modules/Event";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import { EditableScope } from "@/components/utility/Editable";
 import type { BlockProps } from "@/utils/types";
 import { getChildHeadingLevel } from "@/utils/common";
 import "./styles.scss";
@@ -16,16 +17,18 @@ export default function Events({
   return (
     <BlockWrapper {...block} headingLevel={headingLevel}>
       <ul className="events">
-        {items.map((item) => (
-          <li key={`${item.date}-${item.title}`}>
-            <Event
-              headingLevel={
-                block.heading
-                  ? getChildHeadingLevel(headingLevel)
-                  : headingLevel
-              }
-              {...item}
-            />
+        {items.map((item, index) => (
+          <li key={index}>
+            <EditableScope field={item.editPath ?? `items.${index}`}>
+              <Event
+                headingLevel={
+                  block.heading
+                    ? getChildHeadingLevel(headingLevel)
+                    : headingLevel
+                }
+                {...item}
+              />
+            </EditableScope>
           </li>
         ))}
       </ul>

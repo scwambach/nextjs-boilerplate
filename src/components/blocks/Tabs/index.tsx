@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import { EditableText } from "@/components/utility/Editable";
 import type { BlockProps } from "@/utils/types";
 import { getNextTab } from "./logic";
 import "./styles.scss";
@@ -41,7 +42,7 @@ export default function Tabs({ items, ...block }: TabsProps) {
         >
           {items.map((item, index) => (
             <button
-              key={item.label}
+              key={index}
               ref={(element) => {
                 tabRefs.current[index] = element;
               }}
@@ -54,13 +55,15 @@ export default function Tabs({ items, ...block }: TabsProps) {
               tabIndex={index === activeIndex ? 0 : -1}
               onClick={() => setActiveIndex(index)}
             >
-              {item.label}
+              <EditableText field={`items.${index}.label`}>
+                {item.label}
+              </EditableText>
             </button>
           ))}
         </div>
         {items.map((item, index) => (
           <div
-            key={item.label}
+            key={index}
             role="tabpanel"
             id={`${id}-panel-${index}`}
             className="tabs-panel"

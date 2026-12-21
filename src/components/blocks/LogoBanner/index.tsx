@@ -1,4 +1,5 @@
 import ImageObject from "@/components/modules/ImageObject";
+import { EditableMark } from "@/components/utility/Editable";
 import type { ImageData } from "@/utils/types";
 import { classNames } from "@/utils/common";
 import "./styles.scss";
@@ -18,9 +19,13 @@ export default function LogoBanner({
 }: LogoBannerProps) {
   return (
     <section id={id} className={classNames("logo-banner", className)}>
-      <ImageObject {...backgroundImage} cover />
+      <EditableMark field="backgroundImage">
+        <ImageObject {...backgroundImage} cover />
+      </EditableMark>
       <div className="logo-banner-logo">
-        <ImageObject {...logo} sizes="320px" />
+        <EditableMark field="logo">
+          <ImageObject {...logo} sizes="320px" />
+        </EditableMark>
       </div>
     </section>
   );

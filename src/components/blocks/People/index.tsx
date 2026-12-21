@@ -1,5 +1,6 @@
 import Person, { type PersonProps } from "@/components/modules/Person";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import { EditableScope } from "@/components/utility/Editable";
 import Grid from "@/components/utility/Grid";
 import type { BlockProps, ColumnCount } from "@/utils/types";
 import { getChildHeadingLevel } from "@/utils/common";
@@ -18,14 +19,17 @@ export default function People({
   return (
     <BlockWrapper {...block} headingLevel={headingLevel}>
       <Grid columns={columns}>
-        {items.map((item) => (
-          <Person
-            key={item.name}
-            headingLevel={
-              block.heading ? getChildHeadingLevel(headingLevel) : headingLevel
-            }
-            {...item}
-          />
+        {items.map((item, index) => (
+          <EditableScope key={index} field={item.editPath ?? `items.${index}`}>
+            <Person
+              headingLevel={
+                block.heading
+                  ? getChildHeadingLevel(headingLevel)
+                  : headingLevel
+              }
+              {...item}
+            />
+          </EditableScope>
         ))}
       </Grid>
     </BlockWrapper>

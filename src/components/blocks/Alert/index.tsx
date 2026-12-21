@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { EditableText } from "@/components/utility/Editable";
 import { getAlertProps } from "./logic";
 import {
   WarningCircleIcon,
@@ -52,7 +53,11 @@ export default function Alert({
         <AlertIcon variant={variant} />
       </div>
       <div className="alert-content">
-        {title && <div className="alert-title">{title}</div>}
+        {title && (
+          <div className="alert-title">
+            <EditableText field="title">{title}</EditableText>
+          </div>
+        )}
         <div className="alert-message">{children}</div>
       </div>
       {dismissible && onClose && (

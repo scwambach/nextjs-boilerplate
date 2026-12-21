@@ -5,6 +5,11 @@ import Button, { type ButtonProps } from "@/components/modules/Button";
 import ImageObject from "@/components/modules/ImageObject";
 import LinkObject from "@/components/modules/LinkObject";
 import Dialog from "@/components/utility/Dialog";
+import {
+  EditableMark,
+  EditableScope,
+  EditableText,
+} from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
 import type { HeadingLevel, ImageData } from "@/utils/types";
 import { formatTime, getDateParts } from "@/utils/common";
@@ -23,6 +28,8 @@ export interface EventProps {
   location?: { name: string; address?: string };
   poster?: ImageData;
   links?: ButtonProps[];
+  /** Where this is saved, when it comes from the events list */
+  editPath?: string;
 }
 
 export default function Event({
@@ -48,15 +55,17 @@ export default function Event({
   return (
     <article className="event">
       <time dateTime={date} className="event-date">
-        {dateParts ? (
-          <>
-            <span>{dateParts.month}</span>
-            <span className="event-day">{dateParts.day}</span>
-            <span>{dateParts.year}</span>
-          </>
-        ) : (
-          date
-        )}
+        <EditableMark field="date">
+          {dateParts ? (
+            <>
+              <span>{dateParts.month}</span>
+              <span className="event-day">{dateParts.day}</span>
+              <span>{dateParts.year}</span>
+            </>
+          ) : (
+            date
+          )}
+        </EditableMark>
       </time>
       {poster && (
         <>
@@ -67,7 +76,9 @@ export default function Event({
             onClick={() => setIsPosterOpen(true)}
             aria-label={`View poster for ${title}`}
           >
-            <ImageObject {...poster} alt="" cover sizes="160px" />
+            <EditableMark field="poster">
+              <ImageObject {...poster} alt="" cover sizes="160px" />
+            </EditableMark>
           </button>
           <Dialog
             isOpen={isPosterOpen}
@@ -80,27 +91,43 @@ export default function Event({
         </>
       )}
       <div className="event-info">
-        <Heading level={headingLevel} className="event-title">{title}</Heading>
+        <Heading level={headingLevel} className="event-title">
+          <EditableText field="title">{title}</EditableText>
+        </Heading>
         {location && (
           <p>
-            {location.name}
+            <EditableText field="location.name">{location.name}</EditableText>
             {location.address && (
               <>
                 <br />
                 <LinkObject href={getMapLink(location.address)}>
-                  {location.address}
+                  <EditableText field="location.address">
+                    {location.address}
+                  </EditableText>
                 </LinkObject>
               </>
             )}
           </p>
         )}
-        <p>{getTimeText(startTime, endTime)}</p>
-        {doorsOpenTime && <p>Doors open at {formatTime(doorsOpenTime)}</p>}
+        <p>
+          <EditableMark field="startTime">
+            {getTimeText(startTime, endTime)}
+          </EditableMark>
+        </p>
+        {doorsOpenTime && (
+          <p>
+            <EditableMark field="doorsOpenTime">
+              Doors open at {formatTime(doorsOpenTime)}
+            </EditableMark>
+          </p>
+        )}
       </div>
       {links && links.length > 0 && (
         <div className="button-group">
-          {links.map((link) => (
-            <Button key={link.label} {...link} />
+          {links.map((link, index) => (
+            <EditableScope key={index} field={`links.${index}`}>
+              <Button {...link} />
+            </EditableScope>
           ))}
         </div>
       )}

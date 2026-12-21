@@ -1,4 +1,5 @@
 import LinkObject from "@/components/modules/LinkObject";
+import { EditableText } from "@/components/utility/Editable";
 import { getDirectionsUrl, getMapUrl } from "./logic";
 import "./styles.scss";
 
@@ -20,7 +21,7 @@ export default function Map({ id, lat, lng, label }: MapProps) {
         loading="lazy"
       />
       <LinkObject href={getDirectionsUrl(lat, lng)}>
-        Get directions to {label}
+        Get directions to <EditableText field="label">{label}</EditableText>
       </LinkObject>
     </div>
   );

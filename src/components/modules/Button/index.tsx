@@ -1,5 +1,6 @@
 import type { MouseEventHandler, ReactNode } from "react";
 import LinkObject from "@/components/modules/LinkObject";
+import { EditableText } from "@/components/utility/Editable";
 import { classNames } from "@/utils/common";
 import "./styles.scss";
 
@@ -32,7 +33,7 @@ export default function Button({
   );
   const content = (
     <>
-      {label}
+      <EditableText field="label">{label}</EditableText>
       {icon && (
         <span className="button-icon" aria-hidden="true">
           {icon}
