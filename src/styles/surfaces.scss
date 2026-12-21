@@ -1,0 +1,36 @@
+/* Theme color backgrounds shared by blocks */
+.block-primary {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary-darker);
+}
+
+.block-secondary {
+  background-color: var(--color-secondary-lighter);
+  color: var(--color-secondary-darker);
+}
+
+.block-tertiary {
+  background-color: var(--color-tertiary-lighter);
+  color: var(--color-tertiary-darker);
+}
+
+.block-quaternary {
+  background-color: var(--color-quaternary-lighter);
+  color: var(--color-quaternary-darker);
+}
+
+/* Same dark theme colors as Alert and Badge */
+[data-theme="dark"] .block-primary {
+  background-color: #c5d0ff;
+  color: #17245f;
+}
+
+[data-theme="dark"] .block-secondary {
+  background-color: #b9edc3;
+  color: #173e24;
+}
+
+[data-theme="dark"] .block-tertiary {
+  background-color: #ffd2b8;
+  color: #57230e;
+}

@@ -1,0 +1,32 @@
+.quote {
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.quote-text {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem;
+  color: var(--color-black);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.quote .quote-person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-style: normal;
+  text-align: left;
+}
+
+.quote-person img {
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.quote-role {
+  display: block;
+  margin-top: 0.25rem;
+}

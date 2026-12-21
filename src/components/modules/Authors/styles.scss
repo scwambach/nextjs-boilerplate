@@ -1,0 +1,18 @@
+.authors {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.authors-avatars {
+  display: flex;
+}
+
+.authors-avatars .avatar:not(:first-child) {
+  margin-left: -1rem;
+}
+
+.authors-names {
+  font-size: 0.875rem;
+  font-weight: 600;
+}

@@ -1,16 +1,16 @@
 import Image from "next/image";
 import photo from "@/images/photo.jpg";
-import Accordion from "@/components/Accordion";
-import Alert from "@/components/Alert";
-import DialogExamples from "@/components/DialogExamples";
-import Avatar from "@/components/Avatar";
-import BadgeExamples from "@/components/BadgeExamples";
-import LoadingSpinner from "@/components/LoadingSpinner";
-import ThemeToggle from "@/components/ThemeToggle";
+import Accordion from "@/components/modules/Accordion";
+import Alert from "@/components/blocks/Alert";
+import DialogExamples from "@/components/examples/DialogExamples";
+import Avatar from "@/components/modules/Avatar";
+import BadgeExamples from "@/components/examples/BadgeExamples";
+import LoadingSpinner from "@/components/utility/LoadingSpinner";
+import ThemeToggle from "@/components/global/ThemeToggle";
 import {
   DismissibleAlerts,
   DismissibleBadges,
-} from "@/components/DismissibleExamples";
+} from "@/components/examples/DismissibleExamples";
 
 const accordionItems = [
   {
