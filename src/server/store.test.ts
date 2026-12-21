@@ -1,8 +1,9 @@
 /** @jest-environment node */
+import { getStore } from "@netlify/blobs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { createLocalStore } from "./store";
+import { createLocalStore, getContentStore } from "./store";
 
 jest.mock("@netlify/blobs", () => ({ getStore: jest.fn() }));
 
@@ -40,5 +41,29 @@ describe("createLocalStore", () => {
     await expect(store.getFile("/etc/hosts")).rejects.toThrow(
       "Bad storage key",
     );
+  });
+});
+
+describe("getContentStore on Netlify", () => {
+  const get = jest.fn();
+  const list = jest.fn();
+
+  beforeEach(() => {
+    jest.mocked(getStore).mockReturnValue({ get, list } as never);
+    get.mockReset();
+  });
+
+  it("never reads a key that isn't there, because that can hang", async () => {
+    list.mockResolvedValue({ blobs: [{ key: "live.json.old" }] });
+    const store = getContentStore();
+    expect(await store.getJson("live.json")).toBeNull();
+    expect(await store.getFile("live.json")).toBeNull();
+    expect(get).not.toHaveBeenCalled();
+  });
+
+  it("reads a key that is there", async () => {
+    list.mockResolvedValue({ blobs: [{ key: "live.json" }] });
+    get.mockResolvedValue({ a: 1 });
+    expect(await getContentStore().getJson("live.json")).toEqual({ a: 1 });
   });
 });

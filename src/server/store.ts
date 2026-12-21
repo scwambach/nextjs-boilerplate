@@ -22,13 +22,23 @@ const createNetlifyStore = (): Store => {
   // Throws when the site isn't running on Netlify
   const store = getStore({ name: STORE_NAME, consistency: "strong" });
 
+  // On Netlify, reading a key that doesn't exist can hang until the page fails.
+  // Listing always answers, so look there first.
+  const exists = async (key: string) => {
+    const { blobs } = await store.list({ prefix: key });
+    return blobs.some((blob) => blob.key === key);
+  };
+
   return {
     getJson: async <T>(key: string) =>
-      ((await store.get(key, { type: "json" })) as T | null) ?? null,
+      (await exists(key))
+        ? (((await store.get(key, { type: "json" })) as T | null) ?? null)
+        : null,
     setJson: async (key, data) => {
       await store.setJSON(key, data);
     },
-    getFile: (key) => store.get(key, { type: "arrayBuffer" }),
+    getFile: async (key) =>
+      (await exists(key)) ? store.get(key, { type: "arrayBuffer" }) : null,
     setFile: async (key, data) => {
       await store.set(key, data);
     },
