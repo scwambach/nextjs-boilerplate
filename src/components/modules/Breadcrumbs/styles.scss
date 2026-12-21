@@ -1,0 +1,17 @@
+.breadcrumbs-list {
+  flex-flow: row wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.breadcrumbs-item a,
+.breadcrumbs-item a:visited {
+  color: inherit;
+}
+
+.breadcrumbs-item:not(:last-child)::after {
+  content: "/" / "";
+  margin-left: 0.5rem;
+}

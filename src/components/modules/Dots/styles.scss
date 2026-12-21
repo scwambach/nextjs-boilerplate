@@ -1,0 +1,38 @@
+.dots {
+  display: flex;
+  align-items: center;
+}
+
+.dots-button,
+.dots-button:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background: none;
+}
+
+.dots-button::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  transition: background-color 0.2s ease;
+}
+
+.dots-button:hover::before {
+  background-color: var(--color-primary-light);
+}
+
+.dots-button[aria-current="true"]::before {
+  background-color: var(--color-primary);
+}
+
+.dots-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+}

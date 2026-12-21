@@ -1,0 +1,42 @@
+.edit-canvas {
+  position: relative;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* Matches the space between blocks on the live page */
+.edit-canvas-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Above the site header and its dropdowns, below the editor bar */
+.edit-canvas-frame {
+  position: absolute;
+  z-index: 45;
+  box-sizing: border-box;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.edit-canvas-frame[hidden] {
+  display: none;
+}
+
+.edit-canvas-editing [data-edit-kind="mark"] {
+  cursor: pointer;
+}
+
+.edit-canvas-editing [data-edit-kind="mark"]:hover > * {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Lets clicks on maps and videos reach the editor */
+.edit-canvas-editing iframe,
+.edit-canvas-editing video {
+  pointer-events: none;
+}

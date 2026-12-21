@@ -1,0 +1,20 @@
+.contact-block {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .contact-block-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-block-info {
+  gap: 1.25rem 1.5rem;
+  line-height: 1.5;
+}
+
+.contact-block-info dd {
+  overflow-wrap: anywhere;
+}

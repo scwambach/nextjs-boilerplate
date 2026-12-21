@@ -1,0 +1,41 @@
+.person {
+  height: 100%;
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--color-gray);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  box-shadow: var(--box-shadow);
+  color: var(--color-black);
+}
+
+.person-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 4rem;
+  font-weight: 600;
+}
+
+.person-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+
+.person-name {
+  font-size: 1.25rem;
+}
+
+.person-socials {
+  gap: 0.5rem;
+}
+
+.person-socials a {
+  display: flex;
+}

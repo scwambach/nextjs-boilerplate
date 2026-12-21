@@ -1,0 +1,20 @@
+/* Theme color backgrounds shared by blocks */
+.block-primary {
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary-darker);
+}
+
+.block-secondary {
+  background-color: var(--color-secondary-lighter);
+  color: var(--color-secondary-darker);
+}
+
+.block-tertiary {
+  background-color: var(--color-tertiary-lighter);
+  color: var(--color-tertiary-darker);
+}
+
+.block-quaternary {
+  background-color: var(--color-quaternary-lighter);
+  color: var(--color-quaternary-darker);
+}

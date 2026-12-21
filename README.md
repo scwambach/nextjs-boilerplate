@@ -20,6 +20,31 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Edit mode
+
+Open [http://localhost:3000/edit](http://localhost:3000/edit), or use the **Edit** button on any page.
+
+- Click any words to type over them. Click a picture, date or icon to change it in the side panel.
+- **All content** lists the pages, blog posts, events and people, with a button to add more.
+- **Whole site**, at the top of that list, holds the site name, logo, header menu with dropdowns, and footer. You can also click them on any page.
+- Changes save by themselves as a draft. Visitors see them after you press **Publish**.
+- New pages and posts stay hidden until "Show it on the site" is checked and you publish.
+
+### Where things are kept
+
+- On Netlify, content and pictures are kept in Netlify Blobs. Anywhere else, they are kept in the `.content-data` folder, which git ignores.
+- Until the first publish, the site shows `src/content/defaults.ts`.
+- Other hosts need their own version of `src/server/store.ts`, because most of them don't keep files.
+
+### Signing in
+
+On your own computer, Edit mode opens without signing in. The live site stays locked until you set the values in `.env.example`. The owner then gets a sign-in link by email.
+
+### Adding a field or block
+
+1. Build the block in `src/components/blocks`. Wrap its words in `EditableText` and its pictures in `EditableMark`.
+2. List its fields in `src/content/schema.ts`. The side panel and the safety checks both come from that list.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

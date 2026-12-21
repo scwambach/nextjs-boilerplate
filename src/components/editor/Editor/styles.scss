@@ -1,0 +1,178 @@
+.editor {
+  --editor-bar-height: 3.5rem;
+
+  width: 100%;
+}
+
+.editor-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--editor-bar-height);
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--color-gray);
+  background-color: var(--color-surface);
+}
+
+.editor-title {
+  overflow: hidden;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.editor-status {
+  flex: 1;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.editor-status-problem {
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editor-actions form {
+  width: auto;
+}
+
+.editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+}
+
+.editor-workspace-preview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Stands in for the page while the header or footer is open */
+.editor-page-spot {
+  margin: auto;
+  padding: 4rem 1rem;
+}
+
+/* Small buttons used all over Edit mode */
+.editor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.editor-button-quiet,
+.editor-icon-button {
+  background-color: var(--color-gray);
+  color: var(--color-black);
+}
+
+.editor-button-quiet:hover,
+.editor-icon-button:hover {
+  color: white;
+}
+
+.editor-button-publish {
+  background-color: #2a6b3d;
+}
+
+.editor-button-publish:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+.editor-icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+
+.editor-button:disabled,
+.editor-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.editor-button:focus-visible,
+.editor-icon-button:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.editor-link {
+  padding: 0.375rem;
+  background: none;
+  color: var(--color-black);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* On small screens the panel slides under the page */
+@media (max-width: 959px) {
+  .editor {
+    --editor-bar-height: 6.5rem;
+  }
+
+  .editor-bar {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .editor-title {
+    flex: 1;
+  }
+
+  .editor-status {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+
+  .editor-actions {
+    gap: 0.375rem;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .editor-actions .editor-button {
+    padding: 0.375rem 0.5rem;
+  }
+
+  .editor-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-workspace:not(.editor-workspace-preview) {
+    padding-bottom: 45dvh;
+  }
+
+  .editor .edit-panel {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 55;
+    height: 45dvh;
+    border-top: 2px solid var(--color-primary);
+    border-left: 0;
+  }
+}

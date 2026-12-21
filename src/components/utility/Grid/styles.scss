@@ -1,0 +1,20 @@
+.grid {
+  display: grid;
+  width: 100%;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .grid:not(.grid-1) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  @for $columns from 3 through 6 {
+    .grid.grid-#{$columns} {
+      grid-template-columns: repeat($columns, minmax(0, 1fr));
+    }
+  }
+}

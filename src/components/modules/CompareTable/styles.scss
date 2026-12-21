@@ -1,0 +1,62 @@
+.compare-table {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border: 1px solid var(--color-gray);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  box-shadow: var(--box-shadow);
+  color: var(--color-black);
+}
+
+.compare-table-primary {
+  --compare-color: var(--color-primary);
+}
+
+.compare-table-secondary {
+  --compare-color: var(--color-secondary);
+}
+
+.compare-table-tertiary {
+  --compare-color: var(--color-tertiary);
+}
+
+.compare-table-quaternary {
+  --compare-color: var(--color-quaternary);
+}
+
+.compare-table-highlight {
+  border: 3px solid var(--compare-color);
+}
+
+.compare-table-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.compare-table-heading {
+  font-size: 2rem;
+}
+
+.compare-table-items {
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.compare-table-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.25;
+}
+
+.compare-table-items svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--compare-color);
+}
+
+.compare-table-link {
+  margin-top: auto;
+}

@@ -1,0 +1,36 @@
+.button-object {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.button-object:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-object:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+/* Links styled as buttons keep the button text color in every link state */
+a.button-object,
+a.button-object:visited,
+a.button-object:hover {
+  color: white;
+  text-decoration: none;
+}
+
+.button-icon {
+  display: inline-flex;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
