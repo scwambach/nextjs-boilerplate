@@ -35,12 +35,22 @@ describe("drafts", () => {
     expect(await getLiveContent()).toBe(DEFAULT_CONTENT);
 
     await publishDraft(savedAt);
-    expect(await getLiveContent()).toBe(changed);
+    expect(await getLiveContent()).toEqual(changed);
     expect(await getDraft()).toEqual({
       content: changed,
       savedAt,
       liveSavedAt: savedAt,
     });
+  });
+
+  it("adds the header and footer to content saved before they existed", async () => {
+    const old: Partial<typeof changed> = { ...changed };
+    delete old.site;
+    data.set("draft.json", { content: old, savedAt: "t" });
+    data.set("live.json", { content: old, savedAt: "t" });
+    expect((await getDraft()).content.site).toBe(DEFAULT_CONTENT.site);
+    expect((await getLiveContent()).site).toBe(DEFAULT_CONTENT.site);
+    expect((await getLiveContent()).posts).toEqual([]);
   });
 
   it("never saves or publishes over changes made somewhere else", async () => {

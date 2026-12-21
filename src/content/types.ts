@@ -44,12 +44,29 @@ export interface PersonEntry {
   [key: string]: unknown;
 }
 
+/** Things that show on every page. The fields are listed in SITE_SECTIONS. */
+export interface SiteSections {
+  settings: {
+    siteName?: string;
+    description?: string;
+    logo?: ImageData;
+    /** Used in dark mode. Without it, the logo stays the same. */
+    darkLogo?: ImageData;
+  };
+  header: Data;
+  footer: Data;
+}
+
+export type SiteSectionName = keyof SiteSections;
+
 /** Everything that can be edited on the site */
 export interface SiteContent {
+  site: SiteSections;
   pages: PageEntry[];
   posts: PostEntry[];
   events: EventEntry[];
   people: PersonEntry[];
 }
 
-export type CollectionName = keyof SiteContent;
+/** The lists that can be added to */
+export type CollectionName = Exclude<keyof SiteContent, "site">;

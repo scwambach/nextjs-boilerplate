@@ -6,7 +6,6 @@ import DialogExamples from "@/components/examples/DialogExamples";
 import Avatar from "@/components/modules/Avatar";
 import BadgeExamples from "@/components/examples/BadgeExamples";
 import LoadingSpinner from "@/components/utility/LoadingSpinner";
-import ThemeToggle from "@/components/global/ThemeToggle";
 import {
   DismissibleAlerts,
   DismissibleBadges,
@@ -36,7 +35,6 @@ const accordionItems = [
 export default function Home() {
   return (
     <div className="container content">
-      <ThemeToggle />
       <h1>Main Heading (H1)</h1>
 
       <section style={{ margin: "2rem 0" }}>

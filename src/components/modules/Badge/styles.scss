@@ -40,7 +40,7 @@
 }
 
 .badge-close:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: color-mix(in srgb, currentColor 15%, transparent);
 }
 
 .badge-close:focus {
@@ -90,22 +90,4 @@
   background-color: var(--color-quaternary-lighter);
   border-color: var(--color-quaternary);
   color: var(--color-quaternary-darker);
-}
-
-[data-theme="dark"] .badge-primary {
-  background-color: #c5d0ff;
-  border-color: #91a2f5;
-  color: #17245f;
-}
-
-[data-theme="dark"] .badge-secondary {
-  background-color: #b9edc3;
-  border-color: #70c786;
-  color: #173e24;
-}
-
-[data-theme="dark"] .badge-tertiary {
-  background-color: #ffd2b8;
-  border-color: #f29b6b;
-  color: #57230e;
 }

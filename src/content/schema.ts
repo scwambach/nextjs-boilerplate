@@ -1,4 +1,4 @@
-import type { Data } from "./types";
+import type { Data, SiteSectionName } from "./types";
 
 /**
  * Describes every piece of content that can be edited. The Edit mode forms, the
@@ -218,26 +218,37 @@ const eventFields: Field[] = [
   buttons(),
 ];
 
+const socials = list(
+  "socials",
+  "Social links",
+  "Link",
+  [
+    text("label", "Name", {
+      required: true,
+      help: "Read out loud by screen readers",
+    }),
+    url("href", "Goes to", { required: true }),
+    icon("icon", "Icon"),
+  ],
+  { label: "Website", href: "https://", icon: "globe" },
+);
+
 const personFields: Field[] = [
   text("name", "Name", { required: true }),
   text("title", "Job title"),
   text("company", "Company"),
   image("image", "Photo"),
-  list(
-    "socials",
-    "Social links",
-    "Link",
-    [
-      text("label", "Name", {
-        required: true,
-        help: "Read out loud by screen readers",
-      }),
-      url("href", "Goes to", { required: true }),
-      icon("icon", "Icon"),
-    ],
-    { label: "Website", href: "https://", icon: "globe" },
-  ),
+  socials,
 ];
+
+const linkFields: Field[] = [
+  text("label", "Words", { required: true }),
+  url("href", "Goes to", {
+    required: true,
+    help: "A page like /blog, a spot like #contact, or a full web address",
+  }),
+];
+const linkStarter = { label: "New link", href: "/" };
 
 const eventStarter = {
   title: "New event",
@@ -773,3 +784,78 @@ export const COLLECTIONS = {
 export const COLLECTION_NAMES = Object.keys(
   COLLECTIONS,
 ) as (keyof typeof COLLECTIONS)[];
+
+export interface SiteSectionSchema {
+  label: string;
+  help: string;
+  fields: Field[];
+}
+
+/** Things that show on every page, so there is only one of each */
+export const SITE_SECTIONS: Record<SiteSectionName, SiteSectionSchema> = {
+  settings: {
+    label: "Site settings",
+    help: "Site name and logo",
+    fields: [
+      text("siteName", "Site name", { required: true }),
+      image("logo", "Logo", {
+        help: "Shows in place of the site name in the header",
+      }),
+      image("darkLogo", "Logo for dark mode", {
+        help: "Add a light version if your logo is hard to see on a dark page",
+      }),
+      textarea("description", "Description for search engines"),
+    ],
+  },
+  header: {
+    label: "Header",
+    help: "Main menu, dropdowns and button",
+    fields: [
+      list(
+        "menu",
+        "Menu",
+        "Menu item",
+        [
+          text("label", "Words", { required: true }),
+          url("href", "Goes to", {
+            help: "Leave empty if this only opens a dropdown",
+          }),
+          list(
+            "items",
+            "Dropdown links",
+            "Dropdown link",
+            linkFields,
+            linkStarter,
+          ),
+        ],
+        linkStarter,
+      ),
+      object("button", "Button", buttonFields),
+    ],
+  },
+  footer: {
+    label: "Footer",
+    help: "Footer words, menus and social links",
+    fields: [
+      rich("text", "Words"),
+      list(
+        "menus",
+        "Menus",
+        "Menu",
+        [
+          text("heading", "Heading"),
+          list("links", "Links", "Link", linkFields, linkStarter),
+        ],
+        { heading: "New menu", links: [linkStarter] },
+      ),
+      socials,
+      text("copyright", "Small print", {
+        help: "Shows after the year and site name",
+      }),
+    ],
+  },
+};
+
+export const SITE_SECTION_NAMES = Object.keys(
+  SITE_SECTIONS,
+) as SiteSectionName[];

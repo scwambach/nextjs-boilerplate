@@ -1,26 +1,21 @@
 "use client";
 
 import { Moon, Sun } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { getTheme, saveTheme, subscribeToTheme, type Theme } from "./logic";
 import "./styles.scss";
 
-type Theme = "light" | "dark";
-
-const getInitialTheme = (): Theme => {
-  if (typeof window === "undefined") {
-    return "light";
-  }
-
-  const savedTheme = window.localStorage.getItem("theme");
-  return savedTheme === "dark" ? "dark" : "light";
-};
-
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  // The server can't know the saved theme, so the first draw is always light
+  const theme = useSyncExternalStore<Theme>(
+    subscribeToTheme,
+    getTheme,
+    () => "light",
+  );
 
+  // Reads the saved theme, since the first draw can be wrong about it
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("theme", theme);
+    document.documentElement.dataset.theme = getTheme();
   }, [theme]);
 
   const nextTheme = theme === "light" ? "dark" : "light";
@@ -30,7 +25,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       className="theme-toggle"
-      onClick={() => setTheme(nextTheme)}
+      onClick={() => saveTheme(nextTheme)}
       aria-label={label}
       title={label}
     >

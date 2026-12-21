@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { DEFAULT_CONTENT } from "@/content/defaults";
 import type { SiteContent } from "@/content/types";
 import { getContentStore } from "./store";
@@ -22,13 +23,20 @@ export interface Draft {
 /** Thrown when the draft was changed somewhere else, like in another tab */
 export class ContentChangedError extends Error {}
 
+/** Content saved before a part of the site existed gets that part's start */
+const fillIn = (content: SiteContent): SiteContent => ({
+  ...DEFAULT_CONTENT,
+  ...content,
+});
+
 /**
  * Gets what visitors see
  * @returns Published content, or the starting content before the first publish
  */
-export const getLiveContent = async (): Promise<SiteContent> =>
-  (await getContentStore().getJson<SavedContent>(LIVE_KEY))?.content ??
-  DEFAULT_CONTENT;
+export const getLiveContent = cache(async (): Promise<SiteContent> => {
+  const live = await getContentStore().getJson<SavedContent>(LIVE_KEY);
+  return live ? fillIn(live.content) : DEFAULT_CONTENT;
+});
 
 /**
  * Gets what the editor works on
@@ -42,7 +50,7 @@ export const getDraft = async (): Promise<Draft> => {
   ]);
 
   return {
-    content: draft?.content ?? live?.content ?? DEFAULT_CONTENT,
+    content: fillIn(draft?.content ?? live?.content ?? DEFAULT_CONTENT),
     savedAt: draft?.savedAt ?? null,
     liveSavedAt: live?.savedAt ?? null,
   };

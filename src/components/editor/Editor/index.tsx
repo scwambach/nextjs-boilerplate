@@ -15,6 +15,7 @@ import {
   copyEntry,
   createEntry,
   getCrumbs,
+  getEntryPath,
   getLabel,
   getPublicPath,
   type OpenEntry,
@@ -22,8 +23,15 @@ import {
 import { useContentEditor } from "@/components/editor/useContentEditor";
 import type { SaveStatus } from "@/components/editor/autosave";
 import PageView from "@/components/global/PageView";
-import { insertAt, joinPath, moveAt, removeAt } from "@/content/path";
-import { COLLECTIONS } from "@/content/schema";
+import SiteFrame from "@/components/global/SiteFrame";
+import {
+  getAt,
+  insertAt,
+  joinPath,
+  moveAt,
+  removeAt,
+  splitPath,
+} from "@/content/path";
 import type { CollectionName, Data } from "@/content/types";
 import type { Draft } from "@/server/content";
 import { classNames } from "@/utils/common";
@@ -64,15 +72,17 @@ export default function Editor({
   const [uploads, setUploads] = useState(photos);
 
   // Undo can take back a page that was just added, so look every time
-  const index = entry
-    ? content[entry.collection].findIndex(({ id }) => id === entry.id)
-    : -1;
-  const isOpen = entry !== null && index >= 0;
-  const entryPath = isOpen ? joinPath(entry.collection, index) : "";
+  const entryPath = (entry && getEntryPath(content, entry)) ?? "";
+  const isOpen = entry !== null && entryPath !== "";
+  const entryCrumbs = getCrumbs(content, entryPath);
   const selectedPath = selected ?? entryPath;
   const foundCrumbs = getCrumbs(content, selectedPath);
+  // The header or an event can be clicked on a page, so offer a way back
   const crumbs =
-    foundCrumbs.length > 0 ? foundCrumbs : getCrumbs(content, entryPath);
+    foundCrumbs[0]?.path === entryPath
+      ? foundCrumbs
+      : [...entryCrumbs, ...foundCrumbs];
+  const crumb = crumbs.at(-1);
   const publicPath = isOpen ? getPublicPath(content, entry) : null;
 
   const open = (next: OpenEntry | null) => {
@@ -98,12 +108,20 @@ export default function Editor({
     open({ collection, id: String(added.id) });
   };
 
-  const removeEntry = () => {
-    if (!entry) return;
-    const name = getLabel(content[entry.collection][index], "this");
+  const copy = (path: string) => {
+    const { list, index } = splitPath(path);
+    const collection = list as CollectionName;
+    addEntry(collection, copyEntry(content, collection, index));
+  };
+
+  const removeEntry = (path: string) => {
+    const { list, index } = splitPath(path);
+    const name = getLabel(getAt(content, path), "this");
     if (!window.confirm(`Delete "${name}"?`)) return;
-    change((before) => removeAt(before, entry.collection, index));
-    open(null);
+    change((before) => removeAt(before, list, index));
+    // An event deleted from a page leaves that page open
+    if (path === entryPath) open(null);
+    else setSelected(null);
   };
 
   const publish = async () => {
@@ -150,10 +168,7 @@ export default function Editor({
         </button>
         <p className="editor-title">
           {isOpen
-            ? getLabel(
-                content[entry.collection][index],
-                COLLECTIONS[entry.collection].itemLabel,
-              )
+            ? getLabel(getAt(content, entryPath), entryCrumbs[0].label)
             : "Edit mode"}
         </p>
         <p
@@ -264,24 +279,35 @@ export default function Editor({
           <EditCanvas
             content={content}
             framedPath={
-              crumbs.length > 1 ? crumbs[crumbs.length - 1].path : null
+              crumb && (crumb.path !== entryPath || entry.collection === "site")
+                ? crumb.path
+                : null
             }
+            selectedPath={selectedPath}
             isPreview={isPreview}
             onSelect={setSelected}
             onChange={onChange}
           >
-            {entry.collection === "pages" || entry.collection === "posts" ? (
-              <PageView
-                collection={entry.collection}
-                index={index}
-                content={content}
-              />
+            {entry.collection === "events" || entry.collection === "people" ? (
+              <main>
+                <EntryPreview
+                  collection={entry.collection}
+                  index={splitPath(entryPath).index}
+                  content={content}
+                />
+              </main>
             ) : (
-              <EntryPreview
-                collection={entry.collection}
-                index={index}
-                content={content}
-              />
+              <SiteFrame site={content.site}>
+                {entry.collection === "site" ? (
+                  <p className="editor-page-spot">Each page shows here.</p>
+                ) : (
+                  <PageView
+                    collection={entry.collection}
+                    index={splitPath(entryPath).index}
+                    content={content}
+                  />
+                )}
+              </SiteFrame>
             )}
           </EditCanvas>
           {!isPreview && (
@@ -289,12 +315,7 @@ export default function Editor({
               crumbs={crumbs}
               selectedPath={selectedPath}
               actions={actions}
-              onCopyEntry={() =>
-                addEntry(
-                  entry.collection,
-                  copyEntry(content, entry.collection, index),
-                )
-              }
+              onCopyEntry={copy}
               onRemoveEntry={removeEntry}
             />
           )}

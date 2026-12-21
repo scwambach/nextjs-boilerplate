@@ -10,6 +10,7 @@ import {
 import { InlineHtml, InlineText } from "@/components/editor/InlineEditors";
 import {
   EditContext,
+  SelectedPathContext,
   type EditTools,
 } from "@/components/utility/Editable/context";
 import type { SiteContent } from "@/content/types";
@@ -23,6 +24,8 @@ export interface EditCanvasProps {
   content: SiteContent;
   /** Block or item to put a frame around */
   framedPath: string | null;
+  /** Exact field that is selected */
+  selectedPath: string;
   /** Shows the page the way visitors will see it */
   isPreview: boolean;
   onSelect: (path: string | null) => void;
@@ -34,6 +37,7 @@ export default function EditCanvas({
   children,
   content,
   framedPath,
+  selectedPath,
   isPreview,
   onSelect,
   onChange,
@@ -123,7 +127,11 @@ export default function EditCanvas({
           onSelect((e.target as HTMLElement).dataset.editPath ?? null);
         }}
       >
-        <EditContext value={isPreview ? null : tools}>{children}</EditContext>
+        <EditContext value={isPreview ? null : tools}>
+          <SelectedPathContext value={isPreview ? null : selectedPath}>
+            {children}
+          </SelectedPathContext>
+        </EditContext>
       </div>
       <div ref={frameRef} className="edit-canvas-frame" hidden />
     </div>

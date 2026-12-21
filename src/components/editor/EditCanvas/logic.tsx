@@ -31,8 +31,15 @@ export const findClickedPath = (
     if (element.matches(MARKED)) return getPath(element);
 
     const paths = [...element.querySelectorAll(MARKED)].map(getPath);
-    if (paths.length === 1) return paths[0].split(".").slice(0, -1).join(".");
-    if (paths.length > 1) return getSharedPath(paths);
+    const path =
+      paths.length === 1
+        ? paths[0].split(".").slice(0, -1).join(".")
+        : paths.length > 1
+          ? getSharedPath(paths)
+          : "";
+    // One part, like "events", names a whole list. The block around it is a
+    // better answer, so keep going.
+    if (path.includes(".")) return path;
     element = element.parentElement;
   }
 

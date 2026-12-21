@@ -30,18 +30,50 @@
   --color-quaternary-dark: #8c2d99;
   --color-quaternary-darker: #5a1a5a;
   --color-surface: #ffffff;
+  /* Backgrounds that hold white text, such as buttons */
+  --color-primary-fill: var(--color-primary);
+  --color-secondary-fill: var(--color-secondary);
+  --color-tertiary-fill: var(--color-tertiary);
+  --color-quaternary-fill: var(--color-quaternary);
+  --color-border: var(--color-black);
+  --color-link: rgb(43, 92, 226);
+  --color-link-visited: rgb(43, 162, 226);
+  --color-error: var(--color-tertiary-dark);
   color-scheme: light;
 }
 
+/* Color names keep their jobs in dark mode: "lighter" is a tinted background
+   and "darker" is the text on it, so here the first is deep and the second pale */
 [data-theme="dark"] {
-  --color-white: #1b2024;
-  --color-gray: #343b42;
-  --color-black: #edf1f4;
-  --color-primary-light: #7184d9;
-  --color-primary-lighter: #4d5d9c;
-  --color-secondary-lighter: #315d40;
-  --color-tertiary-lighter: #70442f;
-  --color-surface: #252b30;
+  --box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --color-white: #14171c;
+  --color-surface: #1d2229;
+  --color-gray: #333b46;
+  --color-black: #e8ebf0;
+  --color-border: #76818f;
+  --color-link: #9fb3ff;
+  --color-link-visited: #8fc9f2;
+  --color-error: #ffab85;
+  --color-primary: #7c90f5;
+  --color-primary-light: #4a5cb0;
+  --color-primary-lighter: #222b4f;
+  --color-primary-darker: #ccd6ff;
+  --color-primary-fill: #5568d6;
+  --color-secondary-light: #2f6b45;
+  --color-secondary-lighter: #1b3829;
+  --color-secondary-darker: #b9efc8;
+  --color-secondary-fill: #2c8049;
+  --color-secondary-dark: #256d3e;
+  --color-tertiary-light: #8a5036;
+  --color-tertiary-lighter: #44291d;
+  --color-tertiary-darker: #ffd1b8;
+  --color-tertiary-fill: #b9562f;
+  --color-tertiary-dark: #a04826;
+  --color-quaternary: #c573dc;
+  --color-quaternary-light: #7d3d90;
+  --color-quaternary-lighter: #3a2147;
+  --color-quaternary-darker: #eccbf8;
+  --color-quaternary-fill: #9a3fb3;
   color-scheme: dark;
 }
 
@@ -54,9 +86,6 @@ body {
   line-height: 1.1;
   background: var(--color-white);
   color: var(--color-black);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
 
   &::selection {
     background-color: var(--color-primary-light);
@@ -227,7 +256,7 @@ dd {
 table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-border);
   box-shadow: var(--box-shadow);
 }
 
@@ -239,12 +268,12 @@ thead {
 th {
   font-weight: bold;
   padding: 0.5rem;
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-border);
 }
 
 td {
   padding: 0.5rem;
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-border);
 }
 
 tfoot {
@@ -284,7 +313,7 @@ textarea {
   border-radius: 4px;
   background-color: var(--color-surface);
   color: var(--color-black);
-  border: 1px solid var(--color-black);
+  border: 1px solid var(--color-border);
 
   &::placeholder {
     font-family: var(--main-font-mono);
@@ -356,7 +385,7 @@ input[type="radio"] {
   height: 20px;
   border: 2px solid var(--color-secondary);
   border-radius: 50%;
-  background-color: white;
+  background-color: var(--color-surface);
   cursor: pointer;
   position: relative;
   transition: all 0.3s ease;
@@ -406,7 +435,7 @@ input[type="button"] {
   cursor: pointer;
   border: none;
   border-radius: 4px;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-fill);
   color: white;
   transition: background-color 0.3s ease;
   width: auto;
@@ -425,7 +454,7 @@ button.secondary,
 input[type="submit"].secondary,
 input[type="reset"].secondary,
 input[type="button"].secondary {
-  background-color: var(--color-secondary);
+  background-color: var(--color-secondary-fill);
   color: white;
 }
 
@@ -442,7 +471,7 @@ button.tertiary,
 input[type="submit"].tertiary,
 input[type="reset"].tertiary,
 input[type="button"].tertiary {
-  background-color: var(--color-tertiary);
+  background-color: var(--color-tertiary-fill);
   color: white;
 }
 
@@ -645,6 +674,35 @@ audio.audio-minimal::-webkit-media-controls-mute-button {
   filter: brightness(0) saturate(100%) invert(20%);
 }
 
+/* The browser draws its own dark controls, so only the frame changes */
+[data-theme="dark"] audio {
+  border: 1px solid var(--color-gray);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] audio::-webkit-media-controls-panel {
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] audio::-webkit-media-controls-current-time-display,
+[data-theme="dark"] audio::-webkit-media-controls-time-remaining-display {
+  color: var(--color-black);
+}
+
+[data-theme="dark"] audio::-webkit-media-controls-play-button,
+[data-theme="dark"] audio::-webkit-media-controls-mute-button {
+  filter: none;
+}
+
+[data-theme="dark"] input[type="range"] {
+  background: var(--color-border);
+}
+
+[data-theme="dark"] mark {
+  background-color: #594813;
+  color: #ffe9a6;
+}
+
 /* Dark theme for native audio */
 audio.audio-dark {
   background: #1a1a1a;
@@ -727,7 +785,7 @@ nav {
 a {
   text-decoration: none;
   font-weight: bold;
-  color: rgb(43, 92, 226);
+  color: var(--color-link);
 
   &:hover {
     text-decoration: underline;
@@ -736,7 +794,7 @@ a {
   }
 
   &:visited {
-    color: rgb(43, 162, 226);
+    color: var(--color-link-visited);
   }
 }
 

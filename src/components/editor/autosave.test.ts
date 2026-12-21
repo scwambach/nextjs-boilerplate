@@ -23,7 +23,8 @@ describe("createAutosave", () => {
       onStatus: (status) => statuses.push(status),
       onSaved: jest.fn(),
     });
-  const getBody = (call: number) => JSON.parse(fetchMock.mock.calls[call][1].body);
+  const getBody = (call: number) =>
+    JSON.parse(fetchMock.mock.calls[call][1].body);
 
   beforeEach(() => {
     jest.useFakeTimers();

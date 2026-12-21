@@ -17,3 +17,8 @@
   width: auto;
   height: 3rem;
 }
+
+/* Still light, since most logos are dark, but softer */
+[data-theme="dark"] .logo-row {
+  background-color: #dde2ea;
+}

@@ -41,6 +41,17 @@ describe("getCrumbs", () => {
     expect(crumb?.single?.type).toBe("image");
   });
 
+  it("lists the levels of a dropdown link", () => {
+    const crumbs = getCrumbs(content, "site.header.menu.1.items.0.label");
+    expect(crumbs.map(({ label }) => label)).toEqual([
+      "Header",
+      "Menu item 2",
+      "Dropdown link 1",
+    ]);
+    expect(getCrumbs(content, "site.nothing")).toEqual([]);
+    expect(getCrumbs(content, "site")).toEqual([]);
+  });
+
   it("stops where the content stops", () => {
     expect(getCrumbs(content, `${cards}.items.99.title`)).toHaveLength(2);
     expect(getCrumbs(content, "pages.99")).toEqual([]);
@@ -119,6 +130,11 @@ it("finds what to open", () => {
     collection: "people",
     id: "bob-johnson",
   });
+  expect(findEntry(content, { open: "site.footer" })).toEqual({
+    collection: "site",
+    id: "footer",
+  });
+  expect(findEntry(content, { open: "site.nothing" })).toBeNull();
   expect(findEntry(content, { page: "/" })).toBeNull();
   expect(findEntry(content, { open: "constructor.x" })).toBeNull();
 });

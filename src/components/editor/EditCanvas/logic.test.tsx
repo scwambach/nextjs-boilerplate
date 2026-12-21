@@ -28,6 +28,15 @@ describe("findClickedPath", () => {
   });
 });
 
+it("looks past a site-wide list to the block around it", () => {
+  document.body.innerHTML = `
+    <div id="root"><span data-edit-path="p.0"><ul id="list">
+      <li data-edit-path="events.0.title"></li>
+      <li data-edit-path="events.1.title"></li>
+    </ul></span></div>`;
+  expect(findClickedPath(get("list"), get("root"))).toBe("p.0");
+});
+
 describe("findElement", () => {
   it("finds the box around an item", () => {
     const root = setUp();

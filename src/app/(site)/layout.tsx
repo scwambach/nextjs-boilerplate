@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import EditButton from "@/components/global/EditButton";
+import { THEME_SCRIPT } from "@/components/global/ThemeToggle/logic";
 import { isSignInSkipped } from "@/server/auth";
 import "@/styles/reset.css";
 import "@/styles/globals.css";
@@ -22,9 +23,14 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <main>{children}</main>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {children}
         <EditButton alwaysShow={isSignInSkipped()} />
       </body>
     </html>

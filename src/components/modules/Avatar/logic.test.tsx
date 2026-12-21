@@ -57,13 +57,13 @@ describe("Avatar Logic", () => {
 
     it("returns a color from the predefined palette", () => {
       const colors = [
-        "var(--color-primary)",
+        "var(--color-primary-fill)",
         "var(--color-primary-dark)",
-        "var(--color-secondary)",
+        "var(--color-secondary-fill)",
         "var(--color-secondary-dark)",
-        "var(--color-tertiary)",
+        "var(--color-tertiary-fill)",
         "var(--color-tertiary-dark)",
-        "var(--color-quaternary)",
+        "var(--color-quaternary-fill)",
         "var(--color-quaternary-dark)",
       ];
       const color = getColorFromName("Test User");

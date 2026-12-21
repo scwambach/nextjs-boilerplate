@@ -4,9 +4,6 @@ import { cache } from "react";
 import PageView from "@/components/global/PageView";
 import { getLiveContent } from "@/server/content";
 
-// Published changes show up right away
-export const dynamic = "force-dynamic";
-
 const getPost = cache(async (slug: string) => {
   const content = await getLiveContent();
   const index = content.posts.findIndex(

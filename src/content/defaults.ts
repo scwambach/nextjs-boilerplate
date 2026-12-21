@@ -300,6 +300,43 @@ const postBody = (id: string, html: string) => [
 ];
 
 export const DEFAULT_CONTENT: SiteContent = {
+  site: {
+    settings: {
+      siteName: "Next.js Boilerplate",
+      description: "A starter site with blocks you can edit.",
+    },
+    header: {
+      menu: [
+        { label: "Home", href: "/", items: [] },
+        {
+          label: "Blocks",
+          href: "/blocks",
+          items: [
+            { label: "Cards", href: "/blocks#cards" },
+            { label: "Contact", href: "/blocks#contact" },
+          ],
+        },
+        { label: "Blog", href: "/blog", items: [] },
+      ],
+      button: { label: "Get in touch", href: "/blocks#contact" },
+    },
+    footer: {
+      text: "<p>Say a little about your site here.</p>",
+      menus: [
+        {
+          heading: "Explore",
+          links: [
+            { label: "Blocks", href: "/blocks" },
+            { label: "Blog", href: "/blog" },
+          ],
+        },
+      ],
+      socials: [
+        { label: "GitHub", href: "https://github.com", icon: "github" },
+      ],
+      copyright: "All rights reserved.",
+    },
+  },
   pages: [
     {
       id: "blocks",

@@ -7,6 +7,8 @@ export interface LinkObjectProps {
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  /** Marks the link to the page you are on */
+  isCurrent?: boolean;
 }
 
 export default function LinkObject({
@@ -14,12 +16,18 @@ export default function LinkObject({
   children,
   className,
   ariaLabel,
+  isCurrent = false,
 }: LinkObjectProps) {
   const type = getLinkType(href);
 
   if (type === "internal") {
     return (
-      <Link href={href} className={className} aria-label={ariaLabel}>
+      <Link
+        href={href}
+        className={className}
+        aria-label={ariaLabel}
+        aria-current={isCurrent ? "page" : undefined}
+      >
         {children}
       </Link>
     );

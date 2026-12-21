@@ -12,8 +12,10 @@
   gap: 1rem;
 }
 
+/* Above the site header and its dropdowns, below the editor bar */
 .edit-canvas-frame {
   position: absolute;
+  z-index: 45;
   box-sizing: border-box;
   border: 2px solid var(--color-primary);
   border-radius: 4px;

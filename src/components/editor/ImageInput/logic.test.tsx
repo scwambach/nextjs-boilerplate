@@ -26,12 +26,10 @@ describe("uploadPhoto", () => {
   });
 
   it("explains what went wrong", async () => {
-    global.fetch = jest
-      .fn()
-      .mockResolvedValue({
-        ok: false,
-        json: async () => ({ error: "Too big" }),
-      });
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      json: async () => ({ error: "Too big" }),
+    });
     await expect(uploadPhoto(file)).rejects.toThrow("Too big");
 
     global.createImageBitmap = jest.fn().mockRejectedValue(new Error());

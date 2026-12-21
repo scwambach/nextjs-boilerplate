@@ -5,9 +5,9 @@
  */
 export const getInitials = (name: string): string => {
   const trimmed = name.trim();
-  
+
   if (!trimmed) return "?";
-  
+
   const parts = trimmed.split(/\s+/);
 
   if (parts.length === 1) {
@@ -28,13 +28,13 @@ export const getInitials = (name: string): string => {
  */
 export const getColorFromName = (name: string): string => {
   const colors = [
-    "var(--color-primary)",
+    "var(--color-primary-fill)",
     "var(--color-primary-dark)",
-    "var(--color-secondary)",
+    "var(--color-secondary-fill)",
     "var(--color-secondary-dark)",
-    "var(--color-tertiary)",
+    "var(--color-tertiary-fill)",
     "var(--color-tertiary-dark)",
-    "var(--color-quaternary)",
+    "var(--color-quaternary-fill)",
     "var(--color-quaternary-dark)",
   ];
 

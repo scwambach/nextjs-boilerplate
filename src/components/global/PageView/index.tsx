@@ -1,7 +1,6 @@
 import Banner from "@/components/blocks/Banner";
 import PageBuilder from "@/components/global/PageBuilder";
 import { getAuthors } from "@/components/global/PageBuilder/logic";
-import ThemeToggle from "@/components/global/ThemeToggle";
 import { EditableScope } from "@/components/utility/Editable";
 import type { SiteContent } from "@/content/types";
 
@@ -23,9 +22,6 @@ export default function PageView({
 
   return (
     <>
-      <div className="container content">
-        <ThemeToggle />
-      </div>
       {post && (
         <EditableScope
           field={`/${path}`}

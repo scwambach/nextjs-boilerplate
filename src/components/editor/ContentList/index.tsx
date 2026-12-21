@@ -3,7 +3,12 @@
 import { PlusIcon } from "@phosphor-icons/react";
 import Badge from "@/components/modules/Badge";
 import { getLabel, type OpenEntry } from "@/components/editor/logic";
-import { COLLECTION_NAMES, COLLECTIONS } from "@/content/schema";
+import {
+  COLLECTION_NAMES,
+  COLLECTIONS,
+  SITE_SECTION_NAMES,
+  SITE_SECTIONS,
+} from "@/content/schema";
 import type { CollectionName, SiteContent } from "@/content/types";
 import { formatDate } from "@/utils/common";
 import "./styles.scss";
@@ -14,15 +19,31 @@ export interface ContentListProps {
   onCreate: (collection: CollectionName) => void;
 }
 
-/** Every page, blog post, event and person, with buttons to add more */
+/** The parts every page shares, then every page, blog post, event and person, with buttons to add more */
 export default function ContentList({
   content,
   onOpen,
   onCreate,
 }: ContentListProps) {
   return (
-    <div className="container content content-list">
+    <main className="container content-list">
       <h1>Your content</h1>
+      <section aria-label="Whole site">
+        <h2>Whole site</h2>
+        <ul className="content-list-items">
+          {SITE_SECTION_NAMES.map((id) => (
+            <li key={id}>
+              <button
+                type="button"
+                onClick={() => onOpen({ collection: "site", id })}
+              >
+                <span>{SITE_SECTIONS[id].label}</span>
+                <small>{SITE_SECTIONS[id].help}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
       {COLLECTION_NAMES.map((collection) => {
         const { label, itemLabel } = COLLECTIONS[collection];
         const canHide = collection === "pages" || collection === "posts";
@@ -60,6 +81,6 @@ export default function ContentList({
           </section>
         );
       })}
-    </div>
+    </main>
   );
 }

@@ -2,7 +2,7 @@ import { cleanContent } from "./clean";
 import { DEFAULT_CONTENT } from "./defaults";
 import { BLOCK_TYPES, BLOCKS } from "./schema";
 
-const empty = { pages: [], posts: [], events: [], people: [] };
+const empty = { site: {}, pages: [], posts: [], events: [], people: [] };
 
 const cleanBlock = (type: string, props: object) =>
   cleanContent({
@@ -25,6 +25,29 @@ describe("cleanContent", () => {
     expect(cleanContent(null)).toBeNull();
     expect(cleanContent("hi")).toBeNull();
     expect(cleanContent({ ...empty, posts: undefined })).toBeNull();
+  });
+
+  it("cleans the header and footer, and fills in missing parts", () => {
+    const result = cleanContent({
+      ...empty,
+      site: {
+        header: {
+          menu: [
+            {
+              label: "More",
+              items: [{ label: "Bad", href: "javascript:alert(1)" }],
+            },
+          ],
+        },
+        extra: {},
+      },
+    });
+    expect(result?.site).toEqual({
+      settings: {},
+      header: { menu: [{ label: "More", items: [{ label: "Bad" }] }] },
+      footer: {},
+    });
+    expect(cleanContent({ ...empty, site: undefined })).toBeNull();
   });
 
   it("drops unknown blocks and fields", () => {

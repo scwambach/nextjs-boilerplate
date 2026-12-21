@@ -3,6 +3,7 @@ import { getAt, joinPath, setAt } from "@/content/path";
 import {
   BLOCKS,
   COLLECTIONS,
+  SITE_SECTIONS,
   type BlockType,
   type Field,
   type SimpleField,
@@ -14,13 +15,13 @@ import type {
   Data,
   PageEntry,
   SiteContent,
+  SiteSectionName,
 } from "@/content/types";
 
-/** Which page, post, event or person is open */
-export interface OpenEntry {
-  collection: CollectionName;
-  id: string;
-}
+/** Which page, post, event, person or part of the site is open */
+export type OpenEntry =
+  | { collection: CollectionName; id: string }
+  | { collection: "site"; id: SiteSectionName };
 
 /** One level of what is selected, such as the page, a block, or a card */
 export interface Crumb {
@@ -63,6 +64,35 @@ export const getLabel = (data: unknown, fallback: string): string => {
 };
 
 /**
+ * Finds where something is saved
+ * @param content - Site content
+ * @param entry - What is open
+ * @returns Path such as "posts.0" or "site.header", or null if it is gone
+ */
+export const getEntryPath = (
+  content: SiteContent,
+  { collection, id }: OpenEntry,
+): string | null => {
+  if (collection === "site") return joinPath("site", id);
+  const index = content[collection].findIndex((entry) => entry.id === id);
+  return index < 0 ? null : joinPath(collection, index);
+};
+
+const getEntrySchema = (
+  collection: string,
+  key: string,
+): { label: string; fields: Field[] } | null => {
+  if (collection === "site") {
+    return Object.hasOwn(SITE_SECTIONS, key)
+      ? SITE_SECTIONS[key as SiteSectionName]
+      : null;
+  }
+  if (!Object.hasOwn(COLLECTIONS, collection)) return null;
+  const { itemLabel, fields } = COLLECTIONS[collection as CollectionName];
+  return { label: itemLabel, fields };
+};
+
+/**
  * Lists what is selected, from the whole page down to the smallest part
  * @param content - Site content
  * @param path - Path that was clicked
@@ -70,7 +100,7 @@ export const getLabel = (data: unknown, fallback: string): string => {
  */
 export const getCrumbs = (content: SiteContent, path: string): Crumb[] => {
   const [collection, entryIndex, ...rest] = path.split(".");
-  const schema = COLLECTIONS[collection as CollectionName];
+  const schema = getEntrySchema(collection, entryIndex ?? "");
   const entryPath = joinPath(collection, entryIndex ?? "");
   const entry = getAt(content, entryPath);
   if (!schema || entryIndex === undefined || !entry) return [];
@@ -79,7 +109,7 @@ export const getCrumbs = (content: SiteContent, path: string): Crumb[] => {
     {
       path: entryPath,
       dataPath: entryPath,
-      label: schema.itemLabel,
+      label: schema.label,
       fields: schema.fields,
     },
   ];
@@ -288,6 +318,9 @@ export const findEntry = (
   { open, page }: { open?: string; page?: string },
 ): OpenEntry | null => {
   const [collection, id] = (open ?? "").split(".");
+  if (collection === "site" && Object.hasOwn(SITE_SECTIONS, id ?? "")) {
+    return { collection, id: id as SiteSectionName };
+  }
   if (Object.hasOwn(COLLECTIONS, collection)) {
     const name = collection as CollectionName;
     if (content[name].some((entry) => entry.id === id)) {

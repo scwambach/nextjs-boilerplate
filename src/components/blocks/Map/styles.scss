@@ -12,3 +12,8 @@
   box-shadow: var(--box-shadow);
   background-color: var(--color-gray);
 }
+
+/* Turns the light map into a dark one, and keeps its colors recognizable */
+[data-theme="dark"] .map iframe {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}

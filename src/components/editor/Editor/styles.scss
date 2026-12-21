@@ -33,7 +33,7 @@
 }
 
 .editor-status-problem {
-  color: var(--color-tertiary-dark);
+  color: var(--color-error);
   font-weight: bold;
 }
 
@@ -54,6 +54,12 @@
 
 .editor-workspace-preview {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* Stands in for the page while the header or footer is open */
+.editor-page-spot {
+  margin: auto;
+  padding: 4rem 1rem;
 }
 
 /* Small buttons used all over Edit mode */
@@ -80,7 +86,7 @@
 }
 
 .editor-button-publish {
-  background-color: var(--color-secondary-darker);
+  background-color: #2a6b3d;
 }
 
 .editor-button-publish:hover {

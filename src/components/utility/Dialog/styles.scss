@@ -136,3 +136,9 @@
     animation: none;
   }
 }
+
+/* A shade lighter than the page, so it stands out */
+[data-theme="dark"] .dialog {
+  border: 1px solid var(--color-gray);
+  background-color: var(--color-surface);
+}

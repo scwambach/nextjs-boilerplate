@@ -10,6 +10,9 @@ export interface EditTools {
   renderHtml: (path: string, html: string) => ReactNode;
 }
 
+/** What is selected in Edit mode, so menus can open to show it */
+export const SelectedPathContext = createContext<string | null>(null);
+
 /** Only set inside Edit mode. Visitors never load the editor. */
 export const EditContext = createContext<EditTools | null>(null);
 

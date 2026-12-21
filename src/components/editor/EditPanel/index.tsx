@@ -33,8 +33,8 @@ export interface EditPanelProps {
   /** Exact field that was clicked */
   selectedPath: string;
   actions: PanelActions;
-  onCopyEntry: () => void;
-  onRemoveEntry: () => void;
+  onCopyEntry: (path: string) => void;
+  onRemoveEntry: (path: string) => void;
 }
 
 /** Shows the fields for whatever is selected on the page */
@@ -49,10 +49,13 @@ export default function EditPanel({
   const [pickingAt, setPickingAt] = useState<string | null>(null);
   const { content } = actions;
   const crumb = crumbs[crumbs.length - 1];
-  const isEntry = crumbs.length === 1;
+  // A whole page, event or part of the site, like "events.0"
+  const isEntry = crumb.path.split(".").length === 2;
+  const isSiteSection = isEntry && crumb.path.startsWith("site.");
   const isBlock = crumb.path !== crumb.dataPath;
   const { list, index } = splitPath(crumb.path);
-  const count = (getAt(content, list) as unknown[]).length;
+  const items = getAt(content, list);
+  const count = Array.isArray(items) ? items.length : 0;
 
   // Points out the field that was clicked on the page
   useEffect(() => {
@@ -87,73 +90,77 @@ export default function EditPanel({
         </ol>
       </nav>
 
-      <div className="edit-panel-tools">
-        {!isEntry && (
-          <>
-            <button
-              type="button"
-              className="editor-icon-button"
-              aria-label="Move earlier"
-              title="Move earlier"
-              disabled={index === 0}
-              onClick={() => actions.onMove(list, index, -1)}
-            >
-              <ArrowUpIcon size={18} weight="bold" />
-            </button>
-            <button
-              type="button"
-              className="editor-icon-button"
-              aria-label="Move later"
-              title="Move later"
-              disabled={index === count - 1}
-              onClick={() => actions.onMove(list, index, 1)}
-            >
-              <ArrowDownIcon size={18} weight="bold" />
-            </button>
-          </>
-        )}
-        <button
-          type="button"
-          className="editor-icon-button"
-          aria-label="Make a copy"
-          title="Make a copy"
-          onClick={() =>
-            isEntry
-              ? onCopyEntry()
-              : actions.onInsert(
-                  list,
-                  index + 1,
-                  copyItem(getAt(content, crumb.path)),
-                )
-          }
-        >
-          <CopyIcon size={18} weight="bold" />
-        </button>
-        <button
-          type="button"
-          className="editor-icon-button"
-          aria-label="Delete"
-          title="Delete"
-          onClick={() =>
-            isEntry ? onRemoveEntry() : actions.onRemove(list, index)
-          }
-        >
-          <TrashIcon size={18} weight="bold" />
-        </button>
-        {isBlock && (
+      {!isSiteSection && (
+        <div className="edit-panel-tools">
+          {!isEntry && (
+            <>
+              <button
+                type="button"
+                className="editor-icon-button"
+                aria-label="Move earlier"
+                title="Move earlier"
+                disabled={index === 0}
+                onClick={() => actions.onMove(list, index, -1)}
+              >
+                <ArrowUpIcon size={18} weight="bold" />
+              </button>
+              <button
+                type="button"
+                className="editor-icon-button"
+                aria-label="Move later"
+                title="Move later"
+                disabled={index === count - 1}
+                onClick={() => actions.onMove(list, index, 1)}
+              >
+                <ArrowDownIcon size={18} weight="bold" />
+              </button>
+            </>
+          )}
           <button
             type="button"
-            className="editor-button"
-            aria-expanded={pickingAt === crumb.path}
+            className="editor-icon-button"
+            aria-label="Make a copy"
+            title="Make a copy"
             onClick={() =>
-              setPickingAt(pickingAt === crumb.path ? null : crumb.path)
+              isEntry
+                ? onCopyEntry(crumb.path)
+                : actions.onInsert(
+                    list,
+                    index + 1,
+                    copyItem(getAt(content, crumb.path)),
+                  )
             }
           >
-            <PlusIcon size={16} weight="bold" aria-hidden="true" />
-            Add block below
+            <CopyIcon size={18} weight="bold" />
           </button>
-        )}
-      </div>
+          <button
+            type="button"
+            className="editor-icon-button"
+            aria-label="Delete"
+            title="Delete"
+            onClick={() =>
+              isEntry
+                ? onRemoveEntry(crumb.path)
+                : actions.onRemove(list, index)
+            }
+          >
+            <TrashIcon size={18} weight="bold" />
+          </button>
+          {isBlock && (
+            <button
+              type="button"
+              className="editor-button"
+              aria-expanded={pickingAt === crumb.path}
+              onClick={() =>
+                setPickingAt(pickingAt === crumb.path ? null : crumb.path)
+              }
+            >
+              <PlusIcon size={16} weight="bold" aria-hidden="true" />
+              Add block below
+            </button>
+          )}
+        </div>
+      )}
       {isBlock && pickingAt === crumb.path && (
         <BlockPicker
           onPick={(block) => {

@@ -119,6 +119,41 @@ describe("Editor", () => {
     expect(document.querySelector("[data-edit-path]")).toBeNull();
   });
 
+  it("edits the header, and opens a dropdown when its link is picked", async () => {
+    open(null);
+    fireEvent.click(screen.getByRole("button", { name: /^Header/ }));
+    expect(getPanel().queryByRole("button", { name: "Delete" })).toBeNull();
+
+    fireEvent.click(getPanel().getByRole("button", { name: "Blocks" }));
+    click("Add dropdown link");
+    const toggle = screen.getByRole("button", { name: "More in Blocks" });
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.change(getPanel().getByLabelText("Words"), {
+      target: { value: "Fresh" },
+    });
+    expect(screen.getByText("Fresh")).toBeVisible();
+    await act(() => jest.advanceTimersByTimeAsync(800));
+  });
+
+  it("opens the footer from a page, with a way back", () => {
+    open();
+    fireEvent.click(screen.getByText("All rights reserved."));
+    expect(getPanel().getByRole("heading", { name: "Footer" })).toBeVisible();
+    fireEvent.click(getPanel().getByRole("button", { name: "Post" }));
+    expect(getPanel().getByRole("heading", { name: "Post" })).toBeVisible();
+  });
+
+  it("deletes the event that was clicked, not the page it is on", async () => {
+    open({ collection: "pages", id: "blocks" });
+    fireEvent.click(screen.getByText("Workshop"));
+    window.confirm = jest.fn().mockReturnValue(true);
+    fireEvent.click(getPanel().getByRole("button", { name: "Delete" }));
+    expect(window.confirm).toHaveBeenCalledWith('Delete "Workshop"?');
+    expect(screen.queryByText("Workshop")).toBeNull();
+    expect(getPanel().getByLabelText("Page title")).toHaveValue("Blocks");
+    await act(() => jest.advanceTimersByTimeAsync(800));
+  });
+
   it("previews an event by itself", () => {
     open({ collection: "events", id: "workshop" });
     expect(getPanel().getByLabelText("Title")).toHaveValue("Workshop");

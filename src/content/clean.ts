@@ -5,6 +5,8 @@ import {
   BLOCKS,
   COLLECTION_NAMES,
   COLLECTIONS,
+  SITE_SECTION_NAMES,
+  SITE_SECTIONS,
   isBlockType,
   type Field,
   type ListField,
@@ -140,8 +142,17 @@ export const cleanFields = (fields: Field[], data: Data): Data => {
  * @returns Safe content, or null if it is not site content at all
  */
 export const cleanContent = (input: unknown): SiteContent | null => {
-  if (!isData(input)) return null;
-  const result: Data = {};
+  if (!isData(input) || !isData(input.site)) return null;
+  const { site } = input;
+  const result: Data = {
+    site: Object.fromEntries(
+      SITE_SECTION_NAMES.map((name) => {
+        const section = site[name];
+        const { fields } = SITE_SECTIONS[name];
+        return [name, cleanFields(fields, isData(section) ? section : {})];
+      }),
+    ),
+  };
 
   for (const name of COLLECTION_NAMES) {
     const entries = input[name];

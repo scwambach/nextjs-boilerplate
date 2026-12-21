@@ -16,17 +16,19 @@ export default async function LoginPage({
   const { expired, signedOut } = await searchParams;
 
   return (
-    <BlockWrapper
-      heading="Sign in to edit"
-      headingLevel={1}
-      subheading="Enter your email and we'll send you a link."
-      container="narrow"
-    >
-      {expired && (
-        <p role="alert">That link is old or not valid. Get a new one.</p>
-      )}
-      {signedOut && <p>You are signed out.</p>}
-      <SignInForm />
-    </BlockWrapper>
+    <main>
+      <BlockWrapper
+        heading="Sign in to edit"
+        headingLevel={1}
+        subheading="Enter your email and we'll send you a link."
+        container="narrow"
+      >
+        {expired && (
+          <p role="alert">That link is old or not valid. Get a new one.</p>
+        )}
+        {signedOut && <p>You are signed out.</p>}
+        <SignInForm />
+      </BlockWrapper>
+    </main>
   );
 }
