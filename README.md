@@ -29,6 +29,7 @@ Open [http://localhost:3000/edit](http://localhost:3000/edit), or use the **Edit
 - **Form** and **Page** at the top switch between the form and clicking on the page itself.
 - **Site settings**, **Header** and **Footer**, at the top of the left side, are on every page. You can also click them on any page.
 - Posts pick **Authors** from a dropdown, and the People block can pick who to show. Click a picked name to edit that person.
+- Every block, the header and the footer have a **CSS** box at the end of their form. It only changes that one.
 - Changes save by themselves as a draft. Visitors see them after you press **Publish**.
 - New pages and posts stay hidden until "Show it on the site" is checked and you publish.
 

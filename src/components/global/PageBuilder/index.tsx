@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import * as Blocks from "@/components/blocks";
 import BlockWrapper from "@/components/utility/BlockWrapper";
+import CustomCss from "@/components/utility/CustomCss";
 import {
   EditableMark,
   EditableScope,
@@ -72,6 +73,7 @@ function Block({
     path,
     getIconSize(type),
   );
+  delete props.css;
   if (columns !== undefined) props.columns = columns;
   if (isMainHeading) props.headingLevel = 1;
 
@@ -142,14 +144,19 @@ export default function PageBuilder({
         return (
           <EditableScope key={block.id} field={`/${propsPath}`}>
             <EditableMark field={`/${joinPath(path, index)}`} isBlock>
-              <Block
-                block={block}
-                path={propsPath}
-                content={content}
-                isMainHeading={
-                  hasMainHeading && index === 0 && block.type === "Banner"
-                }
-              />
+              <CustomCss
+                id={block.id}
+                css={block.props.css as string | undefined}
+              >
+                <Block
+                  block={block}
+                  path={propsPath}
+                  content={content}
+                  isMainHeading={
+                    hasMainHeading && index === 0 && block.type === "Banner"
+                  }
+                />
+              </CustomCss>
             </EditableMark>
           </EditableScope>
         );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CssInput from "@/components/editor/CssInput";
 import EntryPicker from "@/components/editor/EntryPicker";
 import ImageInput from "@/components/editor/ImageInput";
 import ListInput from "@/components/editor/ListInput";
@@ -125,6 +126,15 @@ function FieldControl(props: FieldInputProps) {
     case "rich":
       return (
         <RichInput
+          label={field.label}
+          path={path}
+          value={text}
+          onChange={onChange}
+        />
+      );
+    case "css":
+      return (
+        <CssInput
           label={field.label}
           path={path}
           value={text}

@@ -1,4 +1,4 @@
-import { findClickedPath, findElement } from "./logic";
+import { findClickedPath, findElement, measure } from "./logic";
 
 const setUp = () => {
   document.body.innerHTML = `
@@ -44,4 +44,13 @@ describe("findElement", () => {
     expect(findElement(root, "p.0")?.contains(get("one"))).toBe(true);
     expect(findElement(root, "p.9")).toBeNull();
   });
+});
+
+it("measures a block through wrappers that have no box", () => {
+  document.body.innerHTML =
+    '<span id="mark" style="display: contents"><style></style><div style="display: contents"><section></section></div></span>';
+  const box = { width: 3, height: 4 } as DOMRect;
+  const section = document.querySelector("section") as Element;
+  section.getBoundingClientRect = () => box;
+  expect(measure(document.getElementById("mark") as Element)).toBe(box);
 });

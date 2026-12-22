@@ -79,6 +79,13 @@ export const measure = (element: Element): DOMRect => {
   if (getComputedStyle(element).display !== "contents") {
     return element.getBoundingClientRect();
   }
+  // A range misses boxes that are two wrappers deep, so look inside
+  const inside = [...element.childNodes].filter(
+    (node) => node.nodeName !== "STYLE",
+  );
+  if (inside.length === 1 && inside[0] instanceof Element) {
+    return measure(inside[0]);
+  }
   const range = document.createRange();
   range.selectNodeContents(element);
   return range.getBoundingClientRect();

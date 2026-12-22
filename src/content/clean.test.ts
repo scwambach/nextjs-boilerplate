@@ -85,6 +85,11 @@ describe("cleanContent", () => {
     ).toEqual({ items: [{ src: "/images/x.png", alt: "X" }] });
   });
 
+  it("keeps CSS, even when it is half typed", () => {
+    expect(cleanBlock("Alert", { css: "h2 {" })).toEqual({ css: "h2 {" });
+    expect(cleanBlock("Alert", { css: " " })).toEqual({});
+  });
+
   it("keeps picked people, and drops bad ids", () => {
     const people = ["ann", "../bad", 4];
     expect(cleanBlock("People", { source: "people", people })).toMatchObject({

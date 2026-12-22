@@ -6,6 +6,7 @@ import SiteFooter, {
 import SiteHeader, {
   type SiteHeaderProps,
 } from "@/components/global/SiteHeader";
+import CustomCss from "@/components/utility/CustomCss";
 import { SITE_SECTIONS } from "@/content/schema";
 import type { SiteSections } from "@/content/types";
 import "./styles.scss";
@@ -31,14 +32,18 @@ export default function SiteFrame({ site, children }: SiteFrameProps) {
 
   return (
     <div className="site-frame">
-      <SiteHeader
-        {...header}
-        siteName={siteName}
-        logo={logo}
-        darkLogo={darkLogo}
-      />
+      <CustomCss id="site-header" css={site.header.css as string | undefined}>
+        <SiteHeader
+          {...header}
+          siteName={siteName}
+          logo={logo}
+          darkLogo={darkLogo}
+        />
+      </CustomCss>
       <main>{children}</main>
-      <SiteFooter {...footer} siteName={siteName} />
+      <CustomCss id="site-footer" css={site.footer.css as string | undefined}>
+        <SiteFooter {...footer} siteName={siteName} />
+      </CustomCss>
     </div>
   );
 }

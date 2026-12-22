@@ -33,6 +33,7 @@ export type SimpleType =
   | "date"
   | "time"
   | "icon"
+  | "css"
   | "blocks";
 
 export interface SimpleField extends FieldBase {
@@ -94,6 +95,11 @@ const checkbox = simple("checkbox");
 const date = simple("date");
 const time = simple("time");
 const icon = simple("icon");
+
+/** Every block has this, and so do the header and footer */
+const css = simple("css")("css", "CSS", {
+  help: "Only changes this one. Lines on their own style the whole thing. Use h2 { } or a part's name to style something inside it.",
+});
 
 const select = (
   name: string,
@@ -323,7 +329,7 @@ export interface BlockSchema {
   starter: Data;
 }
 
-export const BLOCKS = {
+const BLOCK_SCHEMAS = {
   Alert: {
     label: "Alert",
     fields: [
@@ -727,7 +733,14 @@ export const BLOCKS = {
   },
 } satisfies Record<string, BlockSchema>;
 
-export type BlockType = keyof typeof BLOCKS;
+export type BlockType = keyof typeof BLOCK_SCHEMAS;
+
+export const BLOCKS = Object.fromEntries(
+  Object.entries<BlockSchema>(BLOCK_SCHEMAS).map(([type, schema]) => [
+    type,
+    { ...schema, fields: [...schema.fields, css] },
+  ]),
+) as Record<BlockType, BlockSchema>;
 
 export const BLOCK_TYPES = Object.keys(BLOCKS) as BlockType[];
 
@@ -865,6 +878,7 @@ export const SITE_SECTIONS: Record<SiteSectionName, SiteSectionSchema> = {
         linkStarter,
       ),
       object("button", "Button", buttonFields),
+      css,
     ],
   },
   footer: {
@@ -886,6 +900,7 @@ export const SITE_SECTIONS: Record<SiteSectionName, SiteSectionSchema> = {
       text("copyright", "Small print", {
         help: "Shows after the year and site name",
       }),
+      css,
     ],
   },
 };

@@ -16,6 +16,7 @@ import type { Data, SiteContent } from "./types";
 
 const MAX_TEXT = 5_000;
 const MAX_HTML = 100_000;
+const MAX_CSS = 20_000;
 const MAX_ITEMS = 500;
 
 const isData = (value: unknown): value is Data =>
@@ -84,6 +85,11 @@ const cleanValue = (field: Field, value: unknown): unknown => {
     case "text":
     case "textarea":
       return cleanText(value);
+    case "css":
+      // Saved even when half typed. The page checks it before using it.
+      return typeof value === "string" && value.trim() !== ""
+        ? value.slice(0, MAX_CSS)
+        : undefined;
     case "rich":
       return typeof value === "string" && value !== ""
         ? cleanHtml(value.slice(0, MAX_HTML))
