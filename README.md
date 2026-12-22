@@ -40,7 +40,7 @@ It is built with [Next.js 16](https://nextjs.org/docs) (App Router), [React 19](
 You need [Node.js](https://nodejs.org) 24. The exact version is in `.nvmrc`, so `nvm use` picks it if you have [nvm](https://github.com/nvm-sh/nvm).
 
 ```bash
-git clone --branch redo https://github.com/scwambach/nextjs-boilerplate.git
+git clone https://github.com/scwambach/nextjs-boilerplate.git
 cd nextjs-boilerplate
 npm install
 npm run dev
@@ -152,7 +152,7 @@ openssl rand -base64 32
 The site is made for [Netlify](https://www.netlify.com), which finds Next.js by itself.
 
 1. In Netlify, add a new project from your GitHub repository.
-2. Choose the branch to put online. This site uses `redo`.
+2. Choose the branch to put online. This site uses `main`.
 3. Add the five [settings](#settings).
 4. Deploy. If you add or change settings later, deploy again so the site picks them up.
 5. Open `/edit` on the live site and sign in.
