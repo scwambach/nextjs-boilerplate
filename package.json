@@ -22,7 +22,7 @@
     "@netlify/blobs": "^11.1.15",
     "@phosphor-icons/react": "^2.1.10",
     "next": "16.5.3",
-    "nodemailer": "^10.6.10",
+    "nodemailer": "^10.6.11",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sass": "^1.109.0",
