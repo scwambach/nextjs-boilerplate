@@ -13,10 +13,12 @@ import {
   TextTIcon,
 } from "@phosphor-icons/react";
 import { InlineHtml } from "@/components/editor/InlineEditors";
+import PictureEditor from "@/components/editor/PictureEditor";
 import PicturePicker from "@/components/editor/PicturePicker";
 import { addLink, format } from "./logic";
 import {
   addPicture,
+  cropPicture,
   describePicture,
   getCursorIndex,
   getPictures,
@@ -78,7 +80,9 @@ export default function RichInput({
   // Choosing a picture moves the cursor, so remember where it was
   const cursorIndex = useRef<number | null>(null);
   const [isPicking, setIsPicking] = useState(false);
+  const [croppingIndex, setCroppingIndex] = useState<number | null>(null);
   const pictures = getPictures(value);
+  const cropping = croppingIndex === null ? undefined : pictures[croppingIndex];
 
   return (
     <div className="rich-input" role="group" aria-label={label}>
@@ -129,6 +133,16 @@ export default function RichInput({
       <div ref={boxRef} className="rich-input-box">
         <InlineHtml path={path} value={value} onChange={onChange} isInPanel />
       </div>
+      {cropping && croppingIndex !== null && (
+        <PictureEditor
+          image={cropping}
+          hasHotspot={false}
+          onSave={(image) =>
+            onChange(path, cropPicture(value, croppingIndex, image))
+          }
+          onClose={() => setCroppingIndex(null)}
+        />
+      )}
       {pictures.length > 0 && (
         <ul className="rich-input-pictures">
           {pictures.map(({ src, alt }, index) => (
@@ -147,13 +161,24 @@ export default function RichInput({
                   }
                 />
               </label>
-              <button
-                type="button"
-                className="editor-button editor-button-quiet"
-                onClick={() => onChange(path, removePicture(value, index))}
-              >
-                Remove
-              </button>
+              <div className="button-group">
+                {" "}
+                <button
+                  type="button"
+                  className="editor-button"
+                  aria-haspopup="dialog"
+                  onClick={() => setCroppingIndex(index)}
+                >
+                  Crop
+                </button>
+                <button
+                  type="button"
+                  className="editor-button editor-button-quiet"
+                  onClick={() => onChange(path, removePicture(value, index))}
+                >
+                  Remove
+                </button>
+              </div>{" "}
             </li>
           ))}
         </ul>

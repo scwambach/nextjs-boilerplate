@@ -92,7 +92,14 @@ Open `/edit`, or use the **Edit** button on any page. Visitors who haven't signe
 
 ### Pictures
 
-Longer text, such as a post, can have pictures too. Put the cursor where you want one, press the **Picture** button above the text box, then pick or upload it. Describe or remove it underneath.
+Press **Crop and hotspot** under a picture to change how it is framed:
+
+- **Crop:** drag the square handles to cut the edges off.
+- **Hotspot:** drag the circle over the part that must always show, such as a face. When a block has to trim the picture to fit, it keeps the circle in view. The small previews show how it looks in different shapes.
+
+The original is always kept, so you can change the crop later or press **Reset**. Cropping makes a separate copy, and those copies are left out of the picture list. In a video's picture, only the crop is used.
+
+Longer text, such as a post, can have pictures too. Put the cursor where you want one, press the **Picture** button above the text box, then pick or upload it. Crop, describe or remove it underneath.
 
 Uploads can be PNG, JPG, WebP or GIF. Big ones are made smaller before uploading, except GIFs, which must be under 4.5 MB.
 

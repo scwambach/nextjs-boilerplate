@@ -6,6 +6,8 @@ export interface AuthorData {
   name: string;
   /** Avatar image address. Initials are shown without one. */
   src?: string;
+  /** Which part of the image to keep in view */
+  position?: string;
 }
 
 export interface AuthorsProps {
@@ -19,7 +21,7 @@ export default function Authors({ authors }: AuthorsProps) {
     <div className="authors">
       <div className="authors-avatars" aria-hidden="true">
         {authors.map((author, index) => (
-          <Avatar key={index} name={author.name} src={author.src} />
+          <Avatar key={index} {...author} />
         ))}
       </div>
       <p className="authors-names">

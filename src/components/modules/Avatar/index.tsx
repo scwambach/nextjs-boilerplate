@@ -11,6 +11,8 @@ export interface AvatarProps {
   src?: string;
   size?: AvatarSize;
   alt?: string;
+  /** Which part of the image to keep in view, as a CSS object-position */
+  position?: string;
 }
 
 export default function Avatar({
@@ -18,6 +20,7 @@ export default function Avatar({
   src,
   size = "medium",
   alt,
+  position,
 }: AvatarProps) {
   const initials = getInitials(name);
   const backgroundColor = getColorFromName(name);
@@ -25,7 +28,12 @@ export default function Avatar({
   if (src) {
     return (
       <div className={`avatar avatar-${size}`}>
-        <img src={src} alt={alt || name} className="avatar-image" />
+        <img
+          src={src}
+          alt={alt || name}
+          className="avatar-image"
+          style={{ objectPosition: position }}
+        />
       </div>
     );
   }

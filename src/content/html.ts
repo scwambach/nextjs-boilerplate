@@ -63,6 +63,16 @@ const getAttribute = (attributes: string, name: string): string => {
 const escapeAttribute = (value: string): string =>
   escapeText(value).replace(/"/g, "&quot;");
 
+/** Remembers how a picture was cropped, so it can be cropped again */
+const cropAttributes = (attributes: string): string => {
+  const original = getAttribute(attributes, "data-original");
+  const crop = getAttribute(attributes, "data-crop");
+  return isSitePicture(original) &&
+    /^[01](\.\d+)?( [01](\.\d+)?){3}$/.test(crop)
+    ? ` data-original="${original}" data-crop="${crop}"`
+    : "";
+};
+
 const imageTag = (attributes: string): string => {
   const src = getAttribute(attributes, "src");
   if (!isSitePicture(src)) return "";
@@ -71,7 +81,7 @@ const imageTag = (attributes: string): string => {
     getAttribute(attributes, name),
   );
   const isMeasured = [width, height].every((size) => /^\d{1,5}$/.test(size));
-  return `<img src="${src}" alt="${alt}"${isMeasured ? ` width="${width}" height="${height}"` : ""} loading="lazy">`;
+  return `<img src="${src}" alt="${alt}"${isMeasured ? ` width="${width}" height="${height}"` : ""}${cropAttributes(attributes)} loading="lazy">`;
 };
 
 const openTag = (tag: string, attributes: string): string => {

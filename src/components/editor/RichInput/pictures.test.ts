@@ -1,5 +1,6 @@
 import {
   addPicture,
+  cropPicture,
   describePicture,
   getCursorIndex,
   getPictures,
@@ -55,4 +56,35 @@ it("finds the cursor in these words only", () => {
   expect(getCursorIndex("b.text", document.body)).toBe(1);
   select("#other");
   expect(getCursorIndex("a.text", null)).toBeNull();
+});
+
+describe("cropPicture", () => {
+  it("swaps in a cropped copy, and can go back", () => {
+    const html = '<p><img src="/images/a.jpg" alt="A"></p>';
+    const crop = { top: 0.1, right: 0, bottom: 0, left: 0.25 };
+    const cropped = cropPicture(html, 0, {
+      src: "/api/photos/b.jpg",
+      alt: "A",
+      width: 30,
+      height: 20,
+      original: "/images/a.jpg",
+      crop,
+    });
+    expect(cropped).toContain('src="/api/photos/b.jpg"');
+    expect(getPictures(cropped)).toEqual([
+      {
+        src: "/api/photos/b.jpg",
+        alt: "A",
+        original: "/images/a.jpg",
+        crop,
+      },
+    ]);
+    const back = cropPicture(cropped, 0, {
+      src: "/images/a.jpg",
+      alt: "A",
+      width: 40,
+      height: 30,
+    });
+    expect(back).not.toContain("data-");
+  });
 });

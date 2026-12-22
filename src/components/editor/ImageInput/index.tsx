@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import PictureEditor from "@/components/editor/PictureEditor";
 import PicturePicker from "@/components/editor/PicturePicker";
 import type { SavedImage } from "@/content/images";
 import "./styles.scss";
@@ -27,10 +28,12 @@ export default function ImageInput({
 }: ImageInputProps) {
   const id = useId();
   const [isOpen, setIsOpen] = useState(false);
+  const [isCropping, setIsCropping] = useState(false);
+  const original = value?.original ?? value?.src;
 
   const pick = (image: SavedImage) => {
     // The old words described the old picture
-    onChange(image.src === value?.src ? value : { ...image, alt: "" });
+    onChange(image.src === original ? value : { ...image, alt: "" });
     setIsOpen(false);
   };
 
@@ -49,6 +52,16 @@ export default function ImageInput({
         >
           {value ? "Change picture" : "Choose a picture"}
         </button>
+        {value && (
+          <button
+            type="button"
+            className="editor-button"
+            aria-haspopup="dialog"
+            onClick={() => setIsCropping(true)}
+          >
+            Crop and hotspot
+          </button>
+        )}
         {value && canRemove && (
           <button
             type="button"
@@ -59,9 +72,16 @@ export default function ImageInput({
           </button>
         )}
       </div>
+      {value && isCropping && (
+        <PictureEditor
+          image={value}
+          onSave={onChange}
+          onClose={() => setIsCropping(false)}
+        />
+      )}
       {isOpen && (
         <PicturePicker
-          current={value?.src}
+          current={original}
           uploads={uploads}
           onUpload={onUpload}
           onPick={pick}

@@ -1,0 +1,162 @@
+.picture-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--color-black);
+}
+
+/* Hugs the picture, so shares of the box are shares of the picture. The
+   checks show which parts of a logo are see-through. */
+.picture-editor-stage {
+  position: relative;
+  align-self: center;
+  max-width: 100%;
+  background: repeating-conic-gradient(#d5d5d5 0 25%, white 0 50%) 0 0 / 1rem
+    1rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.picture-editor .picture-editor-photo {
+  display: block;
+  width: auto;
+  min-width: 12rem;
+  max-width: 100%;
+  max-height: 45vh;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.picture-editor-shade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* One huge shadow darkens everything outside the crop */
+.picture-editor .picture-editor-crop {
+  position: absolute;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  touch-action: none;
+  outline: 2px solid white;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 200rem rgba(0, 0, 0, 0.6);
+  cursor: move;
+}
+
+.picture-editor-hotspot,
+.picture-editor-handles {
+  position: absolute;
+  pointer-events: none;
+}
+
+.picture-editor-hotspot > button,
+.picture-editor-handle {
+  position: absolute;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.picture-editor .picture-editor-hotspot-area {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7);
+  cursor: move;
+}
+
+/* Sits on the ellipse's lower right edge */
+.picture-editor .picture-editor-hotspot-size {
+  left: 85.36%;
+  top: 85.36%;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: #2563eb;
+  transform: translate(-50%, -50%);
+  cursor: nwse-resize;
+}
+
+.picture-editor .picture-editor-handle {
+  left: 50%;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #111;
+  border-radius: 2px;
+  background-color: white;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+}
+
+.picture-editor .picture-editor-handle-top {
+  top: 0;
+  cursor: ns-resize;
+}
+
+.picture-editor .picture-editor-handle-bottom {
+  top: 100%;
+  cursor: ns-resize;
+}
+
+.picture-editor .picture-editor-handle-left {
+  left: 0;
+}
+
+.picture-editor .picture-editor-handle-right {
+  left: 100%;
+}
+
+.picture-editor .picture-editor-handle-top.picture-editor-handle-left,
+.picture-editor .picture-editor-handle-bottom.picture-editor-handle-right {
+  cursor: nwse-resize;
+}
+
+.picture-editor .picture-editor-handle-top.picture-editor-handle-right,
+.picture-editor .picture-editor-handle-bottom.picture-editor-handle-left {
+  cursor: nesw-resize;
+}
+
+.picture-editor-stage button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.picture-editor .picture-editor-previews {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.picture-editor-preview {
+  position: relative;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: white;
+}
+
+.picture-editor-preview > div {
+  position: absolute;
+  overflow: hidden;
+}
+
+.picture-editor .picture-editor-preview img {
+  position: absolute;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+}

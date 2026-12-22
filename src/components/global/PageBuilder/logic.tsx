@@ -4,6 +4,7 @@ import type { Data, SiteContent } from "@/content/types";
 import type { IconName } from "@/content/icons";
 import { EditableHtml } from "@/components/utility/Editable";
 import Icon from "@/components/utility/Icon";
+import { getPicturePosition } from "@/utils/picture";
 import type { ImageData } from "@/utils/types";
 
 /** Icon sizes that match the parts they are drawn in */
@@ -94,7 +95,11 @@ export const getAuthors = (
   ids.flatMap((id) => {
     const author = authors.find((entry) => entry.id === id);
     if (!author) return [];
-    return { name: author.name, src: author.image?.src as string | undefined };
+    return {
+      name: author.name,
+      src: author.image?.src as string | undefined,
+      position: author.image && getPicturePosition(author.image),
+    };
   });
 
 /**
