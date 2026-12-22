@@ -68,7 +68,7 @@ export default function Banner({
       ) : (
         backgroundImage && (
           <EditableMark field="backgroundImage">
-            <ImageObject {...backgroundImage} cover />
+            <ImageObject {...backgroundImage} cover place="background" />
           </EditableMark>
         )
       )}

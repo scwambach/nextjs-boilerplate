@@ -141,7 +141,7 @@ export default function Lightbox({
             <CaretLeftIcon size={24} weight="bold" />
           </button>
         )}
-        <ImageObject key={index} {...item} />
+        <ImageObject key={index} {...item} place="lightbox" />
         {hasMany && (
           <button
             type="button"

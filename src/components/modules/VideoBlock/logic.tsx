@@ -1,4 +1,5 @@
-import { getSmallPicture } from "@/utils/picture";
+import type { ImagePlace } from "@/image-sizes";
+import { getRenderedSource } from "@/utils/picture";
 import type { ImageData } from "@/utils/types";
 
 /**
@@ -19,19 +20,17 @@ export const getEmbedUrl = (url: string): string | null => {
   return null;
 };
 
-/** Posters can't change with the screen, so one size has to suit them all */
-const POSTER_WIDTH = 600;
-
 /**
  * Gets the address of a poster image
  * @param poster - Poster image
- * @param width - Half the width of the copy to use
+ * @param place - Its name in src/image-sizes.ts
  * @returns Image address, if there is one
  */
 export const getPosterUrl = (
   poster?: ImageData,
-  width = POSTER_WIDTH,
+  place: ImagePlace = "videoPoster",
 ): string | undefined => {
-  const src = typeof poster?.src === "object" ? poster.src.src : poster?.src;
-  return src && getSmallPicture(src, width).src;
+  if (!poster?.src) return undefined;
+  const src = typeof poster.src === "object" ? poster.src.src : poster.src;
+  return getRenderedSource(place, src) ?? src;
 };

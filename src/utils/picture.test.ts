@@ -1,9 +1,11 @@
+import { IMAGE_SIZES, type ImageSize } from "@/image-sizes";
 import {
   addPictureSizes,
   getPicturePosition,
   getPictureSizes,
   getPlaceSizes,
   IMAGE_SIZE_VARIABLES,
+  getRenderedSource,
   getSmallPicture,
   getStretch,
 } from "./picture";
@@ -82,6 +84,37 @@ describe("image sizes", () => {
       "--image-event-poster-width": "10rem",
       "--image-header-logo-height": "2.75rem",
     });
+  });
+});
+
+describe("render sizes", () => {
+  const { render } = IMAGE_SIZES.card;
+  const setRender = (value: ImageSize["render"]) =>
+    Object.assign(IMAGE_SIZES.card, { render: value });
+  afterEach(() => setRender(render));
+
+  it("uses one file of the width that is set", () => {
+    setRender(640);
+    const file = "/_next/image?url=%2Fa.jpg&w=640&q=75";
+    expect(getRenderedSource("card", "/a.jpg")).toBe(file);
+    expect(
+      getRenderedSource("card", { src: "/a.jpg", width: 9, height: 9 }),
+    ).toBe(file);
+    setRender("640");
+    expect(getRenderedSource("card", "/a.jpg")).toBe(file);
+  });
+
+  it("never goes over the largest", () => {
+    setRender(9000);
+    expect(getRenderedSource("card", "/a.jpg")).toContain("&w=2048&");
+  });
+
+  it("leaves automatic ones and drawings alone", () => {
+    setRender("auto");
+    expect(getRenderedSource("card", "/a.jpg")).toBeNull();
+    setRender(640);
+    expect(getRenderedSource("card", "/a.svg")).toBeNull();
+    expect(getRenderedSource(undefined, "/a.jpg")).toBeNull();
   });
 });
 

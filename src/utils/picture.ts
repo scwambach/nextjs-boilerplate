@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react";
 import { getImageProps } from "next/image";
-import { IMAGE_SIZES, type ImagePlace, type ImageSize } from "@/image-sizes";
+import {
+  IMAGE_SIZES,
+  LARGEST_RENDER,
+  type ImagePlace,
+  type ImageSize,
+} from "@/image-sizes";
 import type {
   ContainerSize,
   ImageData,
@@ -120,7 +125,7 @@ export const getPlaceSizes = (
   size: { width: number; height: number } | null,
   layout?: PictureLayout,
 ): string => {
-  const { width, height, shape } = getPlaceSize(place);
+  const { width = "full", height, shape } = getPlaceSize(place);
   const widest = width === "full" ? Infinity : width;
 
   if (height && size) {
@@ -142,7 +147,9 @@ export const IMAGE_SIZE_VARIABLES = Object.fromEntries(
     const { width, height, shape } = getPlaceSize(place);
     const name = `--image-${place.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
     return [
-      [`${name}-width`, width === "full" ? "100%" : toRem(width)],
+      ...(width
+        ? [[`${name}-width`, width === "full" ? "100%" : toRem(width)]]
+        : []),
       ...(height ? [[`${name}-height`, toRem(height)]] : []),
       ...(shape ? [[`${name}-shape`, String(shape)]] : []),
     ];
@@ -154,7 +161,27 @@ const canResize = (src: string): boolean =>
   /^\/(?!\/)/.test(src) && !/\.(svg|gif)$/i.test(src);
 
 /**
- * Gets smaller copies of a picture for a plain `<img>` or a video's poster
+ * Gets the one file to use when a place has a `render` width
+ * @param place - Name of the place in IMAGE_SIZES
+ * @param src - Address of the picture, or an imported one
+ * @returns Address of a file exactly that wide, or null when `render` is
+ *   "auto" or the picture can't be resized
+ */
+export const getRenderedSource = (
+  place: ImagePlace | undefined,
+  src: ImageData["src"],
+): string | null => {
+  const render = place ? getPlaceSize(place).render : "auto";
+  const address = typeof src === "string" ? src : src.src;
+  if (render === "auto" || !canResize(address)) return null;
+  const width = Math.min(Number(render), LARGEST_RENDER);
+  const { props } = getImageProps({ src: address, alt: "", width, height: 1 });
+  // The first is that wide. The next is a double one for sharp screens.
+  return props.srcSet?.split(" ")[0] ?? props.src;
+};
+
+/**
+ * Gets smaller copies of a picture for a plain `<img>`
  * @param src - Address of the picture
  * @param width - Widest it is shown, in pixels
  * @returns A copy twice that wide for sharp screens, and a `srcSet` with a
@@ -180,6 +207,8 @@ export const addPictureSizes = (html: string, layout: PictureLayout): string =>
     /<img src="([^"]+)"([^>]*? width="(\d+)" height="(\d+)")/g,
     (tag, src: string, rest: string, width: string, height: string) => {
       if (!canResize(src)) return tag;
+      const file = getRenderedSource("text", src);
+      if (file) return `<img src="${file.replace(/&/g, "&amp;")}"${rest}`;
       const { props } = getImageProps({
         src,
         alt: "",

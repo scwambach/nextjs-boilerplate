@@ -2,7 +2,7 @@
 
 import React from "react";
 import { IMAGE_SIZES } from "@/image-sizes";
-import { getSmallPicture } from "@/utils/picture";
+import { getRenderedSource, getSmallPicture } from "@/utils/picture";
 import { getInitials, getColorFromName } from "./logic";
 import "./styles.scss";
 
@@ -34,11 +34,15 @@ export default function Avatar({
   const backgroundColor = getColorFromName(name);
 
   if (src) {
+    const place = PLACES[size];
+    const file = getRenderedSource(place, src);
     return (
       <div className={`avatar avatar-${size}`}>
         <img
           // Twice as wide, since wide photos are trimmed to a circle
-          {...getSmallPicture(src, IMAGE_SIZES[PLACES[size]].width * 2)}
+          {...(file
+            ? { src: file }
+            : getSmallPicture(src, IMAGE_SIZES[place].width * 2))}
           alt={alt || name}
           className="avatar-image"
           style={{ objectPosition: position }}
