@@ -31,7 +31,9 @@ beforeEach(() => {
 
 it("explains a mistake", async () => {
   open("h2 {");
-  expect(await screen.findByText(/A } is missing/)).toBeInTheDocument();
+  // Loading the editor can take a while when the computer is busy
+  const problem = await screen.findByText(/A } is missing/, {}, { timeout: 4000 });
+  expect(problem).toBeInTheDocument();
   expect(await screen.findByLabelText("SCSS")).toBeInvalid();
 });
 

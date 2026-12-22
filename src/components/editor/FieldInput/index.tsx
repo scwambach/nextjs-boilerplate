@@ -129,6 +129,8 @@ function FieldControl(props: FieldInputProps) {
           label={field.label}
           path={path}
           value={text}
+          uploads={actions.uploads}
+          onUpload={actions.onUpload}
           onChange={onChange}
         />
       );

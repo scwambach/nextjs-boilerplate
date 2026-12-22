@@ -78,6 +78,7 @@ Open `/edit`, or use the **Edit** button on any page. Visitors who haven't signe
 | ------------------------ | ------------------------------------------------------------------------ |
 | Words                    | Click them on the page and type                                          |
 | A picture, date or icon  | Click it, then change it in the side panel                               |
+| Headings, lists, links   | Choose the words, then use the buttons above the text box                |
 | Blocks                   | Click one to move, copy, delete or add below it                          |
 | The menu, footer or logo | Pick **Header**, **Footer** or **Site settings**. They are on every page |
 | Who wrote a post         | Choose from the **Authors** dropdown. Click a chosen name to edit them   |
@@ -90,6 +91,8 @@ Open `/edit`, or use the **Edit** button on any page. Visitors who haven't signe
 - If the site is being edited in two windows, the older one stops saving so it can't undo the newer one. Reload it to carry on.
 
 ### Pictures
+
+Longer text, such as a post, can have pictures too. Put the cursor where you want one, press the **Picture** button above the text box, then pick or upload it. Describe or remove it underneath.
 
 Uploads can be PNG, JPG, WebP or GIF. Big ones are made smaller before uploading, except GIFs, which must be under 4.5 MB.
 

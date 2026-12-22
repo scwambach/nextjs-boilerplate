@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState, type ChangeEvent } from "react";
-import { SITE_IMAGES, type SavedImage } from "@/content/images";
-import { uploadPhoto } from "./logic";
+import { useId, useState } from "react";
+import PicturePicker from "@/components/editor/PicturePicker";
+import type { SavedImage } from "@/content/images";
 import "./styles.scss";
 
 export interface ImageInputProps {
@@ -27,29 +27,11 @@ export default function ImageInput({
 }: ImageInputProps) {
   const id = useId();
   const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState("");
 
   const pick = (image: SavedImage) => {
     // The old words described the old picture
     onChange(image.src === value?.src ? value : { ...image, alt: "" });
     setIsOpen(false);
-  };
-
-  const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
-    const input = e.target;
-    const file = input.files?.[0];
-    if (!file) return;
-
-    setMessage("Uploading...");
-    try {
-      const image = await uploadPhoto(file);
-      onUpload(image.src);
-      pick(image);
-      setMessage("");
-    } catch (error) {
-      setMessage((error as Error).message);
-    }
-    input.value = "";
   };
 
   return (
@@ -78,44 +60,13 @@ export default function ImageInput({
         )}
       </div>
       {isOpen && (
-        <div className="image-input-library">
-          <label className="image-input-upload">
-            Upload from this device
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/gif"
-              onChange={handleFile}
-            />
-          </label>
-          <ul className="image-input-choices">
-            {[
-              ...uploads.map((src): SavedImage => ({ src, alt: "" })),
-              ...SITE_IMAGES,
-            ].map((image) => (
-              <li key={image.src}>
-                <button
-                  type="button"
-                  aria-label={`Use ${image.src.split("/").pop()}`}
-                  aria-pressed={image.src === value?.src}
-                  onClick={(e) => {
-                    // Uploads from before don't come with a size, so measure
-                    const { naturalWidth, naturalHeight } = e.currentTarget
-                      .firstElementChild as HTMLImageElement;
-                    pick({
-                      ...image,
-                      width: image.width ?? naturalWidth,
-                      height: image.height ?? naturalHeight,
-                    });
-                  }}
-                >
-                  <img src={image.src} alt="" loading="lazy" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <PicturePicker
+          current={value?.src}
+          uploads={uploads}
+          onUpload={onUpload}
+          onPick={pick}
+        />
       )}
-      {message && <p role="status">{message}</p>}
       {value && (
         <label>
           Describe the picture

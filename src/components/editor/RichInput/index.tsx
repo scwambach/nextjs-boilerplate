@@ -1,23 +1,43 @@
 "use client";
 
+import { useRef, useState } from "react";
 import {
+  ImageIcon,
   LinkIcon,
   ListBulletsIcon,
   ListNumbersIcon,
   TextBIcon,
-  TextHIcon,
+  TextHThreeIcon,
+  TextHTwoIcon,
   TextItalicIcon,
   TextTIcon,
 } from "@phosphor-icons/react";
 import { InlineHtml } from "@/components/editor/InlineEditors";
+import PicturePicker from "@/components/editor/PicturePicker";
 import { addLink, format } from "./logic";
+import {
+  addPicture,
+  describePicture,
+  getCursorIndex,
+  getPictures,
+  removePicture,
+} from "./pictures";
 import "./styles.scss";
 
 const TOOLS = [
   { label: "Bold", Icon: TextBIcon, run: () => format("bold") },
   { label: "Italic", Icon: TextItalicIcon, run: () => format("italic") },
   { label: "Link", Icon: LinkIcon, run: addLink },
-  { label: "Heading", Icon: TextHIcon, run: () => format("formatBlock", "h2") },
+  {
+    label: "Heading (H2)",
+    Icon: TextHTwoIcon,
+    run: () => format("formatBlock", "h2"),
+  },
+  {
+    label: "Smaller heading (H3)",
+    Icon: TextHThreeIcon,
+    run: () => format("formatBlock", "h3"),
+  },
   {
     label: "Normal text",
     Icon: TextTIcon,
@@ -39,6 +59,9 @@ export interface RichInputProps {
   label: string;
   path: string;
   value: string;
+  /** Uploaded pictures, newest first */
+  uploads: string[];
+  onUpload: (src: string) => void;
   onChange: (path: string, value: string) => void;
 }
 
@@ -47,8 +70,16 @@ export default function RichInput({
   label,
   path,
   value,
+  uploads,
+  onUpload,
   onChange,
 }: RichInputProps) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  // Choosing a picture moves the cursor, so remember where it was
+  const cursorIndex = useRef<number | null>(null);
+  const [isPicking, setIsPicking] = useState(false);
+  const pictures = getPictures(value);
+
   return (
     <div className="rich-input" role="group" aria-label={label}>
       <p className="rich-input-label">{label}</p>
@@ -67,10 +98,66 @@ export default function RichInput({
             <Icon size={18} weight="bold" />
           </button>
         ))}
+        <button
+          type="button"
+          className="editor-icon-button"
+          aria-label="Picture"
+          title="Picture"
+          aria-expanded={isPicking}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            cursorIndex.current = getCursorIndex(path, boxRef.current);
+            // Words with the cursor in them never redraw, which would hide the
+            // new picture and then save over it
+            document.querySelector<HTMLElement>(".inline-html:focus")?.blur();
+            setIsPicking(!isPicking);
+          }}
+        >
+          <ImageIcon size={18} weight="bold" />
+        </button>
       </div>
-      <div className="rich-input-box">
+      {isPicking && (
+        <PicturePicker
+          uploads={uploads}
+          onUpload={onUpload}
+          onPick={(image) => {
+            onChange(path, addPicture(value, image, cursorIndex.current));
+            setIsPicking(false);
+          }}
+        />
+      )}
+      <div ref={boxRef} className="rich-input-box">
         <InlineHtml path={path} value={value} onChange={onChange} isInPanel />
       </div>
+      {pictures.length > 0 && (
+        <ul className="rich-input-pictures">
+          {pictures.map(({ src, alt }, index) => (
+            <li key={index}>
+              <img src={src} alt="" />
+              <label>
+                Describe the picture
+                <input
+                  value={alt}
+                  placeholder="For people who can't see it"
+                  onChange={(e) =>
+                    onChange(
+                      path,
+                      describePicture(value, index, e.target.value),
+                    )
+                  }
+                />
+              </label>
+              <button
+                type="button"
+                className="editor-button editor-button-quiet"
+                onClick={() => onChange(path, removePicture(value, index))}
+              >
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

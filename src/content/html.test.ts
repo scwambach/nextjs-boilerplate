@@ -54,8 +54,36 @@ describe("cleanHtml", () => {
     );
   });
 
+  it("keeps smaller headings", () => {
+    expect(cleanHtml('<h3 class="x">Hi</h3>')).toBe("<h3>Hi</h3>");
+  });
+
+  it("keeps pictures from this site, and only what they need", () => {
+    expect(
+      cleanHtml(
+        `<p><img onerror="x()" style="top:0" width="900" height="500" src="/api/photos/a.webp" alt='A "big" <dog>'></p>`,
+      ),
+    ).toBe(
+      '<p><img src="/api/photos/a.webp" alt="A &quot;big&quot; &lt;dog&gt;" width="900" height="500" loading="lazy"></p>',
+    );
+    expect(cleanHtml('<img src="/a.png" width="1;x">')).toBe(
+      '<img src="/a.png" alt="" loading="lazy">',
+    );
+  });
+
+  it.each([
+    "https://a.com/x.png",
+    "//a.com/x.png",
+    "data:image/png;x",
+    "x.png",
+  ])("drops a picture from %s", (src) =>
+    expect(cleanHtml(`<img src="${src}">Hi</img>`)).toBe("Hi"),
+  );
+
   it("gives the same answer when cleaned twice", () => {
-    const once = cleanHtml('<div>A & B <a href="https://a.com?x=1&y=2">c</a>');
+    const once = cleanHtml(
+      '<div>A & B <a href="https://a.com?x=1&y=2">c</a><img src="/a.png" alt="A & \'B\'">',
+    );
     expect(cleanHtml(once)).toBe(once);
   });
 });

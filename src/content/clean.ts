@@ -1,5 +1,5 @@
 import type { ImageData } from "@/utils/types";
-import { cleanHtml, cleanUrl } from "./html";
+import { cleanHtml, cleanUrl, isSitePicture } from "./html";
 import { ICON_NAMES } from "./icons";
 import {
   BLOCKS,
@@ -33,9 +33,7 @@ const cleanNumber = (value: unknown): number | undefined =>
   typeof value === "number" && Number.isFinite(value) ? value : undefined;
 
 const cleanImage = (value: unknown): ImageData | undefined => {
-  // Only pictures kept on this site, so a page never breaks over someone else's
-  if (!isData(value) || typeof value.src !== "string") return undefined;
-  if (!/^\/(?!\/)[\w./%-]+$/.test(value.src)) return undefined;
+  if (!isData(value) || !isSitePicture(value.src)) return undefined;
 
   const width = cleanNumber(value.width);
   const height = cleanNumber(value.height);

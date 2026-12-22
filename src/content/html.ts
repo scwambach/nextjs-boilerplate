@@ -3,6 +3,7 @@ const TAGS: Record<string, string> = {
   p: "p",
   div: "p",
   br: "br",
+  img: "img",
   strong: "strong",
   b: "strong",
   em: "em",
@@ -47,16 +48,35 @@ const escapeText = (text: string): string =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-const getHref = (attributes: string): string => {
-  const match = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i.exec(
-    attributes,
+/** Only pictures kept on this site, so a page never breaks over someone else's */
+export const isSitePicture = (src: unknown): src is string =>
+  typeof src === "string" && /^\/(?!\/)[\w./%-]+$/.test(src);
+
+const getAttribute = (attributes: string, name: string): string => {
+  const match = new RegExp(
+    `\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`,
+    "i",
+  ).exec(attributes);
+  return match?.[1] ?? match?.[2] ?? match?.[3] ?? "";
+};
+
+const escapeAttribute = (value: string): string =>
+  escapeText(value).replace(/"/g, "&quot;");
+
+const imageTag = (attributes: string): string => {
+  const src = getAttribute(attributes, "src");
+  if (!isSitePicture(src)) return "";
+  const alt = escapeAttribute(getAttribute(attributes, "alt"));
+  const [width, height] = ["width", "height"].map((name) =>
+    getAttribute(attributes, name),
   );
-  return cleanUrl(match?.[1] ?? match?.[2] ?? match?.[3]);
+  const isMeasured = [width, height].every((size) => /^\d{1,5}$/.test(size));
+  return `<img src="${src}" alt="${alt}"${isMeasured ? ` width="${width}" height="${height}"` : ""} loading="lazy">`;
 };
 
 const openTag = (tag: string, attributes: string): string => {
   if (tag !== "a") return `<${tag}>`;
-  const href = escapeText(getHref(attributes)).replace(/"/g, "&quot;");
+  const href = escapeAttribute(cleanUrl(getAttribute(attributes, "href")));
   const isExternal = /^https?:/i.test(href);
   return `<a href="${href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ""}>`;
 };
@@ -84,6 +104,8 @@ export const cleanHtml = (html: string): string => {
 
     if (tag === "br") {
       result += "<br>";
+    } else if (tag === "img") {
+      if (!slash) result += imageTag(attributes);
     } else if (!slash) {
       result += openTag(tag, attributes);
       open.push(tag);
