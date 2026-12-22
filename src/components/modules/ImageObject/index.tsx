@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ImageData } from "@/utils/types";
 import { classNames } from "@/utils/common";
+import { getPicturePosition } from "@/utils/picture";
 import { getImageSize } from "./logic";
 import "./styles.scss";
 
@@ -16,6 +17,8 @@ export default function ImageObject({
   alt,
   width,
   height,
+  crop,
+  hotspot,
   cover = false,
   sizes = "100vw",
   className,
@@ -28,6 +31,7 @@ export default function ImageObject({
         fill
         sizes={sizes}
         className={classNames("image-cover", className)}
+        style={{ objectPosition: getPicturePosition({ crop, hotspot }) }}
       />
     );
   }

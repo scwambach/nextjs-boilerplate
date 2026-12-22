@@ -85,6 +85,30 @@ describe("cleanContent", () => {
     ).toEqual({ items: [{ src: "/images/x.png", alt: "X" }] });
   });
 
+  it("keeps good crops and hotspots, and drops bad ones", () => {
+    const image = {
+      src: "/api/photos/b.png",
+      alt: "",
+      original: "/images/a.png",
+      crop: { top: 0.1, right: 0, bottom: 0.2, left: 0 },
+      hotspot: { x: 0.5, y: 0.4, width: 0.2, height: 0.2 },
+    };
+    const clean = (changes: object) =>
+      cleanBlock("Gallery", { items: [{ ...image, ...changes }] })?.items;
+    const { original, crop, hotspot, ...plain } = image;
+
+    expect(clean({})).toEqual([image]);
+    expect(clean({ original: "https://a.com/x.png" })).toEqual([
+      { ...plain, hotspot },
+    ]);
+    expect(clean({ crop: { ...crop, top: 0.8 } })).toEqual([
+      { ...plain, hotspot },
+    ]);
+    expect(clean({ hotspot: { ...hotspot, x: "url(x)" } })).toEqual([
+      { ...plain, original, crop },
+    ]);
+  });
+
   it("keeps CSS, even when it is half typed", () => {
     expect(cleanBlock("Alert", { css: "h2 {" })).toEqual({ css: "h2 {" });
     expect(cleanBlock("Alert", { css: " " })).toEqual({});

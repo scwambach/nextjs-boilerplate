@@ -32,15 +32,39 @@ const cleanText = (value: unknown): string | undefined =>
 const cleanNumber = (value: unknown): number | undefined =>
   typeof value === "number" && Number.isFinite(value) ? value : undefined;
 
+/** Keeps a set of numbers from 0 to 1, or nothing if any is wrong */
+const cleanShares = <K extends string>(
+  value: unknown,
+  keys: K[],
+): Record<K, number> | undefined => {
+  if (!isData(value)) return undefined;
+  const isShare = (share: unknown) =>
+    typeof share === "number" && share >= 0 && share <= 1;
+  if (!keys.every((key) => isShare(value[key]))) return undefined;
+  return Object.fromEntries(keys.map((key) => [key, value[key]])) as Record<
+    K,
+    number
+  >;
+};
+
 const cleanImage = (value: unknown): ImageData | undefined => {
   if (!isData(value) || !isSitePicture(value.src)) return undefined;
 
   const width = cleanNumber(value.width);
   const height = cleanNumber(value.height);
+  const crop = cleanShares(value.crop, ["top", "right", "bottom", "left"]);
+  const isCropped =
+    crop &&
+    isSitePicture(value.original) &&
+    crop.left + crop.right < 1 &&
+    crop.top + crop.bottom < 1;
+  const hotspot = cleanShares(value.hotspot, ["x", "y", "width", "height"]);
   return {
     src: value.src,
     alt: cleanText(value.alt) ?? "",
     ...(width && height && { width, height }),
+    ...(isCropped && { original: value.original as string, crop }),
+    ...(hotspot && { hotspot }),
   };
 };
 

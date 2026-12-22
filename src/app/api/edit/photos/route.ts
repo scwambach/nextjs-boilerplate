@@ -15,6 +15,7 @@ export async function PUT(request: Request) {
     );
   }
 
+  const isCrop = new URL(request.url).searchParams.has("crop");
   const data = await request.arrayBuffer();
   if (data.byteLength === 0 || data.byteLength > MAX_PHOTO_BYTES) {
     return Response.json(
@@ -24,7 +25,7 @@ export async function PUT(request: Request) {
   }
 
   try {
-    return Response.json({ url: await savePhoto(data, type) });
+    return Response.json({ url: await savePhoto(data, type, isCrop) });
   } catch (error) {
     console.error("Couldn't save a picture", error);
     return Response.json({ error: "Couldn't upload it." }, { status: 500 });

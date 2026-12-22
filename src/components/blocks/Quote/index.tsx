@@ -10,7 +10,14 @@ export interface QuoteProps {
   id?: string;
   className?: string;
   quote: ReactNode;
-  person?: { name: string; title?: string; company?: string; src?: string };
+  person?: {
+    name: string;
+    title?: string;
+    company?: string;
+    src?: string;
+    /** Which part of the photo to keep in view */
+    position?: string;
+  };
   bgColor?: ThemeColor;
 }
 
@@ -31,7 +38,12 @@ export default function Quote({
           <figcaption className="quote-person">
             <span aria-hidden="true">
               <EditableMark field="person.photo">
-                <Avatar name={person.name} src={person.src} size="large" />
+                <Avatar
+                  name={person.name}
+                  src={person.src}
+                  position={person.position}
+                  size="large"
+                />
               </EditableMark>
             </span>
             <span>

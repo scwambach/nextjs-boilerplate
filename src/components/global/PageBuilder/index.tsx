@@ -19,6 +19,7 @@ import type {
 import type { MapProps } from "@/components/blocks/Map";
 import type { AlertProps } from "@/components/blocks/Alert";
 import type { QuoteProps } from "@/components/blocks/Quote";
+import { getPicturePosition } from "@/utils/picture";
 import type { ImageData } from "@/utils/types";
 import { getIconSize, getPostCards, getProps, pickEntries } from "./logic";
 
@@ -116,6 +117,7 @@ function Block({
             person && {
               ...person,
               src: person.photo?.src as string | undefined,
+              position: person.photo && getPicturePosition(person.photo),
             }
           }
         />

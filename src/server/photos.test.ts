@@ -28,6 +28,16 @@ describe("photos", () => {
     });
   });
 
+  it("leaves cropped copies out of the list", async () => {
+    const photo = await savePhoto(new ArrayBuffer(1), "image/png");
+    const crop = await savePhoto(new ArrayBuffer(2), "image/png", true);
+    const list = await listPhotos();
+    expect(list).toContain(photo);
+    expect(list).not.toContain(crop);
+    const saved = await getPhoto(crop.split("/").pop() as string);
+    expect(saved?.type).toBe("image/png");
+  });
+
   it("only gives out photos", async () => {
     expect(await getPhoto("../draft.json")).toBeNull();
     expect(await getPhoto("1-00000000.png")).toBeNull();

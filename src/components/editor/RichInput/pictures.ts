@@ -1,5 +1,6 @@
 import { cleanHtml } from "@/content/html";
 import type { SavedImage } from "@/content/images";
+import type { PictureCrop } from "@/utils/types";
 
 const parse = (html: string): DocumentFragment => {
   const template = document.createElement("template");
@@ -67,12 +68,46 @@ export const addPicture = (
   return toHtml(content);
 };
 
+const SIDES = ["top", "right", "bottom", "left"] as const;
+
 /** Lists the pictures in some words, in order */
-export const getPictures = (html: string): { src: string; alt: string }[] =>
-  [...parse(html).querySelectorAll("img")].map((img) => ({
-    src: img.getAttribute("src") ?? "",
-    alt: img.getAttribute("alt") ?? "",
-  }));
+export const getPictures = (html: string): SavedImage[] =>
+  [...parse(html).querySelectorAll("img")].map((img) => {
+    const original = img.getAttribute("data-original");
+    const cuts = img.getAttribute("data-crop")?.split(" ").map(Number);
+    return {
+      src: img.getAttribute("src") ?? "",
+      alt: img.getAttribute("alt") ?? "",
+      ...(original &&
+        cuts && {
+          original,
+          crop: Object.fromEntries(
+            SIDES.map((side, index) => [side, cuts[index]]),
+          ) as unknown as PictureCrop,
+        }),
+    };
+  });
+
+/** Swaps one picture for its cropped copy, or back to the original */
+export const cropPicture = (
+  html: string,
+  index: number,
+  { src, width, height, original, crop }: SavedImage,
+): string => {
+  const content = parse(html);
+  const img = content.querySelectorAll("img")[index];
+  if (!img) return html;
+  img.setAttribute("src", src);
+  img.setAttribute("width", String(width));
+  img.setAttribute("height", String(height));
+  img.removeAttribute("data-original");
+  img.removeAttribute("data-crop");
+  if (original && crop) {
+    img.setAttribute("data-original", original);
+    img.setAttribute("data-crop", SIDES.map((side) => crop[side]).join(" "));
+  }
+  return toHtml(content);
+};
 
 /** Changes the words that describe one picture */
 export const describePicture = (

@@ -1,7 +1,7 @@
 import type { SavedImage } from "@/content/images";
 
 const MAX_SIDE = 2400;
-const MAX_BYTES = 4.5 * 1024 * 1024;
+export const MAX_BYTES = 4.5 * 1024 * 1024;
 
 interface Photo {
   blob: Blob;
@@ -48,18 +48,31 @@ export const shrinkPhoto = async (file: File): Promise<Photo> => {
 };
 
 /**
- * Uploads a photo
- * @param file - Photo from this device
- * @returns Picture to use on the page
+ * Saves a picture on the site
+ * @param blob - Picture
+ * @param isCrop - Marks a cropped copy, which is left out of the picture list
+ * @returns Its address
  */
-export const uploadPhoto = async (file: File): Promise<SavedImage> => {
-  const { blob, width, height } = await shrinkPhoto(file);
-  const response = await fetch("/api/edit/photos", {
+export const sendPhoto = async (
+  blob: Blob,
+  isCrop = false,
+): Promise<string> => {
+  const response = await fetch(`/api/edit/photos${isCrop ? "?crop" : ""}`, {
     method: "PUT",
     headers: { "Content-Type": blob.type },
     body: blob,
   });
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new Error(data?.error ?? "Couldn't upload it.");
-  return { src: data.url, alt: "", width, height };
+  return data.url;
+};
+
+/**
+ * Uploads a photo
+ * @param file - Photo from this device
+ * @returns Picture to use on the page
+ */
+export const uploadPhoto = async (file: File): Promise<SavedImage> => {
+  const { blob, width, height } = await shrinkPhoto(file);
+  return { src: await sendPhoto(blob), alt: "", width, height };
 };
