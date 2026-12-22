@@ -57,6 +57,7 @@ export default function Cards({
                     ? getChildHeadingLevel(headingLevel)
                     : headingLevel
                 }
+                layout={{ container: block.container, columns }}
                 {...item}
               />
             </EditableScope>

@@ -59,7 +59,12 @@ export default function River({
                     <ImageObject
                       {...item.image}
                       cover
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      layout={{
+                        container: block.container,
+                        columns: 2,
+                        columnsFrom: 768,
+                      }}
+                      shape={16 / 9}
                     />
                   </EditableMark>
                 </div>

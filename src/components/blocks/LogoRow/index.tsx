@@ -1,6 +1,7 @@
 import ImageObject from "@/components/modules/ImageObject";
 import BlockWrapper from "@/components/utility/BlockWrapper";
 import { EditableMark } from "@/components/utility/Editable";
+import { getSizesAtHeight } from "@/utils/picture";
 import type { BlockProps, ImageData } from "@/utils/types";
 import "./styles.scss";
 
@@ -15,7 +16,7 @@ export default function LogoRow({ items, ...block }: LogoRowProps) {
         {items.map((item, index) => (
           <li key={index}>
             <EditableMark field={`items.${index}`}>
-              <ImageObject {...item} sizes="240px" />
+              <ImageObject {...item} sizes={getSizesAtHeight(item, 48, 1200)} />
             </EditableMark>
           </li>
         ))}

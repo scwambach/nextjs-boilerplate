@@ -149,7 +149,7 @@ export default function Banner({
               <EditableMark field="foregroundImage">
                 <ImageObject
                   {...foregroundImage}
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  layout={{ columns: 2, columnsFrom: 768 }}
                 />
               </EditableMark>
             </div>

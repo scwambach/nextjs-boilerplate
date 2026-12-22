@@ -37,6 +37,14 @@ export interface ImageData {
   hotspot?: PictureHotspot;
 }
 
+/** Where a picture sits, used to work out how wide it can get */
+export interface PictureLayout {
+  container?: ContainerSize;
+  columns?: number;
+  /** Screen width where the columns start. Leave out inside a Grid. */
+  columnsFrom?: number;
+}
+
 export interface LinkData {
   label: string;
   href: string;

@@ -13,7 +13,7 @@ describe("VideoBlock", () => {
     );
     const video = screen.getByLabelText("Movie");
     expect(video.tagName).toBe("VIDEO");
-    expect(video).toHaveAttribute("poster", "/poster.jpg");
+    expect(video?.getAttribute("poster")).toContain("url=%2Fposter.jpg");
     expect(screen.getByRole("heading", { name: "Movie" })).toBeInTheDocument();
     expect(screen.getByText("About it")).toBeInTheDocument();
   });

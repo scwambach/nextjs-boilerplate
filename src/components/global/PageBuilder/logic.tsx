@@ -5,7 +5,7 @@ import type { IconName } from "@/content/icons";
 import { EditableHtml } from "@/components/utility/Editable";
 import Icon from "@/components/utility/Icon";
 import { getPicturePosition } from "@/utils/picture";
-import type { ImageData } from "@/utils/types";
+import type { ContainerSize, ImageData } from "@/utils/types";
 
 /** Icon sizes that match the parts they are drawn in */
 const ICON_SIZES: Partial<Record<BlockType, number>> = { Cards: 48, Stats: 32 };
@@ -39,7 +39,15 @@ export const getProps = (
           const itemPath = joinPath(fieldPath, index);
           if (field.item === "rich") {
             return (
-              <EditableHtml key={index} field={`/${itemPath}`} html={item} />
+              <EditableHtml
+                key={index}
+                field={`/${itemPath}`}
+                html={item}
+                layout={{
+                  container: data.container as ContainerSize | undefined,
+                  columns: Math.min((value as unknown[]).length, 4),
+                }}
+              />
             );
           }
           return Array.isArray(field.item)

@@ -3,7 +3,12 @@ import ImageObject from "@/components/modules/ImageObject";
 import LinkObject from "@/components/modules/LinkObject";
 import { EditableMark, EditableText } from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
-import type { HeadingLevel, ImageData, LinkData } from "@/utils/types";
+import type {
+  HeadingLevel,
+  ImageData,
+  LinkData,
+  PictureLayout,
+} from "@/utils/types";
 import {
   getInitials,
   getColorFromName,
@@ -21,6 +26,8 @@ export interface PersonProps {
   company?: string;
   /** Initials are shown without an image */
   image?: ImageData;
+  /** Where the person sits, so their picture is the right size */
+  layout?: PictureLayout;
   socials?: SocialData[];
   /** Where this is saved, when it comes from the people list */
   editPath?: string;
@@ -32,6 +39,7 @@ export default function Person({
   title,
   company,
   image,
+  layout = { columns: 3 },
   socials,
 }: PersonProps) {
   return (
@@ -42,11 +50,7 @@ export default function Person({
       >
         {image ? (
           <EditableMark field="image">
-            <ImageObject
-              {...image}
-              cover
-              sizes="(min-width: 640px) 33vw, 100vw"
-            />
+            <ImageObject {...image} cover layout={layout} shape={4 / 3} />
           </EditableMark>
         ) : (
           <span aria-hidden="true">{getInitials(name)}</span>

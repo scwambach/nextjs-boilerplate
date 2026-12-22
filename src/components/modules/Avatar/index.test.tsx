@@ -20,7 +20,8 @@ describe("Avatar", () => {
   it("renders image when src is provided", () => {
     render(<Avatar name="John Doe" src="/avatar.jpg" />);
     const image = screen.getByRole("img");
-    expect(image).toHaveAttribute("src", "/avatar.jpg");
+    // A small copy, not the whole photo
+    expect(image.getAttribute("src")).toMatch(/url=%2Favatar\.jpg&w=256&/);
     expect(image).toHaveAttribute("alt", "John Doe");
   });
 

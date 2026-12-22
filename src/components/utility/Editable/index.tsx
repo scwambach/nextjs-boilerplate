@@ -1,6 +1,8 @@
 "use client";
 
 import { useContext, type ReactNode } from "react";
+import { addPictureSizes } from "@/utils/picture";
+import type { PictureLayout } from "@/utils/types";
 import { ScopeContext, useEditable } from "./context";
 import { getFieldPath } from "./logic";
 import "./styles.scss";
@@ -41,15 +43,20 @@ export interface EditableHtmlProps {
   field: string;
   /** Cleaned HTML */
   html: string;
+  /** Where the words sit, so their pictures are the right size */
+  layout?: PictureLayout;
 }
 
 /** Formatted words that can be typed over in Edit mode */
-export function EditableHtml({ field, html }: EditableHtmlProps) {
+export function EditableHtml({ field, html, layout = {} }: EditableHtmlProps) {
   const { tools, path } = useEditable(field);
 
   if (tools) return <>{tools.renderHtml(path, html)}</>;
   return (
-    <div className="editable-html" dangerouslySetInnerHTML={{ __html: html }} />
+    <div
+      className="editable-html"
+      dangerouslySetInnerHTML={{ __html: addPictureSizes(html, layout) }}
+    />
   );
 }
 

@@ -28,7 +28,7 @@ export default function VideoBackground({ url, poster }: VideoBackgroundProps) {
         loop
         muted
         playsInline
-        poster={getPosterUrl(poster)}
+        poster={getPosterUrl(poster, 960)}
         aria-hidden="true"
         tabIndex={-1}
         onPlay={() => setIsPlaying(true)}
