@@ -1,22 +1,18 @@
-export { Accordion } from './Accordion'
-export { Avatar } from './Avatar'
-export { Badge } from './Badge'
-export { Breadcrumbs } from './Breadcrumbs'
-export { Button } from './Button'
-export { Card } from './Card'
-export { CompareTable } from './CompareTable'
-export { Dots } from './Dots'
-export { Dropdown } from './Dropdown'
-export { Event } from './Event'
-export { FormField } from './FormField'
-export { GalleryModal } from './GalleryModal'
-export { ImageObject } from './ImageObject'
-export { LinkObject } from './LinkObject'
-export { Person } from './Person'
-export { SectionHeading } from './SectionHeading'
-export { ShareButtons } from './ShareButtons'
-export { Stat } from './Stat'
-export { Table } from './Table'
-export { TableOfContents } from './TableOfContents'
-export { Tag } from './Tag'
-export { VideoBlock } from './VideoBlock'
+export { default as Accordion } from "./Accordion";
+export { default as Authors } from "./Authors";
+export { default as Avatar } from "./Avatar";
+export { default as Badge } from "./Badge";
+export { default as Breadcrumbs } from "./Breadcrumbs";
+export { default as Button } from "./Button";
+export { default as Card } from "./Card";
+export { default as CompareTable } from "./CompareTable";
+export { default as Dots } from "./Dots";
+export { default as Event } from "./Event";
+export { default as FormField } from "./FormField";
+export { default as ImageObject } from "./ImageObject";
+export { default as LinkObject } from "./LinkObject";
+export { default as Person } from "./Person";
+export { default as SectionHeading } from "./SectionHeading";
+export { default as Stat } from "./Stat";
+export { default as VideoBackground } from "./VideoBackground";
+export { default as VideoBlock } from "./VideoBlock";

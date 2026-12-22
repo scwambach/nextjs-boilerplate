@@ -1,0 +1,29 @@
+.logo-banner {
+  position: relative;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: 28rem;
+  padding: 3rem 1rem;
+}
+
+/* The logo keeps a light background so it is readable on any photo or theme */
+.logo-banner-logo {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  padding: 2rem;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: var(--box-shadow);
+}
+
+.logo-banner-logo img {
+  display: block;
+  width: 100%;
+}
+
+[data-theme="dark"] .logo-banner-logo {
+  background-color: #dde2ea;
+}

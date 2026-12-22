@@ -1,0 +1,137 @@
+.code-editor {
+  width: 100%;
+  min-width: 0;
+
+  --code-name: #7a2f94;
+  --code-value: #1f6f3d;
+  --code-number: #a4451c;
+  --code-word: #2c4bb8;
+  --code-quiet: #626b73;
+}
+
+[data-theme="dark"] .code-editor {
+  --code-name: #dca3ee;
+  --code-value: #8fdca8;
+  --code-number: #ffb491;
+  --code-word: #a9bbff;
+  --code-quiet: #9aa5b1;
+}
+
+.code-editor .cm-editor {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  color: var(--color-black);
+  font-size: 0.8125rem;
+}
+
+.code-editor .cm-editor.cm-focused {
+  outline: 2px solid var(--color-primary);
+}
+
+.code-editor .cm-scroller {
+  min-height: 9rem;
+  max-height: 28rem;
+  overflow: auto;
+  font-family: var(--main-font-mono);
+  line-height: 1.5;
+}
+
+.code-editor .cm-content {
+  padding: 0.5rem 0;
+  caret-color: var(--color-black);
+}
+
+.code-editor .cm-cursor {
+  border-left-color: var(--color-black);
+}
+
+.code-editor .cm-placeholder {
+  color: var(--code-quiet);
+}
+
+/* Colors for each kind of word */
+.code-editor .tok-propertyName,
+.code-editor .tok-className,
+.code-editor .tok-typeName,
+.code-editor .tok-labelName {
+  color: var(--code-word);
+}
+
+.code-editor .tok-keyword,
+.code-editor .tok-operator,
+.code-editor .tok-variableName2,
+.code-editor .tok-variableName.tok-definition {
+  color: var(--code-name);
+}
+
+.code-editor .tok-atom,
+.code-editor .tok-string,
+.code-editor .tok-variableName {
+  color: var(--code-value);
+}
+
+.code-editor .tok-number,
+.code-editor .tok-literal {
+  color: var(--code-number);
+}
+
+.code-editor .tok-comment {
+  color: var(--code-quiet);
+  font-style: italic;
+}
+
+/* Suggestions, explanations and mistakes */
+.code-editor .cm-tooltip {
+  z-index: 70;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  box-shadow: var(--box-shadow);
+  color: var(--color-black);
+}
+
+.code-editor .cm-tooltip.cm-tooltip-autocomplete {
+  overflow: visible;
+}
+
+.code-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  display: block;
+  max-width: 20rem;
+  margin: 0;
+  padding: 0;
+  font-family: var(--main-font-mono);
+  font-size: 0.8125rem;
+}
+
+.code-editor .cm-tooltip-autocomplete > ul > li {
+  padding: 0.25rem 0.5rem;
+  line-height: 1.4;
+}
+
+.code-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background-color: var(--color-primary-fill);
+  color: white;
+}
+
+.code-editor .cm-completionMatchedText {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.code-editor .cm-completionDetail {
+  opacity: 0.75;
+}
+
+.code-editor .cm-completionInfo,
+.code-editor-explanation,
+.code-editor .cm-diagnostic {
+  max-width: 18rem;
+  padding: 0.5rem;
+  font-family: var(--main-font);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

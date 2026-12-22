@@ -1,0 +1,18 @@
+/* Keeps the footer at the bottom of the window on short pages */
+.site-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.site-frame > main {
+  flex: 1;
+}
+
+/* Blocks bring their own space. Plain pages need some. */
+.site-frame > main > .container {
+  box-sizing: border-box;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}

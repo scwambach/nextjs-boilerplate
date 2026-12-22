@@ -1,0 +1,17 @@
+.editable-html {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  line-height: 1.5;
+}
+
+.editable-html img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Adds nothing to the layout, so pages look the same in Edit mode */
+.editable-mark {
+  display: contents;
+}

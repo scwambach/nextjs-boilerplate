@@ -1,0 +1,816 @@
+/* ========================================
+   CSS VARIABLES
+   ======================================== */
+
+:root {
+  --main-font: "Geist", sans-serif;
+  --main-font-mono: "Geist Mono", monospace;
+  --box-shadow: 5px 5px 20px -15px #000;
+  --color-white: #f5f2ef;
+  --color-gray: #dddddf;
+  --color-black: #41484e;
+  --color-primary: #647aea;
+  --color-primary-light: #a3bffa;
+  --color-primary-lighter: #cbd6f7;
+  --color-primary-dark: #4a63c2;
+  --color-primary-darker: #2d3a8c;
+  --color-secondary: #51c377;
+  --color-secondary-light: #8ce29a;
+  --color-secondary-lighter: #b3f0c1;
+  --color-secondary-dark: #3da35a;
+  --color-secondary-darker: #2a6b3d;
+  --color-tertiary: #eb7e4f;
+  --color-tertiary-light: #f1a078;
+  --color-tertiary-lighter: #f5c1a3;
+  --color-tertiary-dark: #c25a3a;
+  --color-tertiary-darker: #8c3a26;
+  --color-quaternary: #aa41c6;
+  --color-quaternary-light: #c26ad6;
+  --color-quaternary-lighter: #d8a3f0;
+  --color-quaternary-dark: #8c2d99;
+  --color-quaternary-darker: #5a1a5a;
+  --color-surface: #ffffff;
+  /* Backgrounds that hold white text, such as buttons */
+  --color-primary-fill: var(--color-primary);
+  --color-secondary-fill: var(--color-secondary);
+  --color-tertiary-fill: var(--color-tertiary);
+  --color-quaternary-fill: var(--color-quaternary);
+  --color-border: var(--color-black);
+  --color-link: rgb(43, 92, 226);
+  --color-link-visited: rgb(43, 162, 226);
+  --color-error: var(--color-tertiary-dark);
+  color-scheme: light;
+}
+
+/* Color names keep their jobs in dark mode: "lighter" is a tinted background
+   and "darker" is the text on it, so here the first is deep and the second pale */
+[data-theme="dark"] {
+  --box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --color-white: #14171c;
+  --color-surface: #1d2229;
+  --color-gray: #333b46;
+  --color-black: #e8ebf0;
+  --color-border: #76818f;
+  --color-link: #9fb3ff;
+  --color-link-visited: #8fc9f2;
+  --color-error: #ffab85;
+  --color-primary: #7c90f5;
+  --color-primary-light: #4a5cb0;
+  --color-primary-lighter: #222b4f;
+  --color-primary-darker: #ccd6ff;
+  --color-primary-fill: #5568d6;
+  --color-secondary-light: #2f6b45;
+  --color-secondary-lighter: #1b3829;
+  --color-secondary-darker: #b9efc8;
+  --color-secondary-fill: #2c8049;
+  --color-secondary-dark: #256d3e;
+  --color-tertiary-light: #8a5036;
+  --color-tertiary-lighter: #44291d;
+  --color-tertiary-darker: #ffd1b8;
+  --color-tertiary-fill: #b9562f;
+  --color-tertiary-dark: #a04826;
+  --color-quaternary: #c573dc;
+  --color-quaternary-light: #7d3d90;
+  --color-quaternary-lighter: #3a2147;
+  --color-quaternary-darker: #eccbf8;
+  --color-quaternary-fill: #9a3fb3;
+  color-scheme: dark;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+body {
+  font-family: var(--main-font);
+  line-height: 1.1;
+  background: var(--color-white);
+  color: var(--color-black);
+
+  &::selection {
+    background-color: var(--color-primary-light);
+    color: var(--color-black);
+  }
+}
+
+/* ========================================
+   LAYOUT COMPONENTS
+   ======================================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+main,
+article,
+form,
+fieldset,
+aside,
+section,
+figure,
+footer,
+.content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--main-font);
+  font-weight: bold;
+}
+
+h1,
+.heading-1 {
+  font-size: 3rem;
+}
+
+h2,
+.heading-2 {
+  font-size: 2rem;
+}
+
+h3,
+.heading-3 {
+  font-size: 1.75rem;
+}
+
+h4,
+.heading-4 {
+  font-size: 1.25rem;
+}
+
+h5,
+.heading-5 {
+  font-size: 1rem;
+}
+
+h6,
+.heading-6 {
+  font-size: 0.875rem;
+}
+
+/* Text Formatting */
+em {
+  font-style: italic;
+}
+
+strong {
+  font-weight: bold;
+}
+
+small {
+  font-size: 0.75rem;
+}
+
+sub {
+  font-size: 0.75rem;
+  vertical-align: sub;
+}
+
+sup {
+  font-size: 0.75rem;
+  vertical-align: super;
+}
+
+ins {
+  text-decoration: underline;
+}
+
+abbr,
+time {
+  font-family: var(--main-font-mono);
+  font-weight: bold;
+}
+
+blockquote {
+  font-style: italic;
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--color-primary);
+  background-color: var(--color-surface);
+  box-shadow: var(--box-shadow);
+}
+
+/* ========================================
+   LISTS
+   ======================================== */
+
+ul,
+ol {
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  &.unstyled {
+    padding-left: 0;
+    list-style-type: none;
+    flex-direction: row;
+  }
+}
+
+ul {
+  list-style-type: disc;
+}
+
+ol {
+  list-style-type: decimal;
+}
+
+/* Definition Lists */
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  grid-gap: 8px 16px;
+}
+
+dt {
+  font-weight: bold;
+  grid-column-start: 1;
+}
+
+dd {
+  margin: 0;
+  grid-column-start: 2;
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--box-shadow);
+}
+
+thead {
+  font-weight: bold;
+  background-color: var(--color-gray);
+}
+
+th {
+  font-weight: bold;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+}
+
+td {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+}
+
+tfoot {
+  font-weight: bold;
+  background-color: var(--color-gray);
+}
+
+/* ========================================
+   FORMS
+   ======================================== */
+
+/* Labels */
+label {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+  font-weight: bold;
+  align-items: flex-start;
+}
+
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  padding: 0.5rem;
+  width: 100%;
+  background: var(--color-white);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  color: var(--color-black);
+  border: 1px solid var(--color-border);
+
+  &::placeholder {
+    font-family: var(--main-font-mono);
+  }
+
+  &[type="color"] {
+    width: 50px;
+    padding: 0 0.1rem;
+  }
+
+  &[type="checkbox"],
+  &[type="radio"] {
+    width: auto;
+  }
+}
+
+/* Checkbox Custom Styling */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--color-secondary-dark);
+  background-color: var(--color-secondary-lighter);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+input[type="checkbox"]:checked::before {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+input[type="checkbox"]:focus {
+  outline: 2px solid var(--color-secondary-light);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Radio Button Custom Styling */
+input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+input[type="radio"]:hover {
+  border-color: var(--color-secondary-dark);
+  background-color: var(--color-secondary-lighter);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--color-secondary);
+}
+
+input[type="radio"]:checked::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+}
+
+input[type="radio"]:focus {
+  outline: 2px solid var(--color-secondary-light);
+  outline-offset: 2px;
+}
+
+input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Buttons */
+.button,
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  padding: 0.5rem 1rem;
+  font-family: var(--main-font);
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-primary-fill);
+  color: white;
+  transition: background-color 0.3s ease;
+  width: auto;
+}
+
+.button:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.button.secondary,
+button.secondary,
+input[type="submit"].secondary,
+input[type="reset"].secondary,
+input[type="button"].secondary {
+  background-color: var(--color-secondary-fill);
+  color: white;
+}
+
+.button.secondary:hover,
+button.secondary:hover,
+input[type="submit"].secondary:hover,
+input[type="reset"].secondary:hover,
+input[type="button"].secondary:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+.button.tertiary,
+button.tertiary,
+input[type="submit"].tertiary,
+input[type="reset"].tertiary,
+input[type="button"].tertiary {
+  background-color: var(--color-tertiary-fill);
+  color: white;
+}
+
+.button.tertiary:hover,
+button.tertiary:hover,
+input[type="submit"].tertiary:hover,
+input[type="reset"].tertiary:hover,
+input[type="button"].tertiary:hover {
+  background-color: var(--color-tertiary-dark);
+}
+
+/* Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: var(--color-tertiary-lighter);
+  border-radius: 10px;
+  outline: none;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+input[type="range"]:hover {
+  background: var(--color-tertiary-light);
+}
+
+/* Webkit (Chrome, Safari, Edge) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-tertiary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--color-tertiary-dark);
+  transform: scale(1.2);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-tertiary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  background: var(--color-tertiary-dark);
+  transform: scale(1.2);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb:active {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-track {
+  background: var(--color-tertiary-lighter);
+  border-radius: 10px;
+  height: 8px;
+}
+
+/* Microsoft Edge/IE */
+input[type="range"]::-ms-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-tertiary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"]::-ms-track {
+  background: var(--color-tertiary-lighter);
+  border-radius: 10px;
+  height: 8px;
+  border: none;
+  color: transparent;
+}
+
+input[type="range"]::-ms-fill-lower {
+  background: var(--color-tertiary-light);
+  border-radius: 10px;
+}
+
+input[type="range"]::-ms-fill-upper {
+  background: var(--color-tertiary-lighter);
+  border-radius: 10px;
+}
+
+/* ========================================
+   MEDIA ELEMENTS
+   ======================================== */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+video {
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  box-shadow: var(--box-shadow);
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Native HTML Audio Element Styles */
+audio {
+  width: 100%;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--color-quaternary-lighter);
+  box-shadow: var(--box-shadow);
+  padding: 4px;
+  outline: none;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+audio::-webkit-media-controls-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+}
+
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+  color: #333;
+  font-size: 12px;
+  text-shadow: none;
+}
+
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-mute-button {
+  filter: brightness(0) saturate(100%) invert(35%) sepia(89%) saturate(1574%)
+    hue-rotate(226deg) brightness(93%) contrast(92%);
+}
+
+audio::-webkit-media-controls-timeline {
+  border-radius: 10px;
+  background: rgba(102, 126, 234, 0.2);
+}
+
+audio::-webkit-media-controls-timeline::-webkit-slider-thumb {
+  background: #667eea;
+  border-radius: 50%;
+}
+
+audio::-webkit-media-controls-volume-slider {
+  border-radius: 10px;
+  background: rgba(102, 126, 234, 0.2);
+}
+
+/* Firefox */
+audio::-moz-range-track {
+  background: rgba(102, 126, 234, 0.3);
+  border-radius: 10px;
+}
+
+audio::-moz-range-thumb {
+  background: #667eea;
+  border: none;
+  border-radius: 50%;
+}
+
+/* Minimal theme for native audio */
+audio.audio-minimal {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+audio.audio-minimal::-webkit-media-controls-panel {
+  background: #fff;
+}
+
+audio.audio-minimal::-webkit-media-controls-play-button,
+audio.audio-minimal::-webkit-media-controls-mute-button {
+  filter: brightness(0) saturate(100%) invert(20%);
+}
+
+/* The browser draws its own dark controls, so only the frame changes */
+[data-theme="dark"] audio {
+  border: 1px solid var(--color-gray);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] audio::-webkit-media-controls-panel {
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] audio::-webkit-media-controls-current-time-display,
+[data-theme="dark"] audio::-webkit-media-controls-time-remaining-display {
+  color: var(--color-black);
+}
+
+[data-theme="dark"] audio::-webkit-media-controls-play-button,
+[data-theme="dark"] audio::-webkit-media-controls-mute-button {
+  filter: none;
+}
+
+[data-theme="dark"] input[type="range"] {
+  background: var(--color-border);
+}
+
+[data-theme="dark"] mark {
+  background-color: #594813;
+  color: #ffe9a6;
+}
+
+/* Dark theme for native audio */
+audio.audio-dark {
+  background: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+audio.audio-dark::-webkit-media-controls-panel {
+  background: #2a2a2a;
+}
+
+audio.audio-dark::-webkit-media-controls-current-time-display,
+audio.audio-dark::-webkit-media-controls-time-remaining-display {
+  color: #fff;
+}
+
+audio.audio-dark::-webkit-media-controls-play-button,
+audio.audio-dark::-webkit-media-controls-mute-button {
+  filter: brightness(0) saturate(100%) invert(35%) sepia(89%) saturate(1574%)
+    hue-rotate(226deg) brightness(93%) contrast(92%);
+}
+
+figure {
+  align-items: center;
+
+  img {
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+  }
+
+  figcaption {
+    font-style: italic;
+    text-align: center;
+  }
+}
+
+/* ========================================
+   CODE ELEMENTS
+   ======================================== */
+
+samp,
+code,
+var,
+kbd,
+pre {
+  font-family: var(--main-font-mono);
+  font-size: 0.875rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  display: inline-block;
+  background-color: var(--color-gray);
+}
+
+pre {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-gray);
+  overflow-x: auto;
+}
+
+/* ========================================
+   OTHER ELEMENTS
+   ======================================== */
+
+details[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+address {
+  font-style: normal;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+a {
+  text-decoration: none;
+  font-weight: bold;
+  color: var(--color-link);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+    text-decoration-thickness: 0.1rem;
+  }
+
+  &:visited {
+    color: var(--color-link-visited);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+/* Screen reader only - visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

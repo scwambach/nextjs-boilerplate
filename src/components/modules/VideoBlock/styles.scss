@@ -1,0 +1,26 @@
+.video-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.video-block video {
+  object-fit: cover;
+  background-color: black;
+}
+
+.video-block-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+}
+
+.video-block-title {
+  font-size: 1.25rem;
+}
+
+.video-block-copy {
+  line-height: 1.5;
+}

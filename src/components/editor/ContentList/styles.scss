@@ -1,0 +1,137 @@
+.content-types,
+.content-entries {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem 0.5rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-gray);
+  background-color: var(--color-surface);
+}
+
+.content-types h2,
+.content-entries h2 {
+  font-size: 1rem;
+  line-height: 2.25rem;
+}
+
+.content-types h2 {
+  padding: 0 0.5rem;
+}
+
+.content-types ul,
+.content-entries ul {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.125rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-types .content-types-lists {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-gray);
+}
+
+.content-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.5rem;
+  background: none;
+  color: var(--color-black);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.content-row:hover {
+  background-color: var(--color-gray);
+}
+
+.content-row[aria-current] {
+  background-color: var(--color-primary-fill);
+  color: white;
+}
+
+.content-row:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.content-row > svg {
+  flex-shrink: 0;
+}
+
+.content-row-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.content-row-title small {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: normal;
+  text-overflow: ellipsis;
+}
+
+.content-row-picture {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-gray);
+  color: var(--color-black);
+}
+
+.content-row-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Stays put while the list scrolls */
+.content-entries-top {
+  position: sticky;
+  top: -0.75rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: -0.75rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  background-color: var(--color-surface);
+}
+
+.content-entries-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.content-entries-top input {
+  box-sizing: border-box;
+}
+
+.content-entries-empty {
+  padding: 0.5rem;
+}

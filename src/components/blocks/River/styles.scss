@@ -1,0 +1,46 @@
+.river-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.river-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+}
+
+.river-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.river-title {
+  font-size: 1.75rem;
+}
+
+.river-description {
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .river-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .river-row-reverse {
+    flex-direction: row-reverse;
+  }
+
+  .river-row > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

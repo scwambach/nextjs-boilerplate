@@ -1,0 +1,98 @@
+.banner {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.banner:not(.banner-contained) {
+  min-height: 24rem;
+  padding: 4rem 0;
+}
+
+.banner-contained {
+  padding: 3rem 0;
+}
+
+.banner-container {
+  box-sizing: border-box;
+  width: 100%;
+  position: relative;
+}
+
+.banner-contained .banner-inner {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+}
+
+.banner-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 768px;
+}
+
+.banner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.banner-heading {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.banner-subheading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.banner-message {
+  line-height: 1.5;
+}
+
+/* Images and videos sit behind a dark layer so white text stays readable */
+.banner-media {
+  background-color: black;
+  color: white;
+}
+
+.banner-media .image-cover,
+.banner-media .video-background {
+  opacity: 0.45;
+}
+
+.banner-foreground {
+  position: relative;
+}
+
+.banner-foreground img {
+  display: block;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+}
+
+@media (min-width: 768px) {
+  .banner-contained .banner-inner {
+    padding: 4rem 3rem;
+  }
+}
+
+.banner-split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .banner-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}

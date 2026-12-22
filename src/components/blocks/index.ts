@@ -1,22 +1,22 @@
-export { Alert } from './Alert'
-export { Banner } from './Banner'
-export { ButtonRow } from './ButtonRow'
-export { Cards } from './Cards'
-export { Carousel } from './Carousel'
-export { CompareTables } from './CompareTables'
-export { ContactBlock } from './ContactBlock'
-export { Events } from './Events'
-export { Form } from './Form'
-export { FormSelector } from './FormSelector'
-export { Gallery } from './Gallery'
-export { LogoBanner } from './LogoBanner'
-export { LogoRow } from './LogoRow'
-export { Map } from './Map'
-export { People } from './People'
-export { Quote } from './Quote'
-export { RichText } from './RichText'
-export { River } from './River'
-export { Stats } from './Stats'
-export { Tabs } from './Tabs'
-export { Timeline } from './Timeline'
-export { Videos } from './Videos'
+export { default as Alert } from "./Alert";
+export { default as Banner } from "./Banner";
+export { default as ButtonRow } from "./ButtonRow";
+export { default as Cards } from "./Cards";
+export { default as Carousel } from "./Carousel";
+export { default as CompareTables } from "./CompareTables";
+export { default as ContactBlock } from "./ContactBlock";
+export { default as Events } from "./Events";
+export { default as Form } from "./Form";
+export { default as FormSelector } from "./FormSelector";
+export { default as Gallery } from "./Gallery";
+export { default as LogoBanner } from "./LogoBanner";
+export { default as LogoRow } from "./LogoRow";
+export { default as Map } from "./Map";
+export { default as People } from "./People";
+export { default as Quote } from "./Quote";
+export { default as RichText } from "./RichText";
+export { default as River } from "./River";
+export { default as Stats } from "./Stats";
+export { default as Tabs } from "./Tabs";
+export { default as Timeline } from "./Timeline";
+export { default as Videos } from "./Videos";

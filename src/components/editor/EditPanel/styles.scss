@@ -1,0 +1,42 @@
+.edit-panel {
+  position: sticky;
+  top: var(--editor-bar-height);
+  box-sizing: border-box;
+  height: calc(100dvh - var(--editor-bar-height));
+  gap: 1.25rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  border-left: 1px solid var(--color-gray);
+  background-color: var(--color-white);
+}
+
+.edit-panel-crumbs {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.edit-panel-crumbs li:not(:last-child)::after {
+  content: "›";
+  margin-left: 0.5rem;
+}
+
+.edit-panel-crumbs button {
+  padding: 0;
+  background: none;
+  color: var(--color-black);
+  text-decoration: underline;
+}
+
+.edit-panel-crumbs h2 {
+  display: inline;
+  font-size: 1.25rem;
+}
+
+.edit-panel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}

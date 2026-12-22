@@ -1,0 +1,24 @@
+.logo-row {
+  box-sizing: border-box;
+  width: 100%;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2rem;
+  padding: 2rem;
+  list-style: none;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: var(--box-shadow);
+}
+
+.logo-row img {
+  display: block;
+  width: auto;
+  height: 3rem;
+}
+
+/* Still light, since most logos are dark, but softer */
+[data-theme="dark"] .logo-row {
+  background-color: #dde2ea;
+}

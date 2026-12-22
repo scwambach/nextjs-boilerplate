@@ -1,0 +1,20 @@
+.image-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.image-input-label {
+  font-weight: bold;
+}
+
+/* White, so logos made for light pages stay easy to see */
+.image-input-current {
+  max-height: 10rem;
+  max-width: 100%;
+  object-fit: contain;
+  align-self: flex-start;
+  border-radius: 4px;
+  background-color: white;
+}
