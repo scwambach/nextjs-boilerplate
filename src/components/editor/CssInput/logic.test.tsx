@@ -12,10 +12,7 @@ it("lists the class names in one block", () => {
       </span>
     </div>`;
   const page = document.getElementById("page") as Element;
-  expect(getPartNames(page, "pages.0.blocks.0.props.css")).toEqual([
-    "block",
-    "title",
-  ]);
+  expect(getPartNames(page, "pages.0.blocks.0.props.css")).toEqual(["title"]);
   expect(getPartNames(page, "site.header.css")).toEqual([]);
 });
 

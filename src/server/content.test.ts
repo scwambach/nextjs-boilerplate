@@ -70,6 +70,21 @@ describe("drafts", () => {
     expect((await getLiveContent()).authors).toEqual(authors);
   });
 
+  it("makes CSS from SCSS for visitors, now or when published", async () => {
+    const styled = {
+      ...changed,
+      site: { ...changed.site, header: { css: "$c: red; color: $c;" } },
+    };
+    data.set("live.json", { content: styled, savedAt: "t" });
+    const getCss = async () => (await getLiveContent()).site.header.compiledCss;
+    expect(await getCss()).toMatch("color: red;");
+
+    await publishDraft(await saveDraft(styled, null));
+    expect(data.get("live.json")).toMatchObject({
+      content: { site: { header: { compiledCss: await getCss() } } },
+    });
+  });
+
   it("never saves or publishes over changes made somewhere else", async () => {
     await saveDraft(changed, null);
     await expect(saveDraft(changed, null)).rejects.toThrow(ContentChangedError);

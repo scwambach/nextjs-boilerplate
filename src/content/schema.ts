@@ -97,8 +97,8 @@ const time = simple("time");
 const icon = simple("icon");
 
 /** Every block has this, and so do the header and footer */
-const css = simple("css")("css", "CSS", {
-  help: "Only changes this one. Lines on their own style the whole thing. Use h2 { } or a part's name to style something inside it.",
+const css = simple("css")("css", "SCSS", {
+  help: "Only changes this one. Lines on their own style the whole thing. Use h2 { } or a part's name to style something inside it. Press Ctrl and Space for suggestions. Click a number and press up or down to change it.",
 });
 
 const select = (

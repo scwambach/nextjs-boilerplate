@@ -144,10 +144,7 @@ export default function PageBuilder({
         return (
           <EditableScope key={block.id} field={`/${propsPath}`}>
             <EditableMark field={`/${joinPath(path, index)}`} isBlock>
-              <CustomCss
-                id={block.id}
-                css={block.props.css as string | undefined}
-              >
+              <CustomCss id={block.id} data={block.props}>
                 <Block
                   block={block}
                   path={propsPath}

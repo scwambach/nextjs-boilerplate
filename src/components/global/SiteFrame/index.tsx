@@ -32,7 +32,7 @@ export default function SiteFrame({ site, children }: SiteFrameProps) {
 
   return (
     <div className="site-frame">
-      <CustomCss id="site-header" css={site.header.css as string | undefined}>
+      <CustomCss id="site-header" data={site.header}>
         <SiteHeader
           {...header}
           siteName={siteName}
@@ -41,7 +41,7 @@ export default function SiteFrame({ site, children }: SiteFrameProps) {
         />
       </CustomCss>
       <main>{children}</main>
-      <CustomCss id="site-footer" css={site.footer.css as string | undefined}>
+      <CustomCss id="site-footer" data={site.footer}>
         <SiteFooter {...footer} siteName={siteName} />
       </CustomCss>
     </div>

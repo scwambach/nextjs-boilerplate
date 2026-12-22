@@ -15,6 +15,9 @@ const config: Config = {
   moduleNameMapper: {
     // The real one refuses to load outside a server
     "^server-only$": "<rootDir>/node_modules/server-only/empty.js",
+    // Its default files are in a format Jest can't load
+    "^vscode-languageserver-(types|textdocument)$":
+      "<rootDir>/node_modules/vscode-languageserver-$1/lib/umd/main.js",
     "^@/(.*)$": "<rootDir>/src/$1",
   },
 };

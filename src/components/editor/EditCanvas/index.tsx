@@ -13,10 +13,28 @@ import {
   SelectedPathContext,
   type EditTools,
 } from "@/components/utility/Editable/context";
+import { useCompiledCss } from "@/components/editor/useCompiledCss";
+import { ScopedCss } from "@/components/utility/CustomCss";
+import {
+  LiveCssContext,
+  type LiveCssProps,
+} from "@/components/utility/CustomCss/context";
 import type { SiteContent } from "@/content/types";
 import { classNames } from "@/utils/common";
 import { findClickedPath, findElement, measure } from "./logic";
 import "./styles.scss";
+
+/** Shows a block's styles while they are being typed */
+function LiveCss({ id, source, children }: LiveCssProps) {
+  const { css } = useCompiledCss(source);
+  return (
+    <ScopedCss id={id} css={css}>
+      {children}
+    </ScopedCss>
+  );
+}
+
+const renderLiveCss = (props: LiveCssProps) => <LiveCss {...props} />;
 
 export interface EditCanvasProps {
   children: ReactNode;
@@ -129,7 +147,7 @@ export default function EditCanvas({
       >
         <EditContext value={isPreview ? null : tools}>
           <SelectedPathContext value={isPreview ? null : selectedPath}>
-            {children}
+            <LiveCssContext value={renderLiveCss}>{children}</LiveCssContext>
           </SelectedPathContext>
         </EditContext>
       </div>

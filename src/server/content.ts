@@ -36,13 +36,29 @@ const fillIn = (content: SiteContent): SiteContent => ({
   authors: content.authors ?? getAuthorsFromPeople(content),
 });
 
+/** Loads Sass only when there is something to turn into CSS */
+const addCss = async (content: SiteContent): Promise<SiteContent> =>
+  (await import("./styles")).compileContent(content);
+
+/** Content published before SCSS worked has none of the CSS made from it */
+const isMissingCss = ({ site, pages, posts }: SiteContent): boolean =>
+  [
+    site.header,
+    site.footer,
+    ...[...pages, ...posts].flatMap(({ blocks }) =>
+      blocks.map(({ props }) => props),
+    ),
+  ].some(({ css, compiledCss }) => css && compiledCss === undefined);
+
 /**
  * Gets what visitors see
  * @returns Published content, or the starting content before the first publish
  */
 export const getLiveContent = cache(async (): Promise<SiteContent> => {
   const live = await getContentStore().getJson<SavedContent>(LIVE_KEY);
-  return live ? fillIn(live.content) : DEFAULT_CONTENT;
+  if (!live) return DEFAULT_CONTENT;
+  const content = fillIn(live.content);
+  return isMissingCss(content) ? addCss(content) : content;
 });
 
 /**
@@ -93,5 +109,7 @@ export const publishDraft = async (basedOn: string | null): Promise<void> => {
   const store = getContentStore();
   const draft = await store.getJson<SavedContent>(DRAFT_KEY);
   checkUnchanged(draft, basedOn);
-  if (draft) await store.setJson(LIVE_KEY, draft);
+  if (!draft) return;
+  const content = await addCss(fillIn(draft.content));
+  await store.setJson(LIVE_KEY, { ...draft, content });
 };

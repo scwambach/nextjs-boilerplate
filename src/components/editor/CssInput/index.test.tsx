@@ -6,12 +6,14 @@ const open = (value: string) =>
   render(
     <>
       <div className="edit-canvas-page">
-        <span data-edit-path="site.header">
-          <b className="logo">Hi</b>
+        <span className="editable-mark" data-edit-path="site.header">
+          <header className="site-header">
+            <b className="logo">Hi</b>
+          </header>
         </span>
       </div>
       <CssInput
-        label="CSS"
+        label="SCSS"
         value={value}
         path="site.header.css"
         onChange={onChange}
@@ -19,18 +21,25 @@ const open = (value: string) =>
     </>,
   );
 
-beforeEach(() => onChange.mockClear());
-
-it("explains a mistake", () => {
-  open("h2 {");
-  expect(screen.getByLabelText("CSS")).toBeInvalid();
-  expect(screen.getByText(/A } is missing/)).toBeInTheDocument();
+beforeEach(() => {
+  onChange.mockClear();
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ problem: "A } is missing." }),
+  });
 });
 
-it("adds a part that was picked", () => {
+it("explains a mistake", async () => {
+  open("h2 {");
+  expect(await screen.findByText(/A } is missing/)).toBeInTheDocument();
+  expect(await screen.findByLabelText("SCSS")).toBeInvalid();
+});
+
+it("adds a part that was picked", async () => {
   open("");
+  const box = await screen.findByLabelText("SCSS");
   fireEvent.click(screen.getByRole("button", { name: /^Parts/ }));
   fireEvent.click(screen.getByRole("button", { name: ".logo" }));
   expect(onChange).toHaveBeenCalledWith("site.header.css", ".logo {\n  \n}\n");
-  expect(screen.getByLabelText("CSS")).toHaveFocus();
+  expect(box).toHaveFocus();
 });

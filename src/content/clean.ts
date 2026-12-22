@@ -16,7 +16,9 @@ import type { Data, SiteContent } from "./types";
 
 const MAX_TEXT = 5_000;
 const MAX_HTML = 100_000;
-const MAX_CSS = 20_000;
+
+/** Longest SCSS a block can have */
+export const MAX_CSS = 20_000;
 const MAX_ITEMS = 500;
 
 const isData = (value: unknown): value is Data =>
