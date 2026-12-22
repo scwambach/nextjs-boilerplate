@@ -19,9 +19,11 @@ describe("getEmbedUrl", () => {
 describe("getPosterUrl", () => {
   it("reads addresses and imported images", () => {
     expect(getPosterUrl()).toBeUndefined();
-    expect(getPosterUrl({ src: "/a.jpg", alt: "" })).toBe("/a.jpg");
+    expect(getPosterUrl({ src: "/a.jpg", alt: "" })).toContain(
+      "url=%2Fa.jpg&w=1280",
+    );
     expect(
       getPosterUrl({ src: { src: "/b.jpg", width: 1, height: 1 }, alt: "" }),
-    ).toBe("/b.jpg");
+    ).toContain("url=%2Fb.jpg&w=1280");
   });
 });

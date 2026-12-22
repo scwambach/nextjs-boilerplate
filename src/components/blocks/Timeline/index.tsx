@@ -57,7 +57,11 @@ export default function Timeline({
                   <EditableMark field="image">
                     <ImageObject
                       {...item.image}
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      layout={{
+                        container: block.container,
+                        columns: 2,
+                        columnsFrom: 768,
+                      }}
                     />
                   </EditableMark>
                 )}

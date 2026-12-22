@@ -10,7 +10,7 @@ import {
   EditableText,
 } from "@/components/utility/Editable";
 import Heading from "@/components/utility/Heading";
-import type { HeadingLevel, ImageData } from "@/utils/types";
+import type { HeadingLevel, ImageData, PictureLayout } from "@/utils/types";
 import { formatDate } from "@/utils/common";
 import "./styles.scss";
 
@@ -24,6 +24,8 @@ export interface CardProps {
   headingLevel?: HeadingLevel;
   description?: ReactNode;
   image?: ImageData;
+  /** Where the card sits, so its picture is the right size */
+  layout?: PictureLayout;
   icon?: ReactNode;
   tags?: TagData[];
   date?: string;
@@ -40,6 +42,7 @@ export default function Card({
   headingLevel = 3,
   description,
   image,
+  layout = { columns: 3 },
   icon,
   tags,
   date,
@@ -54,11 +57,7 @@ export default function Card({
       {image && (
         <div className="card-image">
           <EditableMark field="image">
-            <ImageObject
-              {...image}
-              cover
-              sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
+            <ImageObject {...image} cover layout={layout} shape={16 / 9} />
           </EditableMark>
         </div>
       )}

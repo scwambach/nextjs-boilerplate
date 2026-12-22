@@ -1,4 +1,11 @@
-import { getPicturePosition } from "./picture";
+import {
+  addPictureSizes,
+  getPicturePosition,
+  getPictureSizes,
+  getSizesAtHeight,
+  getSmallPicture,
+  getStretch,
+} from "./picture";
 
 const crop = { top: 0, right: 0, bottom: 0, left: 0 };
 
@@ -29,5 +36,52 @@ describe("getPicturePosition", () => {
         expect(start + shown).toBeGreaterThanOrEqual(x + 0.15 - 0.001);
       }
     }
+  });
+});
+
+describe("getPictureSizes", () => {
+  it("fits the columns and stops at the container", () => {
+    expect(getPictureSizes({ columns: 4 })).toBe(
+      "(min-width: 960px) min(25vw, 300px), (min-width: 640px) min(50vw, 600px), min(100vw, 1200px)",
+    );
+    expect(getPictureSizes({ container: "narrow" })).toBe("min(100vw, 800px)");
+    expect(getPictureSizes({ columns: 2, columnsFrom: 768 })).toBe(
+      "(min-width: 768px) min(50vw, 600px), min(100vw, 1200px)",
+    );
+  });
+
+  it("asks for more when a wide picture is trimmed", () => {
+    expect(getStretch({ width: 200, height: 100 }, 1)).toBe(2);
+    expect(getStretch({ width: 100, height: 200 }, 1)).toBe(1);
+    expect(getStretch(null, 1)).toBe(1);
+    expect(getPictureSizes({ container: "narrow" }, 2)).toBe(
+      "min(200vw, 1600px)",
+    );
+  });
+});
+
+describe("getSizesAtHeight", () => {
+  it("follows the shape of the logo", () => {
+    const logo = { src: "/a.png", alt: "", width: 200, height: 100 };
+    expect(getSizesAtHeight(logo, 48)).toBe("96px");
+    expect(getSizesAtHeight({ ...logo, width: 9000 }, 48)).toBe("240px");
+    expect(getSizesAtHeight({ src: "/a.png", alt: "" }, 48)).toBe("240px");
+  });
+});
+
+describe("small copies", () => {
+  it("leaves drawings, GIFs and other sites alone", () => {
+    for (const src of ["/a.svg", "/a.gif", "https://a.com/a.jpg", "//a.com/b"])
+      expect(getSmallPicture(src, 64)).toEqual({ src });
+  });
+
+  it("sizes pictures in words", () => {
+    const html =
+      '<p><img src="/a.jpg" alt="A" width="900" height="500" loading="lazy"></p><p><img src="/b.svg" alt="" width="9" height="9" loading="lazy"></p>';
+    const result = addPictureSizes(html, { container: "narrow" });
+    expect(result).toContain('sizes="min(100vw, 800px)" alt="A" width="900"');
+    expect(result).toContain("url=%2Fa.jpg&amp;w=640&amp;q=75 640w");
+    expect(result).not.toContain("3840");
+    expect(result).toContain('<img src="/b.svg" alt="" width="9"');
   });
 });

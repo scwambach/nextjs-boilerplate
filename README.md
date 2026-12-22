@@ -250,6 +250,25 @@ Imports starting with `@/` begin at `src/`.
 
 These field types are ready to use: `text`, `textarea`, `rich`, `url`, `slug`, `image`, `number`, `checkbox`, `date`, `time`, `icon`, `select`, `entries`, `object` and `list`.
 
+### Show a picture
+
+Use `ImageObject`, and say where the picture sits. It works out how wide the picture can get, so visitors download a copy that fits instead of the full-size one:
+
+```tsx
+<ImageObject
+  {...image}
+  cover
+  layout={{ container: "normal", columns: 3 }}
+  shape={16 / 9}
+/>
+```
+
+- **`layout`:** the container and number of columns. Add `columnsFrom: 768` if the columns aren't from a `Grid`.
+- **`shape`:** the width of the space divided by its height, for pictures that fill a space with `cover`.
+- **`sizes`:** an exact width instead, such as `"240px"` for a logo.
+
+For a plain `<img>`, use `getSmallPicture(src, width)` from [`src/utils/picture.ts`](src/utils/picture.ts). No picture is ever sent wider than 2,048 pixels, which is set in [`next.config.ts`](next.config.ts).
+
 ### Add a block
 
 This example adds a block called `Note`.

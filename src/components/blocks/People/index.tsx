@@ -27,6 +27,7 @@ export default function People({
                   ? getChildHeadingLevel(headingLevel)
                   : headingLevel
               }
+              layout={{ container: block.container, columns }}
               {...item}
             />
           </EditableScope>

@@ -1,4 +1,10 @@
-import type { ImageData, PictureCrop } from "./types";
+import { getImageProps } from "next/image";
+import type {
+  ContainerSize,
+  ImageData,
+  PictureCrop,
+  PictureLayout,
+} from "./types";
 
 export const NO_CROP: PictureCrop = { top: 0, right: 0, bottom: 0, left: 0 };
 
@@ -39,3 +45,117 @@ export const getPicturePosition = ({
     .map((share) => `${Number((share * 100).toFixed(2))}%`)
     .join(" ");
 };
+
+/** The same widths as the containers in globals.css and BlockWrapper */
+const CONTAINER_WIDTHS: Record<ContainerSize, number> = {
+  narrow: 800,
+  normal: 1200,
+  wide: 1440,
+};
+
+/**
+ * Works out how wide a picture gets on each screen, so browsers download one
+ * that fits instead of the biggest
+ * @param layout - Where the picture sits
+ * @param stretch - How much wider the picture is than its box, when trimmed
+ * @returns Value for the `sizes` attribute
+ */
+export const getPictureSizes = (
+  { container = "normal", columns = 1, columnsFrom }: PictureLayout,
+  stretch = 1,
+): string => {
+  // A Grid has up to two columns from 640px, and all of them from 960px
+  const steps = columnsFrom
+    ? [[columnsFrom, columns]]
+    : [
+        ...(columns > 2 ? [[960, columns]] : []),
+        ...(columns > 1 ? [[640, 2]] : []),
+      ];
+  const getWidth = (count: number) => {
+    const share = Math.ceil((100 / count) * stretch);
+    const pixels = Math.ceil((CONTAINER_WIDTHS[container] / count) * stretch);
+    return `min(${share}vw, ${pixels}px)`;
+  };
+  return [
+    ...steps.map(
+      ([from, count]) => `(min-width: ${from}px) ${getWidth(count)}`,
+    ),
+    getWidth(1),
+  ].join(", ");
+};
+
+/**
+ * Finds how much wider a picture is than the box it fills. A wide picture in
+ * a square box is trimmed, so it needs more pixels than the box is wide.
+ * @param size - Size of the picture, if it is known
+ * @param shape - Width of the box divided by its height
+ * @returns 1 or more
+ */
+export const getStretch = (
+  size: { width: number; height: number } | null,
+  shape?: number,
+): number =>
+  size && shape
+    ? Math.min(3, Math.max(1, size.width / size.height / shape))
+    : 1;
+
+/**
+ * Works out how wide a picture is when only its height is set, like a logo
+ * @param image - Picture
+ * @param height - Height it is shown at, in pixels
+ * @param widest - Widest it can be, used when its size isn't known
+ * @returns Value for the `sizes` attribute
+ */
+export const getSizesAtHeight = (
+  { width, height: fullHeight }: ImageData,
+  height: number,
+  widest = 240,
+): string =>
+  width && fullHeight
+    ? `${Math.ceil(Math.min(widest, (height * width) / fullHeight))}px`
+    : `${widest}px`;
+
+/** Drawings are tiny already, and moving pictures would stop moving */
+const canResize = (src: string): boolean =>
+  /^\/(?!\/)/.test(src) && !/\.(svg|gif)$/i.test(src);
+
+/**
+ * Gets smaller copies of a picture for a plain `<img>` or a video's poster
+ * @param src - Address of the picture
+ * @param width - Widest it is shown, in pixels
+ * @returns A copy twice that wide for sharp screens, and a `srcSet` with a
+ *   smaller one for other screens. The same address if it can't be resized.
+ */
+export const getSmallPicture = (
+  src: string,
+  width: number,
+): { src: string; srcSet?: string } => {
+  if (!canResize(src)) return { src };
+  const { props } = getImageProps({ src, alt: "", width, height: width });
+  return { src: props.src, srcSet: props.srcSet };
+};
+
+/**
+ * Lets browsers pick a smaller copy of each picture in some words
+ * @param html - Cleaned HTML
+ * @param layout - Where the words sit
+ * @returns HTML with sized pictures
+ */
+export const addPictureSizes = (html: string, layout: PictureLayout): string =>
+  html.replace(
+    /<img src="([^"]+)"([^>]*? width="(\d+)" height="(\d+)")/g,
+    (tag, src: string, rest: string, width: string, height: string) => {
+      if (!canResize(src)) return tag;
+      const { props } = getImageProps({
+        src,
+        alt: "",
+        width: Number(width),
+        height: Number(height),
+        sizes: getPictureSizes(layout),
+      });
+      const [small, set] = [props.src, props.srcSet ?? ""].map((value) =>
+        value.replace(/&/g, "&amp;"),
+      );
+      return `<img src="${small}" srcset="${set}" sizes="${props.sizes}"${rest}`;
+    },
+  );

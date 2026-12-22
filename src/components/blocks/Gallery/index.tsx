@@ -62,7 +62,8 @@ export default function Gallery({
                 {...item}
                 alt=""
                 cover
-                sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw"
+                layout={{ container: block.container, columns }}
+                shape={1}
               />
             </EditableMark>
           </button>
@@ -93,7 +94,7 @@ export default function Gallery({
           }
         >
           <figure className="gallery-figure">
-            <ImageObject {...items[activeIndex]} />
+            <ImageObject {...items[activeIndex]} sizes="min(100vw, 900px)" />
             <figcaption aria-live="polite">{items[activeIndex].alt}</figcaption>
           </figure>
         </Dialog>
