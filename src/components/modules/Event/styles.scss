@@ -35,8 +35,9 @@
 .event-poster {
   position: relative;
   flex-shrink: 0;
-  width: 10rem;
-  aspect-ratio: 16 / 9;
+  width: var(--image-event-poster-width);
+  max-width: 100%;
+  aspect-ratio: var(--image-event-poster-shape);
   padding: 0;
   overflow: hidden;
   border-radius: 8px;

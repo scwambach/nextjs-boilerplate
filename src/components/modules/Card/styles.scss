@@ -12,7 +12,10 @@
 
 .card-image {
   position: relative;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: var(--image-card-width);
+  margin-inline: auto;
+  aspect-ratio: var(--image-card-shape);
   background-color: var(--color-gray);
 }
 

@@ -7,7 +7,9 @@
 .river-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  max-width: var(--image-river-width);
+  margin-inline: auto;
+  aspect-ratio: var(--image-river-shape);
   overflow: hidden;
   border-radius: 8px;
   box-shadow: var(--box-shadow);

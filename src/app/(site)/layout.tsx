@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import EditButton from "@/components/global/EditButton";
 import { THEME_SCRIPT } from "@/components/global/ThemeToggle/logic";
 import { isSignInSkipped } from "@/server/auth";
+import { IMAGE_SIZE_VARIABLES } from "@/utils/picture";
 import "@/styles/reset.css";
 import "@/styles/globals.css";
 
@@ -26,6 +27,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
+      style={IMAGE_SIZE_VARIABLES}
       suppressHydrationWarning
     >
       <body>

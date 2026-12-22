@@ -13,7 +13,6 @@ import {
 } from "@/components/utility/Editable";
 import { SelectedPathContext } from "@/components/utility/Editable/context";
 import { classNames } from "@/utils/common";
-import { getSizesAtHeight } from "@/utils/picture";
 import type { ImageData } from "@/utils/types";
 import { isPathInside } from "./logic";
 import MenuItem, { type MenuItemData } from "./MenuItem";
@@ -63,7 +62,7 @@ export default function SiteHeader({
                   <ImageObject
                     {...logo}
                     alt={siteName}
-                    sizes={getSizesAtHeight(logo, 44, 192)}
+                    place="headerLogo"
                     className={darkLogo && "site-logo-light"}
                   />
                 </EditableMark>
@@ -72,7 +71,7 @@ export default function SiteHeader({
                     <ImageObject
                       {...darkLogo}
                       alt={siteName}
-                      sizes={getSizesAtHeight(darkLogo, 44, 192)}
+                      place="headerLogo"
                       className="site-logo-dark"
                     />
                   </EditableMark>

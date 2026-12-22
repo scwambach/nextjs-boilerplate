@@ -64,7 +64,7 @@ export default function River({
                         columns: 2,
                         columnsFrom: 768,
                       }}
-                      shape={16 / 9}
+                      place="river"
                     />
                   </EditableMark>
                 </div>

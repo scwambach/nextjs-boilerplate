@@ -73,6 +73,7 @@
 }
 
 .banner-foreground img {
+  max-width: min(100%, var(--image-banner-side-width));
   display: block;
   border-radius: 8px;
   box-shadow: var(--box-shadow);

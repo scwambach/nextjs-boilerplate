@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { getImageProps } from "next/image";
+import { IMAGE_SIZES, type ImagePlace, type ImageSize } from "@/image-sizes";
 import type {
   ContainerSize,
   ImageData,
@@ -58,11 +60,13 @@ const CONTAINER_WIDTHS: Record<ContainerSize, number> = {
  * that fits instead of the biggest
  * @param layout - Where the picture sits
  * @param stretch - How much wider the picture is than its box, when trimmed
+ * @param widest - Widest it is shown, if that is less than its space
  * @returns Value for the `sizes` attribute
  */
 export const getPictureSizes = (
   { container = "normal", columns = 1, columnsFrom }: PictureLayout,
   stretch = 1,
+  widest = Infinity,
 ): string => {
   // A Grid has up to two columns from 640px, and all of them from 960px
   const steps = columnsFrom
@@ -73,7 +77,8 @@ export const getPictureSizes = (
       ];
   const getWidth = (count: number) => {
     const share = Math.ceil((100 / count) * stretch);
-    const pixels = Math.ceil((CONTAINER_WIDTHS[container] / count) * stretch);
+    const space = CONTAINER_WIDTHS[container] / count;
+    const pixels = Math.ceil(Math.min(space, widest) * stretch);
     return `min(${share}vw, ${pixels}px)`;
   };
   return [
@@ -99,21 +104,50 @@ export const getStretch = (
     ? Math.min(3, Math.max(1, size.width / size.height / shape))
     : 1;
 
+/** Gets one entry of IMAGE_SIZES */
+export const getPlaceSize = (place: ImagePlace): ImageSize =>
+  IMAGE_SIZES[place];
+
 /**
- * Works out how wide a picture is when only its height is set, like a logo
- * @param image - Picture
- * @param height - Height it is shown at, in pixels
- * @param widest - Widest it can be, used when its size isn't known
+ * Works out how big a copy to download for a place in IMAGE_SIZES
+ * @param place - Name of the place
+ * @param size - Size of the picture, if it is known
+ * @param layout - Where it sits
  * @returns Value for the `sizes` attribute
  */
-export const getSizesAtHeight = (
-  { width, height: fullHeight }: ImageData,
-  height: number,
-  widest = 240,
-): string =>
-  width && fullHeight
-    ? `${Math.ceil(Math.min(widest, (height * width) / fullHeight))}px`
-    : `${widest}px`;
+export const getPlaceSizes = (
+  place: ImagePlace,
+  size: { width: number; height: number } | null,
+  layout?: PictureLayout,
+): string => {
+  const { width, height, shape } = getPlaceSize(place);
+  const widest = width === "full" ? Infinity : width;
+
+  if (height && size) {
+    const shown = (height * size.width) / size.height;
+    return `min(100vw, ${Math.ceil(Math.min(shown, widest))}px)`;
+  }
+  const stretch = getStretch(size, shape);
+  // A set width is reached on every screen that has room for it
+  return !layout && width !== "full"
+    ? `min(${Math.ceil(100 * stretch)}vw, ${Math.ceil(width * stretch)}px)`
+    : getPictureSizes(layout ?? {}, stretch, widest);
+};
+
+const toRem = (pixels: number) => `${pixels / 16}rem`;
+
+/** IMAGE_SIZES as CSS variables, such as --image-card-shape */
+export const IMAGE_SIZE_VARIABLES = Object.fromEntries(
+  (Object.keys(IMAGE_SIZES) as ImagePlace[]).flatMap((place) => {
+    const { width, height, shape } = getPlaceSize(place);
+    const name = `--image-${place.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+    return [
+      [`${name}-width`, width === "full" ? "100%" : toRem(width)],
+      ...(height ? [[`${name}-height`, toRem(height)]] : []),
+      ...(shape ? [[`${name}-shape`, String(shape)]] : []),
+    ];
+  }),
+) as CSSProperties;
 
 /** Drawings are tiny already, and moving pictures would stop moving */
 const canResize = (src: string): boolean =>
@@ -151,7 +185,7 @@ export const addPictureSizes = (html: string, layout: PictureLayout): string =>
         alt: "",
         width: Number(width),
         height: Number(height),
-        sizes: getPictureSizes(layout),
+        sizes: getPlaceSizes("text", null, layout),
       });
       const [small, set] = [props.src, props.srcSet ?? ""].map((value) =>
         value.replace(/&/g, "&amp;"),

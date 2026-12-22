@@ -15,7 +15,9 @@
 .logo-row img {
   display: block;
   width: auto;
-  height: 3rem;
+  max-width: min(100%, var(--image-logo-row-width));
+  height: var(--image-logo-row-height);
+  object-fit: contain;
 }
 
 /* Still light, since most logos are dark, but softer */
