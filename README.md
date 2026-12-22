@@ -252,21 +252,24 @@ These field types are ready to use: `text`, `textarea`, `rich`, `url`, `slug`, `
 
 ### Change an image size
 
-Every image size is in one file, [`src/image-sizes.ts`](src/image-sizes.ts). Change a number and save. The page and the size of the file visitors download both follow.
+Every image size is in one file, [`src/image-sizes.ts`](src/image-sizes.ts). `render` is the size of the image file itself. The others are only how big it looks on the page.
 
 ```ts
-card: { width: "full", shape: 16 / 9 },
-text: { width: 600 },
-headerLogo: { height: 44, width: 192 },
+card: { render: 600, width: "full", shape: 16 / 9 },
+text: { render: 1000, width: "full" },
+headerLogo: { render: "auto", height: 44, width: 192 },
 ```
 
-| Setting  | What it does                                                                                        |
-| -------- | --------------------------------------------------------------------------------------------------- |
-| `width`  | The widest it is shown, in pixels. `"full"` fills its space. Pictures still shrink on small screens |
-| `height` | How tall it is shown, in pixels. For logos                                                          |
-| `shape`  | Width divided by height. `1` is a square, `16 / 9` is wide, `3 / 4` is tall                         |
+| Setting  | What it does                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------ |
+| `render` | How many pixels wide the file is made. `"auto"` makes several, and each screen picks the one that fits |
+| `width`  | The widest it is shown, in pixels. `"full"` fills its space. Pictures still shrink on small screens    |
+| `height` | How tall it is shown, in pixels. For logos                                                             |
+| `shape`  | Width divided by height. `1` is a square, `16 / 9` is wide, `3 / 4` is tall                            |
 
-An entry only uses the settings it already has. `LARGEST_DOWNLOAD`, in the same file, is the widest file ever sent.
+Restart `npm run dev` after changing `render`. Files are never trimmed, so the height follows by itself. For a sharp picture on modern screens, make `render` about twice the width it is shown at. SVGs and GIFs always keep their own size.
+
+An entry only uses the settings it already has. `LARGEST_RENDER`, in the same file, is the widest file ever made.
 
 | Name                                         | Where it is                                                        |
 | -------------------------------------------- | ------------------------------------------------------------------ |
@@ -277,15 +280,18 @@ An entry only uses the settings it already has. `LARGEST_DOWNLOAD`, in the same 
 | `eventPoster`                                | Event posters                                                      |
 | `timeline`                                   | Timeline entries                                                   |
 | `bannerSide`                                 | The picture beside the words in a banner                           |
+| `background`                                 | Behind the words in banners                                        |
+| `lightbox`                                   | Opened gallery pictures and event posters                          |
+| `videoPoster`, `videoBackground`             | Shown before a video plays                                         |
 | `text`                                       | Pictures inside words, such as a blog post                         |
 | `headerLogo`, `logoRow`, `logoBanner`        | Logos                                                              |
 | `avatarSmall`, `avatarMedium`, `avatarLarge` | Round photos. Authors are medium, quotes large, and small is spare |
 
-Pictures behind a banner always fill it, so they have no entry. To change one block instead of the whole site, use its **SCSS** box.
+To change how big pictures look in one block instead of the whole site, use its **SCSS** box.
 
 ### Add an image somewhere new
 
-1. Add a line to `IMAGE_SIZES`, such as `promo: { width: 400, shape: 1 }`.
+1. Add a line to `IMAGE_SIZES`, such as `promo: { render: 800, width: 400, shape: 1 }`.
 2. Show the picture with that name as its `place`:
 
    ```tsx
@@ -305,7 +311,7 @@ Pictures behind a banner always fill it, so they have no entry. To change one bl
    }
    ```
 
-Leave out `cover` and `shape` to show the whole picture without trimming it. If its `width` is `"full"` and it sits in columns, add `layout={{ columns: 3 }}` so the download fits.
+Leave out `cover` and `shape` to show the whole picture without trimming it. If its `width` is `"full"` and it sits in columns, add `layout={{ columns: 3 }}` so an `"auto"` file fits.
 
 ### Add a block
 

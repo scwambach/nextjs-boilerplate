@@ -86,7 +86,7 @@ export default function Event({
             title={title}
             size="large"
           >
-            <ImageObject {...poster} />
+            <ImageObject {...poster} place="lightbox" />
           </Dialog>
         </>
       )}

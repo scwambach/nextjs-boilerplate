@@ -2,7 +2,11 @@ import Image from "next/image";
 import type { ImagePlace } from "@/image-sizes";
 import type { ImageData, PictureLayout } from "@/utils/types";
 import { classNames } from "@/utils/common";
-import { getPicturePosition, getPlaceSizes } from "@/utils/picture";
+import {
+  getPicturePosition,
+  getPlaceSizes,
+  getRenderedSource,
+} from "@/utils/picture";
 import { getImageSize } from "./logic";
 import "./styles.scss";
 
@@ -29,12 +33,15 @@ export default function ImageObject({
   className,
 }: ImageObjectProps) {
   const size = getImageSize(src, width, height);
+  const file = getRenderedSource(place, src);
+  // An exact file is used as it is, so there is nothing to pick from
+  const source = file ? { src: file, unoptimized: true } : { src };
   const sizes = place ? getPlaceSizes(place, size, layout) : "100vw";
 
   if (cover) {
     return (
       <Image
-        src={src}
+        {...source}
         alt={alt}
         fill
         sizes={sizes}
@@ -50,6 +57,12 @@ export default function ImageObject({
   }
 
   return (
-    <Image src={src} alt={alt} {...size} sizes={sizes} className={className} />
+    <Image
+      {...source}
+      alt={alt}
+      {...size}
+      sizes={sizes}
+      className={className}
+    />
   );
 }

@@ -20,7 +20,7 @@ export default function LogoBanner({
   return (
     <section id={id} className={classNames("logo-banner", className)}>
       <EditableMark field="backgroundImage">
-        <ImageObject {...backgroundImage} cover />
+        <ImageObject {...backgroundImage} cover place="background" />
       </EditableMark>
       <div className="logo-banner-logo">
         <EditableMark field="logo">

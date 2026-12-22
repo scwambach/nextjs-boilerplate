@@ -1,8 +1,13 @@
 /*
  * EVERY IMAGE SIZE ON THE SITE
  *
- * Change a number here and save. The page and the size of the file visitors
- * download both follow, so there is nothing else to update.
+ * render  THE FILE. How many pixels wide the image file itself is made.
+ *         Set a number, such as 800, and everyone gets a file that wide.
+ *         "auto" makes several, and each screen picks the one that fits.
+ *         Files are never trimmed, so the height follows by itself.
+ *         Restart `npm run dev` after changing one.
+ *
+ * The rest is only how big it looks on the page:
  *
  * width   The widest it is shown, in pixels. "full" fills the space it is in.
  *         Pictures always shrink to fit smaller screens.
@@ -12,33 +17,45 @@
  */
 export const IMAGE_SIZES = {
   // Blocks
-  card: { width: "full", shape: 16 / 9 },
-  gallery: { width: "full", shape: 1 },
-  person: { width: "full", shape: 4 / 3 },
-  river: { width: "full", shape: 16 / 9 },
-  eventPoster: { width: 160, shape: 16 / 9 },
-  timeline: { width: "full" },
-  bannerSide: { width: "full" },
+  card: { render: "500", width: "full", shape: 16 / 9 },
+  gallery: { render: "900", width: "full", shape: 1 },
+  person: { render: "auto", width: "full", shape: 4 / 3 },
+  river: { render: "auto", width: "full", shape: 16 / 9 },
+  eventPoster: { render: "auto", width: 160, shape: 16 / 9 },
+  timeline: { render: "auto", width: "full" },
+  bannerSide: { render: "1200", width: "full" },
+
+  // Behind the words in banners
+  background: { render: "auto" },
+
+  // Opened on top of the page: gallery pictures and event posters
+  lightbox: { render: "auto" },
+
+  // Shown before a video plays
+  videoPoster: { render: 1280 },
+  videoBackground: { render: 2048 },
 
   // Pictures inside words, such as a blog post
-  text: { width: "full" },
+  text: { render: "auto", width: "full" },
 
   // Logos
-  headerLogo: { height: 44, width: 192 },
-  logoRow: { height: 48, width: "full" },
-  logoBanner: { width: 320 },
+  headerLogo: { render: "auto", height: 44, width: 192 },
+  logoRow: { render: "auto", height: 48, width: "full" },
+  logoBanner: { render: "auto", width: 320 },
 
   // Round photos of authors, and of the person in a quote
-  avatarSmall: { width: 32 },
-  avatarMedium: { width: 48 },
-  avatarLarge: { width: 64 },
+  avatarSmall: { render: "auto", width: 32 },
+  avatarMedium: { render: "auto", width: 48 },
+  avatarLarge: { render: "auto", width: 64 },
 } satisfies Record<string, ImageSize>;
 
-/** The widest file ever sent, even to big, sharp screens */
-export const LARGEST_DOWNLOAD = 2048;
+/** The widest file ever made, whatever `render` says */
+export const LARGEST_RENDER = 2048;
 
 export interface ImageSize {
-  width: number | "full";
+  /** Quotes around the number are fine too */
+  render: number | `${number}` | "auto";
+  width?: number | "full";
   height?: number;
   shape?: number;
 }
