@@ -37,8 +37,8 @@
 .site-header-name img {
   display: block;
   width: auto;
-  max-width: 12rem;
-  height: 2.75rem;
+  max-width: var(--image-header-logo-width);
+  height: var(--image-header-logo-height);
   object-fit: contain;
 }
 

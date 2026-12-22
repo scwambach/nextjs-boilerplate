@@ -57,6 +57,7 @@ export default function Timeline({
                   <EditableMark field="image">
                     <ImageObject
                       {...item.image}
+                      place="timeline"
                       layout={{
                         container: block.container,
                         columns: 2,

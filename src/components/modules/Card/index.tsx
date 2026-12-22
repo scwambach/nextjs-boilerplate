@@ -57,7 +57,7 @@ export default function Card({
       {image && (
         <div className="card-image">
           <EditableMark field="image">
-            <ImageObject {...image} cover layout={layout} shape={16 / 9} />
+            <ImageObject {...image} cover layout={layout} place="card" />
           </EditableMark>
         </div>
       )}

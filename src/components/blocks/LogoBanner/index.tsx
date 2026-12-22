@@ -24,7 +24,7 @@ export default function LogoBanner({
       </EditableMark>
       <div className="logo-banner-logo">
         <EditableMark field="logo">
-          <ImageObject {...logo} sizes="320px" />
+          <ImageObject {...logo} place="logoBanner" />
         </EditableMark>
       </div>
     </section>

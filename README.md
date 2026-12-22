@@ -250,24 +250,62 @@ Imports starting with `@/` begin at `src/`.
 
 These field types are ready to use: `text`, `textarea`, `rich`, `url`, `slug`, `image`, `number`, `checkbox`, `date`, `time`, `icon`, `select`, `entries`, `object` and `list`.
 
-### Show a picture
+### Change an image size
 
-Use `ImageObject`, and say where the picture sits. It works out how wide the picture can get, so visitors download a copy that fits instead of the full-size one:
+Every image size is in one file, [`src/image-sizes.ts`](src/image-sizes.ts). Change a number and save. The page and the size of the file visitors download both follow.
 
-```tsx
-<ImageObject
-  {...image}
-  cover
-  layout={{ container: "normal", columns: 3 }}
-  shape={16 / 9}
-/>
+```ts
+card: { width: "full", shape: 16 / 9 },
+text: { width: 600 },
+headerLogo: { height: 44, width: 192 },
 ```
 
-- **`layout`:** the container and number of columns. Add `columnsFrom: 768` if the columns aren't from a `Grid`.
-- **`shape`:** the width of the space divided by its height, for pictures that fill a space with `cover`.
-- **`sizes`:** an exact width instead, such as `"240px"` for a logo.
+| Setting  | What it does                                                                                        |
+| -------- | --------------------------------------------------------------------------------------------------- |
+| `width`  | The widest it is shown, in pixels. `"full"` fills its space. Pictures still shrink on small screens |
+| `height` | How tall it is shown, in pixels. For logos                                                          |
+| `shape`  | Width divided by height. `1` is a square, `16 / 9` is wide, `3 / 4` is tall                         |
 
-For a plain `<img>`, use `getSmallPicture(src, width)` from [`src/utils/picture.ts`](src/utils/picture.ts). No picture is ever sent wider than 2,048 pixels, which is set in [`next.config.ts`](next.config.ts).
+An entry only uses the settings it already has. `LARGEST_DOWNLOAD`, in the same file, is the widest file ever sent.
+
+| Name                                         | Where it is                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------ |
+| `card`                                       | Cards, and the list of blog posts                                  |
+| `gallery`                                    | The small gallery pictures, not the lightbox                       |
+| `person`                                     | People                                                             |
+| `river`                                      | River rows                                                         |
+| `eventPoster`                                | Event posters                                                      |
+| `timeline`                                   | Timeline entries                                                   |
+| `bannerSide`                                 | The picture beside the words in a banner                           |
+| `text`                                       | Pictures inside words, such as a blog post                         |
+| `headerLogo`, `logoRow`, `logoBanner`        | Logos                                                              |
+| `avatarSmall`, `avatarMedium`, `avatarLarge` | Round photos. Authors are medium, quotes large, and small is spare |
+
+Pictures behind a banner always fill it, so they have no entry. To change one block instead of the whole site, use its **SCSS** box.
+
+### Add an image somewhere new
+
+1. Add a line to `IMAGE_SIZES`, such as `promo: { width: 400, shape: 1 }`.
+2. Show the picture with that name as its `place`:
+
+   ```tsx
+   <div className="promo-image">
+     <ImageObject {...image} cover place="promo" />
+   </div>
+   ```
+
+3. Style its box with the matching variables. A name like `bigPromo` becomes `--image-big-promo-width`.
+
+   ```scss
+   .promo-image {
+     position: relative;
+     width: 100%;
+     max-width: var(--image-promo-width);
+     aspect-ratio: var(--image-promo-shape);
+   }
+   ```
+
+Leave out `cover` and `shape` to show the whole picture without trimming it. If its `width` is `"full"` and it sits in columns, add `layout={{ columns: 3 }}` so the download fits.
 
 ### Add a block
 

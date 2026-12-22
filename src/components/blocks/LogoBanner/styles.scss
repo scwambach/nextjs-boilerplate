@@ -12,7 +12,8 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 24rem;
+  /* Room for the padding */
+  max-width: calc(var(--image-logo-banner-width) + 4rem);
   padding: 2rem;
   border-radius: 8px;
   background-color: white;

@@ -77,7 +77,7 @@ export default function Event({
             aria-label={`View poster for ${title}`}
           >
             <EditableMark field="poster">
-              <ImageObject {...poster} alt="" cover sizes="160px" />
+              <ImageObject {...poster} alt="" cover place="eventPoster" />
             </EditableMark>
           </button>
           <Dialog
@@ -86,7 +86,7 @@ export default function Event({
             title={title}
             size="large"
           >
-            <ImageObject {...poster} sizes="min(100vw, 900px)" />
+            <ImageObject {...poster} />
           </Dialog>
         </>
       )}

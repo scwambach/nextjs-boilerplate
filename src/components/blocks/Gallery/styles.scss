@@ -1,7 +1,10 @@
 .gallery-item {
+  cursor: zoom-in;
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  max-width: var(--image-gallery-width);
+  margin-inline: auto;
+  aspect-ratio: var(--image-gallery-shape);
   padding: 0;
   overflow: hidden;
   border-radius: 8px;
@@ -21,13 +24,114 @@
   outline-offset: 2px;
 }
 
-.gallery-figure img {
-  max-height: 60vh;
-  width: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .gallery-item img {
     transition: none;
+  }
+}
+
+/* Covers the whole screen, above the header and the edit button */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.92);
+  color: white;
+  animation: lightbox-in 0.2s ease;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lightbox:focus {
+  outline: none;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Takes all the room the words leave, and the picture fits inside it */
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+/* As big as fits, but never stretched past its real size */
+.lightbox-stage img {
+  display: block;
+  width: min(
+    100cqw,
+    var(--picture-width, 100cqw),
+    100cqh * var(--picture-shape, 100)
+  );
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lightbox-words {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 1.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.lightbox .lightbox-button {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+.lightbox .lightbox-button:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.lightbox .lightbox-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.lightbox .lightbox-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.lightbox .lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.lightbox .lightbox-previous,
+.lightbox .lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox .lightbox-previous {
+  left: 1rem;
+}
+
+.lightbox .lightbox-next {
+  right: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox {
+    animation: none;
   }
 }

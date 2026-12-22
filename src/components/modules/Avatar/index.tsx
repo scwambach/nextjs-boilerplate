@@ -1,18 +1,18 @@
 "use client";
 
 import React from "react";
+import { IMAGE_SIZES } from "@/image-sizes";
 import { getSmallPicture } from "@/utils/picture";
 import { getInitials, getColorFromName } from "./logic";
 import "./styles.scss";
 
 export type AvatarSize = "small" | "medium" | "large";
 
-/** Room for wide photos, which are trimmed to a circle */
-const PHOTO_WIDTHS: Record<AvatarSize, number> = {
-  small: 64,
-  medium: 96,
-  large: 128,
-};
+const PLACES = {
+  small: "avatarSmall",
+  medium: "avatarMedium",
+  large: "avatarLarge",
+} as const;
 
 export interface AvatarProps {
   name: string;
@@ -37,7 +37,8 @@ export default function Avatar({
     return (
       <div className={`avatar avatar-${size}`}>
         <img
-          {...getSmallPicture(src, PHOTO_WIDTHS[size])}
+          // Twice as wide, since wide photos are trimmed to a circle
+          {...getSmallPicture(src, IMAGE_SIZES[PLACES[size]].width * 2)}
           alt={alt || name}
           className="avatar-image"
           style={{ objectPosition: position }}

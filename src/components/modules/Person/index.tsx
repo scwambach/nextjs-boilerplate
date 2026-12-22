@@ -50,7 +50,7 @@ export default function Person({
       >
         {image ? (
           <EditableMark field="image">
-            <ImageObject {...image} cover layout={layout} shape={4 / 3} />
+            <ImageObject {...image} cover layout={layout} place="person" />
           </EditableMark>
         ) : (
           <span aria-hidden="true">{getInitials(name)}</span>

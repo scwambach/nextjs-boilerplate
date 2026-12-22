@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Gallery from "./index";
 
@@ -18,6 +18,7 @@ describe("Gallery", () => {
     ).toBeInTheDocument();
     expect(screen.getByAltText("Lake")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
 
     await userEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByAltText("Hill")).toBeInTheDocument();
@@ -36,5 +37,36 @@ describe("Gallery", () => {
     expect(
       screen.queryByRole("button", { name: "Next" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("closes from the empty space, but not from the picture", async () => {
+    render(<Gallery items={items} />);
+    await userEvent.click(screen.getByRole("button", { name: /Lake/ }));
+    await userEvent.click(screen.getByAltText("Lake"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await userEvent.click(
+      document.querySelector(".lightbox-stage") as HTMLElement,
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("keeps the Tab key inside", async () => {
+    render(<Gallery items={items} />);
+    await userEvent.click(screen.getByRole("button", { name: /Lake/ }));
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Next" })).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+  });
+
+  it("moves with a swipe", async () => {
+    render(<Gallery items={items} />);
+    await userEvent.click(screen.getByRole("button", { name: /Lake/ }));
+    const dialog = screen.getByRole("dialog");
+    fireEvent.touchStart(dialog, { touches: [{ clientX: 200, clientY: 9 }] });
+    fireEvent.touchEnd(dialog, {
+      changedTouches: [{ clientX: 80, clientY: 9 }],
+    });
+    expect(screen.getByAltText("Hill")).toBeInTheDocument();
   });
 });

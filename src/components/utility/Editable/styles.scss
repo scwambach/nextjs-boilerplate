@@ -7,7 +7,7 @@
 
 .editable-html img {
   display: block;
-  max-width: 100%;
+  max-width: min(100%, var(--image-text-width));
   height: auto;
 }
 

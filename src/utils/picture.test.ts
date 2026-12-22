@@ -2,7 +2,8 @@ import {
   addPictureSizes,
   getPicturePosition,
   getPictureSizes,
-  getSizesAtHeight,
+  getPlaceSizes,
+  IMAGE_SIZE_VARIABLES,
   getSmallPicture,
   getStretch,
 } from "./picture";
@@ -60,12 +61,27 @@ describe("getPictureSizes", () => {
   });
 });
 
-describe("getSizesAtHeight", () => {
-  it("follows the shape of the logo", () => {
-    const logo = { src: "/a.png", alt: "", width: 200, height: 100 };
-    expect(getSizesAtHeight(logo, 48)).toBe("96px");
-    expect(getSizesAtHeight({ ...logo, width: 9000 }, 48)).toBe("240px");
-    expect(getSizesAtHeight({ src: "/a.png", alt: "" }, 48)).toBe("240px");
+describe("image sizes", () => {
+  it("downloads what each place shows", () => {
+    const wide = { width: 200, height: 100 };
+    expect(getPlaceSizes("logoRow", wide)).toBe("min(100vw, 96px)");
+    expect(getPlaceSizes("logoBanner", wide)).toBe("min(100vw, 320px)");
+    expect(getPlaceSizes("eventPoster", null)).toBe("min(100vw, 160px)");
+    expect(getPlaceSizes("gallery", wide, { columns: 2 })).toBe(
+      "(min-width: 640px) min(100vw, 1200px), min(200vw, 2400px)",
+    );
+    expect(getPictureSizes({ columns: 2 }, 1, 300)).toBe(
+      "(min-width: 640px) min(50vw, 300px), min(100vw, 300px)",
+    );
+  });
+
+  it("gives every place CSS variables", () => {
+    expect(IMAGE_SIZE_VARIABLES).toMatchObject({
+      "--image-card-width": "100%",
+      "--image-gallery-shape": "1",
+      "--image-event-poster-width": "10rem",
+      "--image-header-logo-height": "2.75rem",
+    });
   });
 });
 
