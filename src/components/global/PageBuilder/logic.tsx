@@ -82,27 +82,44 @@ export const getProps = (
 export const getIconSize = (type: BlockType): number => ICON_SIZES[type] ?? 24;
 
 /**
- * Turns people's ids into names and photos
- * @param ids - Ids from the people list
- * @param people - The people list
- * @returns Authors to show. People who were deleted are skipped.
+ * Turns authors' ids into names and photos
+ * @param ids - Ids from the authors list
+ * @param authors - The authors list
+ * @returns Authors to show. Ones who were deleted are skipped.
  */
 export const getAuthors = (
   ids: string[] = [],
-  people: SiteContent["people"],
+  authors: SiteContent["authors"],
 ): { name: string; src?: string }[] =>
   ids.flatMap((id) => {
-    const person = people.find((entry) => entry.id === id);
-    if (!person) return [];
-    return { name: person.name, src: person.image?.src as string | undefined };
+    const author = authors.find((entry) => entry.id === id);
+    if (!author) return [];
+    return { name: author.name, src: author.image?.src as string | undefined };
   });
+
+/**
+ * Gets the picked entries of a list, in the order they were picked
+ * @param entries - The whole list
+ * @param ids - Picked ids. Ones that were deleted are skipped.
+ * @returns Entries and their places in the list. Everything if none are picked.
+ */
+export const pickEntries = <T extends { id: string }>(
+  entries: T[],
+  ids: string[] = [],
+): { entry: T; index: number }[] => {
+  const all = entries.map((entry, index) => ({ entry, index }));
+  const picked = ids.flatMap(
+    (id) => all.find(({ entry }) => entry.id === id) ?? [],
+  );
+  return picked.length > 0 ? picked : all;
+};
 
 /**
  * Turns the published blog posts into cards, newest first
  * @param content - Site content
  * @returns Card props
  */
-export const getPostCards = ({ posts, people }: SiteContent) =>
+export const getPostCards = ({ posts, authors }: SiteContent) =>
   posts
     .map((post, index) => ({ post, index }))
     .filter(({ post }) => post.published)
@@ -115,7 +132,7 @@ export const getPostCards = ({ posts, people }: SiteContent) =>
       tags: post.tags,
       date: post.date,
       authors: post.authors?.length
-        ? getAuthors(post.authors, people)
+        ? getAuthors(post.authors, authors)
         : undefined,
       href: `/blog/${post.slug}`,
     }));

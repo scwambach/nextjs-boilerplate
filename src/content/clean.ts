@@ -108,7 +108,7 @@ const cleanValue = (field: Field, value: unknown): unknown => {
       return ICON_NAMES.find((name) => name === value);
     case "select":
       return field.options.find((option) => option.value === value)?.value;
-    case "people":
+    case "entries":
       return Array.isArray(value)
         ? value.map(cleanId).filter(Boolean).slice(0, MAX_ITEMS)
         : undefined;

@@ -25,8 +25,10 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 Open [http://localhost:3000/edit](http://localhost:3000/edit), or use the **Edit** button on any page.
 
 - Click any words to type over them. Click a picture, date or icon to change it in the side panel.
-- **All content** lists the pages, blog posts, events and people, with a button to add more.
-- **Whole site**, at the top of that list, holds the site name, logo, header menu with dropdowns, and footer. You can also click them on any page.
+- The left side lists each kind of content. Pick one to see, search and add to everything of that kind, then fill in the form.
+- **Form** and **Page** at the top switch between the form and clicking on the page itself.
+- **Site settings**, **Header** and **Footer**, at the top of the left side, are on every page. You can also click them on any page.
+- Posts pick **Authors** from a dropdown, and the People block can pick who to show. Click a picked name to edit that person.
 - Changes save by themselves as a draft. Visitors see them after you press **Publish**.
 - New pages and posts stay hidden until "Show it on the site" is checked and you publish.
 

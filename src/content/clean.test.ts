@@ -2,7 +2,14 @@ import { cleanContent } from "./clean";
 import { DEFAULT_CONTENT } from "./defaults";
 import { BLOCK_TYPES, BLOCKS } from "./schema";
 
-const empty = { site: {}, pages: [], posts: [], events: [], people: [] };
+const empty = {
+  site: {},
+  pages: [],
+  posts: [],
+  authors: [],
+  events: [],
+  people: [],
+};
 
 const cleanBlock = (type: string, props: object) =>
   cleanContent({
@@ -76,6 +83,13 @@ describe("cleanContent", () => {
         ],
       }),
     ).toEqual({ items: [{ src: "/images/x.png", alt: "X" }] });
+  });
+
+  it("keeps picked people, and drops bad ids", () => {
+    const people = ["ann", "../bad", 4];
+    expect(cleanBlock("People", { source: "people", people })).toMatchObject({
+      people: ["ann"],
+    });
   });
 
   it("gives every page its own address", () => {

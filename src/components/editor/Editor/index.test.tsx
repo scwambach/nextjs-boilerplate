@@ -1,16 +1,25 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { DEFAULT_CONTENT } from "@/content/defaults";
-import type { OpenEntry } from "@/components/editor/logic";
+import {
+  findCollection,
+  type EditorView,
+  type OpenEntry,
+} from "@/components/editor/logic";
 import Editor from "./index";
 
 const post: OpenEntry = { collection: "posts", id: "welcome" };
 
-const open = (initialEntry: OpenEntry | null = post) => {
+const open = (
+  initialEntry: OpenEntry | null = post,
+  initialView: EditorView = initialEntry ? "page" : "form",
+) => {
   render(
     <Editor
       draft={{ content: DEFAULT_CONTENT, savedAt: null, liveSavedAt: null }}
       photos={[]}
       initialEntry={initialEntry}
+      initialCollection={findCollection(undefined, initialEntry)}
+      initialView={initialView}
       canSignOut={false}
     />,
   );
@@ -81,12 +90,61 @@ describe("Editor", () => {
 
   it("makes a new hidden post", async () => {
     open(null);
+    click("Blog posts");
     click("New post");
     expect(getPanel().getByLabelText("Show it on the site")).not.toBeChecked();
     expect(getPanel().getByLabelText("Page address")).toHaveValue("new-post");
     click("All content");
     expect(screen.getByText("Hidden")).toBeInTheDocument();
     await act(() => jest.advanceTimersByTimeAsync(800));
+  });
+
+  it("makes a new author that posts can pick", async () => {
+    open(null);
+    click("Authors");
+    click("New author");
+    fireEvent.change(getPanel().getByLabelText("Name"), {
+      target: { value: "Ann Lee" },
+    });
+    click("Blog posts");
+    fireEvent.click(screen.getByRole("button", { name: /^Welcome to/ }));
+    click("Page");
+    click("1 selected");
+    fireEvent.click(getPanel().getByLabelText("Ann Lee"));
+    expect(screen.getByText("Jane Smith and Ann Lee")).toBeInTheDocument();
+
+    // A picked name opens it, with a way back to the post
+    click("Edit Ann Lee");
+    fireEvent.change(getPanel().getByLabelText("Name"), {
+      target: { value: "Ann Ray" },
+    });
+    expect(screen.getByText("Jane Smith and Ann Ray")).toBeInTheDocument();
+    fireEvent.click(getPanel().getByRole("button", { name: "Post" }));
+    expect(getPanel().getByLabelText("Title")).toBeInTheDocument();
+    await act(() => jest.advanceTimersByTimeAsync(800));
+  });
+
+  it("shows the lists beside the form, and switches to the page", () => {
+    open(post, "form");
+    const list = within(screen.getByRole("region", { name: "Blog posts" }));
+    expect(
+      list.getByRole("button", { name: /^Welcome to the blog/ }),
+    ).toHaveAttribute("aria-current", "true");
+    expect(getPanel().getByLabelText("Title")).toBeInTheDocument();
+
+    fireEvent.change(list.getByRole("searchbox"), {
+      target: { value: "second" },
+    });
+    expect(list.queryByText("Welcome to the blog")).toBeNull();
+    fireEvent.click(list.getByRole("button", { name: /^A second/ }));
+    expect(window.location.search).toBe("?open=posts.second&view=form");
+
+    click("Page");
+    expect(window.location.search).toBe("?open=posts.second&view=page");
+    expect(screen.queryByRole("region", { name: "Blog posts" })).toBeNull();
+    expect(getPanel().getByLabelText("Title")).toHaveValue(
+      "A second sample post",
+    );
   });
 
   it("asks before deleting a post", async () => {
@@ -97,7 +155,7 @@ describe("Editor", () => {
 
     window.confirm = jest.fn().mockReturnValue(true);
     fireEvent.click(getPanel().getByRole("button", { name: "Delete" }));
-    expect(screen.getByText("Your content")).toBeInTheDocument();
+    expect(screen.getByText(/^Pick something/)).toBeInTheDocument();
     expect(screen.queryByText("Welcome to the blog")).toBeNull();
     await act(() => jest.advanceTimersByTimeAsync(800));
   });
@@ -121,7 +179,8 @@ describe("Editor", () => {
 
   it("edits the header, and opens a dropdown when its link is picked", async () => {
     open(null);
-    fireEvent.click(screen.getByRole("button", { name: /^Header/ }));
+    click("Header");
+    click("Page");
     expect(getPanel().queryByRole("button", { name: "Delete" })).toBeNull();
 
     fireEvent.click(getPanel().getByRole("button", { name: "Blocks" }));

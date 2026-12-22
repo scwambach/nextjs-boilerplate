@@ -18,7 +18,7 @@ import type {
   SiteSectionName,
 } from "@/content/types";
 
-/** Which page, post, event, person or part of the site is open */
+/** Which page, post, author, event, person or part of the site is open */
 export type OpenEntry =
   | { collection: CollectionName; id: string }
   | { collection: "site"; id: SiteSectionName };
@@ -37,9 +37,10 @@ export interface Crumb {
 }
 
 const LABEL_FIELDS = [
+  // Before "title", which is a person's job
+  "name",
   "title",
   "heading",
-  "name",
   "label",
   "quote",
   "days",
@@ -249,7 +250,7 @@ export const copyItem = (item: unknown): unknown => {
 };
 
 /**
- * Makes a new page, post, event or person
+ * Makes a new page, post, author, event or person
  * @param content - Site content
  * @param collection - Which list it is for
  * @param today - Today's date, for posts
@@ -279,7 +280,7 @@ export const createEntry = (
 };
 
 /**
- * Copies a whole page, post, event or person. Copied pages start hidden.
+ * Copies a whole page, post, author, event or person. Copied pages start hidden.
  * @param content - Site content
  * @param collection - Which list it is in
  * @param index - Which one
@@ -291,7 +292,7 @@ export const copyEntry = (
   index: number,
 ): Data => {
   const entry = structuredClone(content[collection][index]) as unknown as Data;
-  const titleField = collection === "people" ? "name" : "title";
+  const titleField = "name" in entry ? "name" : "title";
   entry.id = makeId();
   entry[titleField] = `${entry[titleField]} (copy)`;
 
@@ -333,6 +334,41 @@ export const findEntry = (
   const slug = post ? post[1] : (page ?? "").slice(1);
   const entry = content[name].find((item) => item.slug === slug);
   return entry ? { collection: name, id: entry.id } : null;
+};
+
+/** Fill in a form, or click on the page itself */
+export type EditorView = "form" | "page";
+
+/**
+ * Makes the address that opens the same spot in Edit mode again
+ * @param entry - What is open
+ * @param collection - Which list is showing
+ * @param view - Form or page
+ * @returns Address
+ */
+export const getEditorUrl = (
+  entry: OpenEntry | null,
+  collection: CollectionName,
+  view: EditorView,
+): string =>
+  entry
+    ? `/edit?open=${entry.collection}.${entry.id}&view=${view}`
+    : `/edit?list=${collection}`;
+
+/**
+ * Finds the list to show from a link to Edit mode
+ * @param list - Name from the link
+ * @param entry - What is open, which decides the list when there is one
+ * @returns List to show. Pages if the link doesn't say.
+ */
+export const findCollection = (
+  list: string | undefined,
+  entry: OpenEntry | null,
+): CollectionName => {
+  if (entry && entry.collection !== "site") return entry.collection;
+  return list && Object.hasOwn(COLLECTIONS, list)
+    ? (list as CollectionName)
+    : "pages";
 };
 
 /**

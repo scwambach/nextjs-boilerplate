@@ -56,6 +56,68 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Kinds of content, everything of that kind, then the form */
+.editor-panes {
+  display: grid;
+  grid-template-columns: 13rem 19rem minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  height: calc(100dvh - var(--editor-bar-height));
+}
+
+.editor-panes-site {
+  grid-template-columns: 13rem minmax(0, 1fr);
+}
+
+.editor-panes .edit-panel {
+  position: static;
+  height: auto;
+  padding: 1.5rem;
+  border-left: 0;
+}
+
+/* Lines that are too long are hard to read */
+.editor-panes .edit-panel > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 42rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.editor-panes-empty {
+  margin: auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+.editor-views {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0.125rem;
+  border-radius: 6px;
+  background-color: var(--color-gray);
+}
+
+.editor-views button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  background: none;
+  color: var(--color-black);
+  font-size: 0.875rem;
+}
+
+.editor-views button[aria-pressed="true"] {
+  background-color: var(--color-surface);
+}
+
+.editor-views button:focus-visible {
+  outline: 2px solid var(--color-black);
+}
+
 /* Stands in for the page while the header or footer is open */
 .editor-page-spot {
   margin: auto;
@@ -164,7 +226,25 @@
     padding-bottom: 45dvh;
   }
 
-  .editor .edit-panel {
+  /* One pane at a time: the lists, or the form */
+  .editor-panes {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .editor-panes-open .content-types,
+  .editor-panes-open .content-entries,
+  .editor-panes-empty {
+    display: none;
+  }
+
+  .editor-panes .edit-panel {
+    padding: 1rem;
+    overflow: visible;
+  }
+
+  .editor-workspace .edit-panel {
     position: fixed;
     top: auto;
     right: 0;
@@ -174,5 +254,16 @@
     height: 45dvh;
     border-top: 2px solid var(--color-primary);
     border-left: 0;
+  }
+}
+
+/* No room for the title next to the Form and Page buttons */
+@media (max-width: 599px) {
+  .editor-title:has(+ .editor-views) {
+    display: none;
+  }
+
+  .editor-views {
+    margin-right: auto;
   }
 }

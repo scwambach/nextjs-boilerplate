@@ -1,0 +1,112 @@
+.entry-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.entry-picker-label {
+  font-weight: bold;
+}
+
+.entry-picker-select {
+  position: relative;
+}
+
+/* Looks like the other boxes in the panel */
+.entry-picker-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-black);
+  font-weight: normal;
+  text-align: left;
+}
+
+.entry-picker-toggle:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.entry-picker-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  max-height: 16rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  box-shadow: var(--box-shadow);
+  list-style: none;
+}
+
+.entry-picker-menu label {
+  box-sizing: border-box;
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.entry-picker-menu label:hover {
+  background-color: var(--color-gray);
+}
+
+.entry-picker-empty {
+  padding: 0.5rem;
+  line-height: 1.4;
+}
+
+.entry-picker-picked {
+  width: 100%;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-picker-picked li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.entry-picker-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.625rem;
+  background-color: var(--color-gray);
+  color: var(--color-black);
+  text-align: left;
+}
+
+.entry-picker-open:hover {
+  color: white;
+}
+
+.entry-picker-open span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.entry-picker-toggle:focus-visible,
+.entry-picker-open:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}

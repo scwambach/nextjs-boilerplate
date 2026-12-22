@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import EntryPicker from "@/components/editor/EntryPicker";
 import ImageInput from "@/components/editor/ImageInput";
 import ListInput from "@/components/editor/ListInput";
 import RichInput from "@/components/editor/RichInput";
@@ -197,31 +198,8 @@ function FieldControl(props: FieldInputProps) {
           canRemove={!field.required}
         />
       );
-    case "people": {
-      const ids = (value as string[] | undefined) ?? [];
-      return (
-        <fieldset className="field-input-people">
-          <legend>{field.label}</legend>
-          {actions.content.people.map(({ id, name }) => (
-            <label key={id}>
-              <input
-                type="checkbox"
-                checked={ids.includes(id)}
-                onChange={(e) =>
-                  onChange(
-                    path,
-                    e.target.checked
-                      ? [...ids, id]
-                      : ids.filter((item) => item !== id),
-                  )
-                }
-              />
-              {name}
-            </label>
-          ))}
-        </fieldset>
-      );
-    }
+    case "entries":
+      return <EntryPicker {...props} field={field} />;
     case "object":
       return (
         <fieldset className="field-input-object">

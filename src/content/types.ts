@@ -25,8 +25,16 @@ export interface PostEntry extends PageEntry {
   date: string;
   image?: ImageData;
   tags?: { label: string; variant?: "neutral" | "primary" }[];
-  /** Ids from the people list */
+  /** Ids from the authors list */
   authors?: string[];
+}
+
+/** Someone who writes blog posts */
+export interface AuthorEntry {
+  id: string;
+  name: string;
+  image?: ImageData;
+  [key: string]: unknown;
 }
 
 export interface EventEntry {
@@ -64,6 +72,7 @@ export interface SiteContent {
   site: SiteSections;
   pages: PageEntry[];
   posts: PostEntry[];
+  authors: AuthorEntry[];
   events: EventEntry[];
   people: PersonEntry[];
 }

@@ -33,7 +33,6 @@ export type SimpleType =
   | "date"
   | "time"
   | "icon"
-  | "people"
   | "blocks";
 
 export interface SimpleField extends FieldBase {
@@ -45,6 +44,14 @@ export interface SelectField extends FieldBase {
   options: Option[];
   /** Shown for the empty choice */
   emptyLabel?: string;
+}
+
+/** Picks entries from one of the lists. Saved as their ids. */
+export interface EntriesField extends FieldBase {
+  type: "entries";
+  from: "authors" | "people";
+  /** Shown when nothing is picked */
+  emptyLabel: string;
 }
 
 export interface ObjectField extends FieldBase {
@@ -62,7 +69,8 @@ export interface ListField extends FieldBase {
   starter: unknown;
 }
 
-export type Field = SimpleField | SelectField | ObjectField | ListField;
+export type Field =
+  SimpleField | SelectField | EntriesField | ObjectField | ListField;
 
 type Extra = Partial<Pick<FieldBase, "help" | "required" | "when">>;
 
@@ -93,6 +101,21 @@ const select = (
   options: Option[],
   extra: Extra & { emptyLabel?: string } = {},
 ): SelectField => ({ type: "select", name, label, options, ...extra });
+
+const entries = (
+  name: string,
+  label: string,
+  from: EntriesField["from"],
+  emptyLabel: string,
+  extra: Extra = {},
+): EntriesField => ({
+  type: "entries",
+  name,
+  label,
+  from,
+  emptyLabel,
+  ...extra,
+});
 
 const object = (
   name: string,
@@ -520,6 +543,9 @@ export const BLOCKS = {
           emptyLabel: "People made here",
         },
       ),
+      entries("people", "Which people", "people", "Everyone", {
+        when: { field: "source", is: "people" },
+      }),
       list("items", "People", "Person", personFields, personStarter, {
         when: ownItems,
       }),
@@ -749,7 +775,9 @@ export const COLLECTIONS = {
       textarea("description", "Short summary"),
       date("date", "Date", { required: true }),
       image("image", "Main picture"),
-      simple("people")("authors", "Authors"),
+      entries("authors", "Authors", "authors", "Choose authors", {
+        help: "To add someone new, go to All content, then Authors",
+      }),
       tags,
       blocks,
     ],
@@ -766,6 +794,12 @@ export const COLLECTIONS = {
         },
       ],
     },
+  },
+  authors: {
+    label: "Authors",
+    itemLabel: "Author",
+    fields: [text("name", "Name", { required: true }), image("image", "Photo")],
+    starter: { name: "New author" },
   },
   events: {
     label: "Events",

@@ -2,8 +2,10 @@
 
 import {
   ArrowCounterClockwiseIcon,
+  CursorClickIcon,
   EyeIcon,
   ListIcon,
+  NotePencilIcon,
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
 import { useCallback, useState } from "react";
@@ -14,10 +16,12 @@ import {
   changeValue,
   copyEntry,
   createEntry,
+  getEditorUrl,
   getCrumbs,
   getEntryPath,
   getLabel,
   getPublicPath,
+  type EditorView,
   type OpenEntry,
 } from "@/components/editor/logic";
 import { useContentEditor } from "@/components/editor/useContentEditor";
@@ -52,20 +56,27 @@ export interface EditorProps {
   /** Uploaded pictures, newest first */
   photos: string[];
   initialEntry: OpenEntry | null;
+  /** Which list shows beside the form */
+  initialCollection: CollectionName;
+  initialView: EditorView;
   /** Hidden when nobody had to sign in */
   canSignOut: boolean;
 }
 
-/** Edit mode. Click anything on the page to change it. */
+/** Edit mode. Pick something and fill in its form, or click on the page itself. */
 export default function Editor({
   draft,
   photos,
   initialEntry,
+  initialCollection,
+  initialView,
   canSignOut,
 }: EditorProps) {
   const editor = useContentEditor(draft);
   const { content, change, status } = editor;
   const [entry, setEntry] = useState(initialEntry);
+  const [collection, setCollection] = useState(initialCollection);
+  const [view, setView] = useState(initialView);
   const [selected, setSelected] = useState<string | null>(null);
   const [isPreview, setIsPreview] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -85,15 +96,24 @@ export default function Editor({
   const crumb = crumbs.at(-1);
   const publicPath = isOpen ? getPublicPath(content, entry) : null;
 
-  const open = (next: OpenEntry | null) => {
+  const open = (next: OpenEntry | null, list = collection) => {
+    const shown = next && next.collection !== "site" ? next.collection : list;
     setEntry(next);
+    setCollection(shown);
     setSelected(null);
+    setIsPreview(false);
+    window.scrollTo({ top: 0 });
+    window.history.replaceState(null, "", getEditorUrl(next, shown, view));
+  };
+
+  const switchView = (next: EditorView) => {
+    setView(next);
     setIsPreview(false);
     window.scrollTo({ top: 0 });
     window.history.replaceState(
       null,
       "",
-      next ? `/edit?open=${next.collection}.${next.id}` : "/edit",
+      getEditorUrl(entry, collection, next),
     );
   };
 
@@ -154,6 +174,16 @@ export default function Editor({
     },
   };
 
+  const panel = isOpen && (
+    <EditPanel
+      crumbs={crumbs}
+      selectedPath={selectedPath}
+      actions={actions}
+      onCopyEntry={copy}
+      onRemoveEntry={removeEntry}
+    />
+  );
+
   return (
     <div className="editor">
       <header className="editor-bar">
@@ -171,6 +201,26 @@ export default function Editor({
             ? getLabel(getAt(content, entryPath), entryCrumbs[0].label)
             : "Edit mode"}
         </p>
+        {isOpen && (
+          <div className="editor-views" role="group" aria-label="Edit with">
+            <button
+              type="button"
+              aria-pressed={view === "form"}
+              onClick={() => switchView("form")}
+            >
+              <NotePencilIcon size={18} weight="bold" aria-hidden="true" />
+              Form
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === "page"}
+              onClick={() => switchView("page")}
+            >
+              <CursorClickIcon size={18} weight="bold" aria-hidden="true" />
+              Page
+            </button>
+          </div>
+        )}
         <p
           role="status"
           className={classNames(
@@ -215,7 +265,7 @@ export default function Editor({
             />
             Undo
           </button>
-          {isOpen && (
+          {isOpen && view === "page" && (
             <button
               type="button"
               className="editor-button editor-button-quiet"
@@ -254,21 +304,37 @@ export default function Editor({
         </div>
       </header>
 
-      {!isOpen ? (
-        <ContentList
-          content={content}
-          onOpen={open}
-          onCreate={(collection) =>
-            addEntry(
-              collection,
-              createEntry(
-                content,
-                collection,
-                new Date().toLocaleDateString("en-CA"),
-              ),
-            )
-          }
-        />
+      {!isOpen || view === "form" ? (
+        <main
+          className={classNames(
+            "editor-panes",
+            isOpen && "editor-panes-open",
+            isOpen && entry.collection === "site" && "editor-panes-site",
+          )}
+        >
+          <ContentList
+            content={content}
+            collection={collection}
+            entry={isOpen ? entry : null}
+            onCollection={(name) => open(null, name)}
+            onOpen={open}
+            onCreate={(name) =>
+              addEntry(
+                name,
+                createEntry(
+                  content,
+                  name,
+                  new Date().toLocaleDateString("en-CA"),
+                ),
+              )
+            }
+          />
+          {panel || (
+            <p className="editor-panes-empty">
+              Pick something from the list, or make a new one.
+            </p>
+          )}
+        </main>
       ) : (
         <div
           className={classNames(
@@ -288,7 +354,9 @@ export default function Editor({
             onSelect={setSelected}
             onChange={onChange}
           >
-            {entry.collection === "events" || entry.collection === "people" ? (
+            {entry.collection === "authors" ||
+            entry.collection === "events" ||
+            entry.collection === "people" ? (
               <main>
                 <EntryPreview
                   collection={entry.collection}
@@ -310,15 +378,7 @@ export default function Editor({
               </SiteFrame>
             )}
           </EditCanvas>
-          {!isPreview && (
-            <EditPanel
-              crumbs={crumbs}
-              selectedPath={selectedPath}
-              actions={actions}
-              onCopyEntry={copy}
-              onRemoveEntry={removeEntry}
-            />
-          )}
+          {!isPreview && panel}
         </div>
       )}
     </div>

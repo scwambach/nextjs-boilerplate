@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { DEFAULT_CONTENT } from "@/content/defaults";
-import type { SiteContent } from "@/content/types";
+import type { AuthorEntry, SiteContent } from "@/content/types";
 import { getContentStore } from "./store";
 
 const DRAFT_KEY = "draft.json";
@@ -23,10 +23,17 @@ export interface Draft {
 /** Thrown when the draft was changed somewhere else, like in another tab */
 export class ContentChangedError extends Error {}
 
+/** Posts used to pick from the people list, so bring over the people they use */
+const getAuthorsFromPeople = ({ posts, people }: SiteContent): AuthorEntry[] =>
+  people
+    .filter(({ id }) => posts.some((post) => post.authors?.includes(id)))
+    .map(({ id, name, image }) => ({ id, name, ...(image && { image }) }));
+
 /** Content saved before a part of the site existed gets that part's start */
 const fillIn = (content: SiteContent): SiteContent => ({
   ...DEFAULT_CONTENT,
   ...content,
+  authors: content.authors ?? getAuthorsFromPeople(content),
 });
 
 /**

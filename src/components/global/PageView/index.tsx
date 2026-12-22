@@ -41,7 +41,7 @@ export default function PageView({
             tags={post.tags}
             authors={
               post.authors?.length
-                ? getAuthors(post.authors, content.people)
+                ? getAuthors(post.authors, content.authors)
                 : undefined
             }
             crumbs={{

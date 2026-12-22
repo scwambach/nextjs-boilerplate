@@ -8,12 +8,18 @@ import {
 } from "@/components/utility/Editable";
 import { joinPath } from "@/content/path";
 import { BLOCKS, COLLECTIONS, type BlockType } from "@/content/schema";
-import type { BlockData, Data, SiteContent } from "@/content/types";
+import type {
+  BlockData,
+  Data,
+  EventEntry,
+  PersonEntry,
+  SiteContent,
+} from "@/content/types";
 import type { MapProps } from "@/components/blocks/Map";
 import type { AlertProps } from "@/components/blocks/Alert";
 import type { QuoteProps } from "@/components/blocks/Quote";
 import type { ImageData } from "@/utils/types";
-import { getIconSize, getPostCards, getProps } from "./logic";
+import { getIconSize, getPostCards, getProps, pickEntries } from "./logic";
 
 export interface PageBuilderProps {
   blocks: BlockData[];
@@ -30,6 +36,7 @@ const getListItems = (
   type: BlockType,
   source: unknown,
   content: SiteContent,
+  picked?: string[],
 ): unknown[] | null => {
   if (type === "Cards" && source === "posts") return getPostCards(content);
 
@@ -37,10 +44,12 @@ const getListItems = (
     (type === "Events" && source === "events") ||
     (type === "People" && source === "people")
   ) {
-    return content[source].map((entry, index) => ({
-      ...getProps(COLLECTIONS[source].fields, entry, `${source}.${index}`),
-      editPath: `/${source}.${index}`,
-    }));
+    return pickEntries<EventEntry | PersonEntry>(content[source], picked).map(
+      ({ entry, index }) => ({
+        ...getProps(COLLECTIONS[source].fields, entry, `${source}.${index}`),
+        editPath: `/${source}.${index}`,
+      }),
+    );
   }
 
   return null;
@@ -57,7 +66,7 @@ function Block({
   content: SiteContent;
   isMainHeading: boolean;
 }) {
-  const { source, columns, ...props } = getProps(
+  const { source, people, columns, ...props } = getProps(
     BLOCKS[type].fields,
     data,
     path,
@@ -66,7 +75,12 @@ function Block({
   if (columns !== undefined) props.columns = columns;
   if (isMainHeading) props.headingLevel = 1;
 
-  const items = getListItems(type, source, content);
+  const items = getListItems(
+    type,
+    source,
+    content,
+    people as string[] | undefined,
+  );
   if (items) props.items = items;
 
   switch (type) {

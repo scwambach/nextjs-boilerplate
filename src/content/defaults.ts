@@ -392,6 +392,15 @@ export const DEFAULT_CONTENT: SiteContent = {
       blocks: postBody("second-text", "<p>Write anything you like here.</p>"),
     },
   ],
+  authors: [
+    {
+      id: "jane-smith",
+      name: "Jane Smith",
+      image: image("photo.jpg", "Sample portrait of Jane Smith"),
+    },
+    { id: "bob-johnson", name: "Bob Johnson" },
+    { id: "alice-williams", name: "Alice Williams" },
+  ],
   events: [
     {
       id: "open-studio",

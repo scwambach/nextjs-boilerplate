@@ -6,8 +6,10 @@ import {
   copyItem,
   createBlock,
   createEntry,
+  findCollection,
   findEntry,
   getCrumbs,
+  getEditorUrl,
   getLabel,
   getPublicPath,
 } from "./logic";
@@ -109,6 +111,7 @@ describe("new things", () => {
     expect(copy.id).not.toBe(content.posts[0].id);
     expect(getAt(copy, "blocks.0.id")).not.toBe(content.posts[0].blocks[0].id);
     expect(copyItem("word")).toBe("word");
+    expect(copyEntry(content, "authors", 0).name).toBe("Jane Smith (copy)");
     // A block's "Link name" is content, so it stays
     expect(copyItem({ id: "cards" })).toEqual({ id: "cards" });
   });
@@ -117,7 +120,22 @@ describe("new things", () => {
 it("names things by their words", () => {
   expect(getLabel({ title: "", heading: "Hi" }, "Card")).toBe("Hi");
   expect(getLabel("<p>Bold <b>words</b></p>", "Text")).toBe("Bold words");
+  expect(getLabel({ name: "Ann", title: "Writer" }, "Person")).toBe("Ann");
   expect(getLabel({}, "Card")).toBe("Card");
+});
+
+it("opens the same spot again from its address", () => {
+  const entry = { collection: "posts", id: "welcome" } as const;
+  expect(getEditorUrl(entry, "posts", "page")).toBe(
+    "/edit?open=posts.welcome&view=page",
+  );
+  expect(getEditorUrl(null, "events", "form")).toBe("/edit?list=events");
+  expect(findCollection("events", null)).toBe("events");
+  expect(findCollection("events", entry)).toBe("posts");
+  expect(findCollection("constructor", null)).toBe("pages");
+  expect(findCollection("people", { collection: "site", id: "header" })).toBe(
+    "people",
+  );
 });
 
 it("finds what to open", () => {

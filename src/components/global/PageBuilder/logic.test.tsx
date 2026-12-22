@@ -1,6 +1,6 @@
 import { isValidElement } from "react";
 import { DEFAULT_CONTENT } from "@/content/defaults";
-import { getAuthors, getPostCards, getProps } from "./logic";
+import { getAuthors, getPostCards, getProps, pickEntries } from "./logic";
 
 describe("getProps", () => {
   it("leaves out empty fields and half-finished objects", () => {
@@ -65,8 +65,17 @@ describe("getPostCards", () => {
   });
 });
 
+it("picks entries in order, or all of them", () => {
+  const list = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  const getIndexes = (ids?: string[]) =>
+    pickEntries(list, ids).map(({ index }) => index);
+  expect(getIndexes(["c", "gone", "a"])).toEqual([2, 0]);
+  expect(getIndexes()).toEqual([0, 1, 2]);
+  expect(getIndexes(["gone"])).toEqual([0, 1, 2]);
+});
+
 it("skips authors who were deleted", () => {
-  expect(getAuthors(["gone", "bob-johnson"], DEFAULT_CONTENT.people)).toEqual([
+  expect(getAuthors(["gone", "bob-johnson"], DEFAULT_CONTENT.authors)).toEqual([
     { name: "Bob Johnson", src: undefined },
   ]);
 });

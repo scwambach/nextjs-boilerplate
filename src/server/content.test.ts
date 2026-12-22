@@ -53,6 +53,23 @@ describe("drafts", () => {
     expect((await getLiveContent()).posts).toEqual([]);
   });
 
+  it("makes authors from the people that older posts use", async () => {
+    const old: Partial<typeof DEFAULT_CONTENT> = {
+      ...DEFAULT_CONTENT,
+      posts: [{ ...DEFAULT_CONTENT.posts[0], authors: ["ann"] }],
+      people: [
+        { id: "ann", name: "Ann Lee", title: "Writer" },
+        { id: "bob", name: "Bob Ray" },
+      ],
+    };
+    delete old.authors;
+    data.set("draft.json", { content: old, savedAt: "t" });
+    data.set("live.json", { content: old, savedAt: "t" });
+    const authors = [{ id: "ann", name: "Ann Lee" }];
+    expect((await getDraft()).content.authors).toEqual(authors);
+    expect((await getLiveContent()).authors).toEqual(authors);
+  });
+
   it("never saves or publishes over changes made somewhere else", async () => {
     await saveDraft(changed, null);
     await expect(saveDraft(changed, null)).rejects.toThrow(ContentChangedError);

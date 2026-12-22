@@ -7,12 +7,12 @@ import { COLLECTIONS } from "@/content/schema";
 import type { SiteContent } from "@/content/types";
 
 export interface EntryPreviewProps {
-  collection: "events" | "people";
+  collection: "authors" | "events" | "people";
   index: number;
   content: SiteContent;
 }
 
-/** Shows one event or person the way it looks on a page */
+/** Shows one author, event or person the way it looks on a page */
 export default function EntryPreview({
   collection,
   index,
