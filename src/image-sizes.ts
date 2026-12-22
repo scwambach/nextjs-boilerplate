@@ -19,14 +19,14 @@ export const IMAGE_SIZES = {
   // Blocks
   card: { render: "500", width: "full", shape: 16 / 9 },
   gallery: { render: "900", width: "full", shape: 1 },
-  person: { render: "auto", width: "full", shape: 4 / 3 },
-  river: { render: "auto", width: "full", shape: 16 / 9 },
-  eventPoster: { render: "auto", width: 160, shape: 16 / 9 },
-  timeline: { render: "auto", width: "full" },
+  person: { render: "1000", width: "full", shape: 4 / 3 },
+  river: { render: "1200", width: "full", shape: 16 / 9 },
+  eventPoster: { render: "480", width: 160, shape: 16 / 9 },
+  timeline: { render: "1200", width: "full" },
   bannerSide: { render: "1200", width: "full" },
 
   // Behind the words in banners
-  background: { render: "auto" },
+  background: { render: "2000" },
 
   // Opened on top of the page: gallery pictures and event posters
   lightbox: { render: "auto" },
@@ -36,17 +36,17 @@ export const IMAGE_SIZES = {
   videoBackground: { render: 2048 },
 
   // Pictures inside words, such as a blog post
-  text: { render: "auto", width: "full" },
+  text: { render: "900", width: "full" },
 
   // Logos
   headerLogo: { render: "auto", height: 44, width: 192 },
-  logoRow: { render: "auto", height: 48, width: "full" },
-  logoBanner: { render: "auto", width: 320 },
+  logoRow: { render: "300", height: 48, width: "full" },
+  logoBanner: { render: "640", width: 320 },
 
   // Round photos of authors, and of the person in a quote
-  avatarSmall: { render: "auto", width: 32 },
-  avatarMedium: { render: "auto", width: 48 },
-  avatarLarge: { render: "auto", width: 64 },
+  avatarSmall: { render: "50", width: 32 },
+  avatarMedium: { render: "100", width: 48 },
+  avatarLarge: { render: "120", width: 64 },
 } satisfies Record<string, ImageSize>;
 
 /** The widest file ever made, whatever `render` says */
