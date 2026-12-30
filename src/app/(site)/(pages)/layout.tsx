@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import SiteFrame from "@/components/global/SiteFrame";
 import { getLiveContent } from "@/server/content";
 
-// Published changes show up right away
-export const dynamic = "force-dynamic";
+// Finished pages are kept, so visitors don't wait for them to be made.
+// Publishing throws them away, and so does an hour going by, just in case.
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { siteName = "", description } = (await getLiveContent()).site.settings;

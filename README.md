@@ -188,6 +188,7 @@ flowchart LR
 - **Two copies are kept.** `draft.json` is what you are working on, and `live.json` is what visitors see. Uploaded pictures are kept beside them.
 - **Before the first publish**, the site shows [`src/content/defaults.ts`](src/content/defaults.ts).
 - **SCSS becomes CSS when you publish**, so visitors don't wait for it.
+- **Finished pages are kept.** A page is made the first time someone visits it, then handed out as it is. Publishing throws the kept pages away, so changes show up on the next visit.
 
 ### Safety
 
@@ -386,7 +387,7 @@ Nothing runs these for you on GitHub yet. Every new component or function should
 ## Good to know
 
 - **The contact form doesn't send anything yet.** It checks what people type, but `ContactForm` needs an `onSubmit` that sends it somewhere.
-- **The home page can't be changed in Edit mode.** It is written in [`src/app/(site)/(pages)/page.tsx`](<src/app/(site)/(pages)/page.tsx>).
+- **The home page can't be changed in Edit mode.** It is written in [`src/components/examples/HomePage`](src/components/examples/HomePage/index.tsx).
 - **Only one person can sign in**, the owner.
 - **There is no history of old versions.** **Undo** only covers what you did since opening the editor.
 - **Content isn't in git.** Pushing or cloning the code doesn't copy the live site's content or pictures.
