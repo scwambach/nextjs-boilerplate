@@ -32,7 +32,8 @@ const accordionItems = [
   },
 ];
 
-export default function Home() {
+/** The home page. It is written here, not in Edit mode. */
+export default function HomePage() {
   return (
     <div className="container content">
       <h1>Main Heading (H1)</h1>

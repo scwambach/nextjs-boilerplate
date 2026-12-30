@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { canEdit } from "@/server/auth";
 import { ContentChangedError, publishDraft } from "@/server/content";
 
@@ -11,6 +12,8 @@ export async function PUT(request: Request) {
 
   try {
     await publishDraft(body?.basedOn ?? null);
+    // Throws away every kept page, so visitors get the new content
+    revalidatePath("/", "layout");
     return Response.json({ published: true });
   } catch (error) {
     if (error instanceof ContentChangedError) {

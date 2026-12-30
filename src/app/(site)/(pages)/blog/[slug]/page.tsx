@@ -4,6 +4,12 @@ import { cache } from "react";
 import PageView from "@/components/global/PageView";
 import { getLiveContent } from "@/server/content";
 
+/**
+ * Makes each post the first time someone visits it. Making them while the site
+ * is being built could keep content that is older than the last publish.
+ */
+export const generateStaticParams = () => [];
+
 const getPost = cache(async (slug: string) => {
   const content = await getLiveContent();
   const index = content.posts.findIndex(
